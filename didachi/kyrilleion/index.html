@@ -377,7 +377,10 @@ body.zoom #zhint{display:block}
 #board .needo{fill:none;stroke:#fff3b0;stroke-width:5;pointer-events:none;animation:needp 1.2s ease-in-out infinite alternate}
 @keyframes needp{from{stroke-opacity:.45;filter:drop-shadow(0 0 2px #ffd76a)}to{stroke-opacity:1;filter:drop-shadow(0 0 12px #ffd76a) brightness(1.25)}}
 </style>
-<style>.kbh{opacity:.75;font-size:13px}@media (hover:none),(pointer:coarse){.kbh{display:none}}</style><style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261129094418";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style>.kbh{opacity:.75;font-size:13px}@media (hover:none),(pointer:coarse){.kbh{display:none}}</style><style id="kpal2">.ssub,h1 .sub{color:#ffb07a!important}.sded{color:#ece6da!important;white-space:normal!important;max-width:min(860px,88vw);margin-left:auto;margin-right:auto;line-height:1.5;text-wrap:balance}</style>
+<style id="kchrys">#botrow .btier{opacity:.45;transition:opacity .3s}#botrow .btier.on{opacity:1;color:#ffb07a;font-weight:700}#botrow .btn.bot{transition:opacity .3s,filter .3s,box-shadow .3s}#botrow .btn.bot.off{opacity:.38;filter:grayscale(.85)}#botrow .btn.bot.on{opacity:1;filter:none;box-shadow:0 0 0 1px rgba(240,138,62,.55),0 0 14px rgba(240,138,62,.25)}#botrow .btn.bot.off.pri{opacity:.7;filter:grayscale(.3)}</style>
+<style id="kboat2">#sboat .sail{top:auto!important;bottom:2px;width:150px!important;opacity:.92;transform-origin:50% 100%;animation-name:voyage2!important}@media(max-width:700px){#sboat .sail{bottom:64px;width:96px!important}}@keyframes voyage2{0%{left:-280px;transform:scale(.55)}24%{transform:scale(.9)}48%{left:calc(100% + 40px);transform:scale(.55)}50%{left:calc(100% + 40px);transform:scale(.55)}74%{transform:scale(.9)}98%{left:-280px;transform:scale(.55)}100%{left:-280px;transform:scale(.55)}}</style>
+<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261129115902";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -502,7 +505,7 @@ body.zoom #zhint{display:block}
 </div></div></div>
 <div class="modal" id="modebox"><div class="qcard" style="max-width:520px"><div class="qhead" style="background:var(--acc)"><span>Πώς θα παίξετε;</span><button class="btn" id="modex" style="padding:2px 10px">✕</button></div><div class="qbody mode">
  <label class="nl">Το όνομά σας <input id="modename" class="pname" placeholder="όνομα"></label>
- <div class="nl" style="margin:4px 0 2px">Το επίπεδό σας</div><div id="lvlrow" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn" data-l="1" onclick="setLevel(1);try{BOT.level(1);ADAPT.level(1)}catch(e){}" style="flex:1 1 30%">🌱 Αρχάριος<small style="display:block;font-size:12px;opacity:.8">Α΄ έτος</small></button><button class="btn" data-l="2" onclick="setLevel(2);try{BOT.level(2);ADAPT.level(2)}catch(e){}" style="flex:1 1 30%">📖 Προχωρημένος<small style="display:block;font-size:12px;opacity:.8">Β΄ έτος και άνω</small></button><button class="btn" data-l="3" onclick="setLevel(3);try{BOT.level(3);ADAPT.level(3)}catch(e){}" style="flex:1 1 30%">🎼 Επαγγελματίας<small style="display:block;font-size:12px;opacity:.8">ιεροψάλτης, δάσκαλος</small></button></div>
+ <div class="nl" style="margin:4px 0 2px">Το επίπεδό σας</div><div id="lvlrow" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px"><button class="btn" data-l="1" onclick="setLevel(1);try{BOT.level(1);ADAPT.level(1)}catch(e){}" style="flex:1 1 30%">🌱 Κατ' εμπειρίαν<small style="display:block;font-size:12px;opacity:.8">Α΄ έτος · από την τριβή</small></button><button class="btn" data-l="2" onclick="setLevel(2);try{BOT.level(2);ADAPT.level(2)}catch(e){}" style="flex:1 1 30%">📖 Κατά τέχνην<small style="display:block;font-size:12px;opacity:.8">Β΄ έτος και άνω · με κανόνες</small></button><button class="btn" data-l="3" onclick="setLevel(3);try{BOT.level(3);ADAPT.level(3)}catch(e){}" style="flex:1 1 30%">🎼 Καθ' επιστήμην<small style="display:block;font-size:12px;opacity:.8">όλη η ύλη · με τις αιτίες</small></button></div><div id="lvlnote" style="font-size:12px;opacity:.85;margin:0 0 8px;line-height:1.4"></div>
  <div class="nl" style="margin:6px 0 2px">Ψηφιακοί αντίπαλοι στο «Μόνος μου» <small style="opacity:.75">(έως 3)</small></div><div id="botrow" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"></div><button class="btn mbig" id="msolo">🎓 Μόνος μου<small>εξάσκηση και μελέτη, με τον δικό μου ρυθμό</small></button>
  <button class="btn mbig pri" id="mhost">👥 Με άλλους ψάλτες<small>παίρνω κωδικό και τον στέλνω σε έως 3 ψάλτες</small></button>
  <button class="btn mbig" id="mjoin">🔑 Έχω κωδικό<small>μπαίνω σε παιχνίδι που άνοιξε άλλος</small></button>
@@ -573,9 +576,9 @@ const ECHS=['α΄','β΄','γ΄','δ΄','πλ.δ΄','πλ.α΄','πλ.β΄','β�
 const WCAT=['Θεωρία','Αρμονικά','Ιστορία','Υμνολογία','Τυπικό','Ορθογραφία','Θεωρία','Αρμονικά'];
 let curEcho=-1;
 let LEVEL=1; try{LEVEL=+localStorage.getItem('kyrLevel')||1}catch(e){}
-const LEVELS=[null,{n:'Αρχάριος',min:1,max:1},{n:'Προχωρημένος',min:2,max:9},{n:'Επαγγελματίας',min:1,max:9}];
+const LEVELS=[null,{n:'Κατ\' εμπειρίαν',min:1,max:1},{n:'Κατά τέχνην',min:2,max:9},{n:'Καθ\' επιστήμην',min:1,max:9}];
 const byCat={}; function buildByCat(){ CATS.forEach(c=>{ const all=BANK.filter(b=>b.c===c.k); const L=LEVELS[LEVEL], yy=b=>(b.y||b.d||1); let lv=all.filter(b=>yy(b)>=L.min&&yy(b)<=L.max); if(lv.length<15) lv=lv.concat(shuffle(all.filter(b=>!lv.includes(b))).slice(0,15-lv.length)); byCat[c.k]=lv; }); for(const k in decks) delete decks[k]; }
-function setLevel(n){ LEVEL=n; try{localStorage.setItem('kyrLevel',n)}catch(e){} buildByCat(); document.querySelectorAll('#lvlrow button').forEach(b=>b.classList.toggle('pri',+b.dataset.l===n)); }
+function setLevel(n){ LEVEL=n; try{localStorage.setItem('kyrLevel',n)}catch(e){} buildByCat(); document.querySelectorAll('#lvlrow button').forEach(b=>b.classList.toggle('pri',+b.dataset.l===n)); try{BOT.ui()}catch(e){} }
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const decks={}; buildByCat(); setTimeout(()=>setLevel(LEVEL),0); function draw(cat){ try{ const a=ADAPT.pick(cat); if(a) return a; }catch(e){} if(!decks[cat]||!decks[cat].length) decks[cat]=shuffle(byCat[cat].slice()); return decks[cat].pop(); }
 document.getElementById('legend').innerHTML=CATS.map(c=>`<span><i class="dot" style="background:${c.c}"></i>${c.k}</span>`).join('');
@@ -729,7 +732,7 @@ const BOT=(function(){
   vast:{ac:'Βαστακτή',n:'Βαστακτής',e:'🎼',t:'μαθητευόμενος · κρατά το ίσον',a:.52,st:.5,t0:4.0,l:1},
   kan:{ac:'Κανονάρχη',n:'Κανονάρχης',e:'📖',t:'μαθητευόμενος · στα πρώτα βήματα',a:.38,st:.25,t0:4.8,l:1},
   typ:{ac:'Τυπικάρη',n:'Τυπικάρης',e:'📚',t:'κρατά τα βιβλία και ορίζει την τάξη',a:.6,st:.85,t0:3.0,l:0,fb:{'Τυπικό':.33,'Λειτουργική':.3,'Υμνολογία':.18,'Ορθογραφία':.1,'Αρμονικά':-.12,'Θεωρία':-.05}}};
- const ORD=['prot','lamp','domA','domB','vast','kan','typ'], TIER={3:'Επαγγελματίες',2:'Προχωρημένοι',1:'Αρχάριοι',0:'Παράλληλος ρόλος · σώζεται σήμερα στο Άγιον Όρος'};
+ const ORD=['prot','lamp','domA','domB','vast','kan','typ'], TIER={3:'Καθ\' επιστήμην · Επαγγελματίες',2:'Κατά τέχνην · Προχωρημένοι',1:'Κατ\' εμπειρίαν · Αρχάριοι',0:'Παράλληλος ρόλος · σώζεται σήμερα στο Άγιον Όρος'};
  const tierOf=l=>ORD.filter(k=>R[k].l===l);
  let sel=null; try{ const v=localStorage.getItem('kyrBots'); if(v!=null) sel=JSON.parse(v).filter(k=>R[k]).slice(0,3); }catch(e){}
  if(!sel) sel=tierOf(Math.min(3,Math.max(1,+(localStorage.getItem('kyrLevel')||1)||1)));
@@ -768,7 +771,8 @@ const BOT=(function(){
    },t); }
  function seat(P){ sel.forEach((k,i)=>{ const p=P[i+1]; if(!p) return; p.bot=Object.assign({k},R[k]); p.label=R[k].n; }); }
  function ui(){ const row=document.getElementById('botrow'); if(!row) return;
-   row.innerHTML=[3,2,1,0].map(l=>`<div style="flex:1 1 100%;font-size:12px;opacity:.75;margin-top:2px">${TIER[l]}</div>`+tierOf(l).map(k=>`<button class="btn${sel.includes(k)?' pri':''}" data-b="${k}" style="flex:1 1 40%;font-size:14px">${R[k].e} ${R[k].n}<small style="display:block;font-size:11px;opacity:.8">${R[k].t}</small></button>`).join('')).join('');
+   const LV=(()=>{try{return +(localStorage.getItem('kyrLevel')||1)||1}catch(e){return 1}})(); const lit=l=>l===LV||l===0;
+   row.innerHTML=[3,2,1,0].map(l=>`<div class="btier${lit(l)?' on':''}" style="flex:1 1 100%;font-size:12px;margin-top:2px">${TIER[l]}</div>`+tierOf(l).map(k=>`<button class="btn bot${lit(l)?' on':' off'}${sel.includes(k)?' pri':''}" data-b="${k}" style="flex:1 1 40%;font-size:14px">${R[k].e} ${R[k].n}<small style="display:block;font-size:11px;opacity:.8">${R[k].t}</small></button>`).join('')).join('');
    row.querySelectorAll('button').forEach(x=>x.onclick=()=>{ const k=x.dataset.b; if(sel.includes(k)) sel=sel.filter(y=>y!==k); else if(sel.length<3) sel.push(k); else { sel.shift(); sel.push(k); }
      sel.sort((a,c)=>ORD.indexOf(a)-ORD.indexOf(c)); try{ localStorage.setItem('kyrBots',JSON.stringify(sel)); }catch(e){} ui(); });
    const ms=document.querySelector('#msolo small'); if(ms) ms.textContent=sel.length?'με τον '+sel.map(k=>R[k].ac).join(', τον ').replace(/, τον ([^,]+)$/,' και τον $1'):'εξάσκηση και μελέτη, με τον δικό μου ρυθμό'; }
@@ -776,6 +780,15 @@ const BOT=(function(){
  return {go:false,get sel(){return sel},tick,answer,seat,ui,level,R,prob};
 })();
 setTimeout(()=>BOT.ui(),0);
+/* KYR-CHRYS ---------- επίπεδα κατά τον Χρύσανθο (§§ 409–411) και αυτόματη πρόταση ---------- */
+function autoLevel(){ const note=document.getElementById('lvlnote'); const S=ADAPT.state||{}; let tot=0, w=0;
+ for(const c in (S.n||{})){ const n=S.n[c]||0; if(S.th&&S.th[c]!=null){ tot+=n; w+=n*S.th[c]; } }
+ const src='Οι τρεις τρόποι μάθησης κατά τον Χρύσανθο (Θεωρητικόν μέγα, §§ 409–411).';
+ if(tot<20){ if(note) note.textContent=src+' Μετά από 20 απαντήσεις, το επίπεδο θα προτείνεται αυτόματα από την πρόοδό σας.'; return; }
+ const avg=w/tot, sug=avg>=2.7?3:avg>=1.6?2:1; let last=0; try{ last=+(localStorage.getItem('kyrLevelAuto')||0); }catch(e){}
+ if(sug!==last){ try{ localStorage.setItem('kyrLevelAuto',sug); }catch(e){} if(sug!==LEVEL){ setLevel(sug); try{BOT.level(sug)}catch(e){} } }
+ if(note) note.textContent=src+' Το επίπεδο «'+LEVELS[LEVEL].n+'» προτείνεται αυτόματα από την πρόοδό σας ('+tot+' απαντήσεις)· μπορείτε να το αλλάξετε.'; }
+
 
 /* KYR-KB ---------- συντομεύσεις πληκτρολογίου ----------
    Ερώτηση: 1–4 ή Α Β Γ Δ (και σε λατινικό πληκτρολόγιο: A B G D) · Σωστό/Λάθος: Σ/Λ ή 1/2
@@ -1199,13 +1212,13 @@ function introShow(i){ islide=Math.max(0,Math.min(SLIDES.length-1,i));
  document.getElementById('idots').innerHTML=SLIDES.map((_,k)=>`<i class="${k===islide?'on':''}"></i>`).join('');
  document.getElementById('iprev').style.visibility=islide?'visible':'hidden';
  document.getElementById('inext').style.visibility=islide<SLIDES.length-1?'visible':'hidden';
- if(!imusic){ imusic=true; SND.unlock(); AUD.ready().then(()=>{ if(document.getElementById('intro').classList.contains('hide')) return; if(!AUD.play('ymnos',.4)) SND.start(); }); }
+ if(!imusic){ imusic=true; SND.unlock(); AUD.ready().then(()=>{ if(document.getElementById('intro').classList.contains('hide')) return; if(!AUD.play('ymnos',(matchMedia('(pointer:coarse)').matches?.68:.4))) SND.start(); }); }
  const t=slideText(islide); if(t) VOX.speak(t); }
 function slideText(i){ const sl=document.querySelectorAll('#islides .slide')[i]; if(!sl) return ''; const c=sl.cloneNode(true); c.querySelectorAll('button').forEach(b=>b.remove()); c.querySelectorAll('h2,h4,li,p').forEach(e=>e.append('. ')); return c.textContent.replace(/\s+/g,' ').replace(/(\.\s*){2,}/g,'. '); }
 function guideText(solo,name){ return `Πατήστε «Ρίξε τα ζάρια». Το μπλε ζάρι σας ανεβάζει, το κόκκινο σας κατεβάζει. Ο τροχός μεγαλώνει και τα βελάκια δείχνουν πού μπορείτε να πάτε. Διαλέξτε θέση και απαντήστε στην ερώτηση. ${solo?'Παίζετε μόνος, για εξάσκηση· με κάθε απάντηση μαθαίνετε κάτι.':'Σωστή απάντηση: ξαναρίχνετε. Λάθος: ο λόγος περνά στον άλλο χορό.'} Αρχίζει ο ${name}.`; }
 function guide(){ VOX.speak(guideText(P.length===1,nm(P[turn]))); }
 function guideNet(){ setTimeout(guide,400); }
-function modeOpen(){ const m=document.getElementById('modebox'); m.classList.add('show'); try{ document.getElementById('modename').value=localStorage.getItem('kyr-name')||''; }catch(e){}
+function modeOpen(){ const m=document.getElementById('modebox'); m.classList.add('show'); try{autoLevel()}catch(e){} try{ document.getElementById('modename').value=localStorage.getItem('kyr-name')||''; }catch(e){}
   VOX.speak('Πώς θα παίξετε; Μόνος σας, για εξάσκηση, ή με άλλους ψάλτες, με κωδικό.'); }
 function introClose(){ const was=!document.getElementById('intro').classList.contains('hide'); document.getElementById('intro').classList.add('hide'); YTP.stop(); AUD.stop('ymnos'); VOX.stop(); if(was) guide(); }
 function introOpen(){ imusic=false; document.getElementById('intro').classList.remove('hide');
@@ -1303,7 +1316,7 @@ const SPLASH=(function(){ const el=document.getElementById('splash'); let starte
  const SENTS=[]; ['Κυρίλλειον.','Παιχνίδι γνώσεων ψαλτικής.',...paras,'Η εφαρμογή αναπτύχθηκε από τον πρωτοψάλτη Κωνσταντίνο Πολίτη, με τη μέριμνα του Συλλόγου Ιεροψαλτών Ορεστιάδος και Διδυμοτείχου «Θρασύβουλος Στανίτσας», και επιχορηγήθηκε από το Υπουργείο Πολιτισμού.'].forEach(p=>(p.match(/[^.;!]+[.;!»]+[»]?\s*|[^.;!]+$/g)||[p]).forEach(x=>{ x=x.trim(); if(x) SENTS.push(x); }));
 
  function begin(){ if(started||ended) return; started=true; clearTimeout(tmo); document.getElementById('stap').style.display='none';
-   SND.unlock(); AUD.ready().then(()=>{ if(!ended&&!AUD.play('ymnos',.35)) SND.start(); });
+   SND.unlock(); AUD.ready().then(()=>{ if(!ended&&!AUD.play('ymnos',(matchMedia('(pointer:coarse)').matches?.62:.35))) SND.start(); });
    const sents=SENTS;
    tmo=setTimeout(finish, 20000+text.length*90);
    const go=()=>{ if(ended) return;
