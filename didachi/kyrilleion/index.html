@@ -389,12 +389,14 @@ body.zoom #zhint{display:block}
 @media (min-width:901px) and (hover:hover) and (pointer:fine){#fsfab,#lensfab{display:inline-block}}
 :fullscreen header,:fullscreen a.kback,:fullscreen .foot{display:none!important}
 :fullscreen body,body:fullscreen{overflow:auto}
-/* φακός */
-#lens{position:fixed;left:0;top:0;width:260px;height:260px;border-radius:50%;overflow:hidden;pointer-events:none;z-index:70;display:none;
- border:5px solid #c9a24a;box-shadow:0 0 0 2px #5b4630,0 14px 34px rgba(0,0,0,.45),inset 0 0 22px rgba(0,0,0,.25);background:var(--card,#fbf7ef)}
+/* φακός: κύκλος ή πεντάχορδο (επίμηκες, στρέφεται μόνο του) */
+#lens{position:fixed;left:0;top:0;overflow:hidden;pointer-events:none;z-index:70;display:none;border-radius:50%;
+ border:5px solid #c9a24a;box-shadow:0 0 0 2px #5b4630,0 14px 34px rgba(0,0,0,.45),inset 0 0 22px rgba(0,0,0,.25);background:var(--card,#fbf7ef);transform-origin:50% 50%}
 #lens.show{display:block}
+#lens .li{position:absolute;width:0;height:0;transform-origin:0 0}
 #lens svg{position:absolute;left:0;top:0;transform:none!important;filter:none!important;animation:none!important;max-width:none!important;margin:0!important}
-#lens .lz{position:absolute;right:50%;bottom:10px;transform:translateX(50%);font:600 12px Georgia,serif;color:#5b4630;background:rgba(251,247,239,.9);border-radius:99px;padding:1px 8px}
+#lensz{position:fixed;left:0;top:0;z-index:71;pointer-events:none;display:none;font:600 12px Georgia,serif;color:#5b4630;background:rgba(251,247,239,.95);border:1px solid #c9a24a;border-radius:99px;padding:2px 10px;white-space:nowrap}
+#lensz.show{display:block}
 #lensb .needo{fill:none;stroke:#fff3b0;stroke-width:5}
 body.lens:not(.zoom) #board{transform:none;cursor:none}
 body.lens #board{cursor:none}
@@ -404,7 +406,7 @@ body.lens #board{cursor:none}
 #tokens .pawn .sh{transition:transform .22s ease;transform-box:fill-box;transform-origin:50% 50%}
 #tokens .pawn:hover .sh{transform:scale(1.6)}
 </style>
-<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261201071937";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261201073605";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1439,33 +1441,54 @@ const Tray=(function(){
  b.onclick=()=>FSV.toggle();
  const ch=()=>{ lab(); setTimeout(()=>{ try{ fitScreen(); }catch(e){} },150); setTimeout(()=>{ try{ fitScreen(); }catch(e){} },500); };
  document.addEventListener('fullscreenchange',ch); document.addEventListener('webkitfullscreenchange',ch); lab(); })();
-/* μεγεθυντικός φακός πάνω στον τροχό */
+/* μεγεθυντικός φακός πάνω στον τροχό: κύκλος ή πεντάχορδο */
 (function(){ const b=document.getElementById('lensfab'), bd=document.getElementById('board'); if(!b||!bd) return;
- const L=document.createElement('div'); L.id='lens'; L.setAttribute('aria-hidden','true'); document.body.appendChild(L);
- let on=false, M=2.5, clone=null, dirty=true, last=null;
- try{ const m=parseFloat(localStorage.getItem('kyr-lensz')); if(m>=1.5&&m<=5) M=m; }catch(e){}
+ const L=document.createElement('div'); L.id='lens'; L.setAttribute('aria-hidden','true'); const LI=document.createElement('div'); LI.className='li'; L.appendChild(LI); document.body.appendChild(L);
+ const Z=document.createElement('div'); Z.id='lensz'; Z.setAttribute('aria-hidden','true'); document.body.appendChild(Z);
+ const VB=900, C0=450, RIN=358, CELL=64;           // γεωμετρία του τροχού (viewBox 900)
+ let SPK=null, on=false, shape='penta', M={circ:2.5,penta:2}, clone=null, dirty=true, last=null;
+ try{ const m=JSON.parse(localStorage.getItem('kyr-lens')||'{}'); if(m.shape==='circ'||m.shape==='penta') shape=m.shape; if(m.circ) M.circ=m.circ; if(m.penta) M.penta=m.penta; }catch(e){}
+ const save=()=>{ try{ localStorage.setItem('kyr-lens',JSON.stringify({shape,circ:M.circ,penta:M.penta})); }catch(e){} };
  new MutationObserver(()=>{ dirty=true; }).observe(bd,{childList:true,subtree:true,attributes:true});
- function build(){ clone=bd.cloneNode(true); clone.id='lensb'; clone.removeAttribute('class'); L.innerHTML=''; L.appendChild(clone); const z=document.createElement('div'); z.className='lz'; L.appendChild(z); dirty=false; }
+ function build(){ clone=bd.cloneNode(true); clone.id='lensb'; clone.removeAttribute('class'); LI.innerHTML=''; LI.appendChild(clone); dirty=false; }
+ const hide=()=>{ L.classList.remove('show'); Z.classList.remove('show'); };
  function draw(x,y){ const r=bd.getBoundingClientRect(); if(!r.width) return;
-   const inside=x>=r.left-20&&x<=r.right+20&&y>=r.top-20&&y<=r.bottom+20; if(!inside){ L.classList.remove('show'); return; }
+   if(!(x>=r.left-20&&x<=r.right+20&&y>=r.top-20&&y<=r.bottom+20)){ hide(); return; }
    if(dirty||!clone) build();
-   const D=L.offsetWidth||260, W=r.width*M, H=r.height*M;
-   clone.setAttribute('width',W); clone.setAttribute('height',H); clone.style.width=W+'px'; clone.style.height=H+'px';
-   clone.style.left=(D/2-(x-r.left)*M)+'px'; clone.style.top=(D/2-(y-r.top)*M)+'px';
-   L.style.transform=`translate(${x-D/2}px,${y-D/2}px)`; L.querySelector('.lz').textContent='×'+M.toFixed(1).replace('.',',');
-   L.classList.add('show'); }
+   const s=r.width/VB; let bx=(x-r.left)/s, by=(y-r.top)/s; const dx=bx-C0, dy=by-C0, d=Math.hypot(dx,dy)||1, ang=Math.atan2(dy,dx);
+   let W,H,rot=0,m=M[shape],lab;
+   if(shape==='circ'){ W=H=260; lab='κύκλος'; }
+   else { const ring=d>=RIN-8;
+     if(ring){ rot=ang+Math.PI/2; bx=C0+(390-15)*Math.cos(ang); by=C0+(390-15)*Math.sin(ang); }   // πάνω στον κύκλο, λίγο προς τα μέσα για το τόξο
+     else { let sa=ang; try{ if(!SPK) SPK=nodes.filter(n=>n.type==='spoke'&&n.k===1).map(n=>n.a); let bd2=9; SPK.forEach(a=>{ const q=Math.abs(Math.atan2(Math.sin(ang-a),Math.cos(ang-a))); if(q<bd2){bd2=q;sa=a;} }); }catch(e){}
+       rot=sa; bx=C0+262*Math.cos(sa); by=C0+262*Math.sin(sa); }   // ολόκληρη η ακτίνα: τετράγωνο του κύκλου + 4 θέσεις προς το κέντρο
+     const span=5*CELL+28, thick=CELL+48, cap=Math.min(innerWidth*.92,innerHeight*1.6,980);
+     if(span*s*m>cap) m=cap/(span*s);
+     W=span*s*m; H=thick*s*m; lab=ring?'πεντάχορδο · στον κύκλο':'πεντάχορδο · προς το κέντρο'; }
+   const cx=r.left+bx*s, cy=r.top+by*s, Wd=r.width*m, Hd=r.height*m;
+   clone.setAttribute('width',Wd); clone.setAttribute('height',Hd); clone.style.width=Wd+'px'; clone.style.height=Hd+'px';
+   clone.style.left=(-bx*s*m)+'px'; clone.style.top=(-by*s*m)+'px';
+   L.style.width=W+'px'; L.style.height=H+'px'; L.style.borderRadius=shape==='circ'?'50%':(H/2)+'px';
+   const deg=rot*180/Math.PI; L.style.transform=`translate(${cx-W/2}px,${cy-H/2}px) rotate(${deg}deg)`;
+   LI.style.left=(W/2-5)+'px'; LI.style.top=(H/2-5)+'px'; LI.style.transform=`rotate(${-deg}deg)`;
+   L.classList.add('show');
+   const ext=shape==='circ'?H/2:(Math.abs(W/2*Math.sin(rot))+Math.abs(H/2*Math.cos(rot)));
+   Z.textContent=`×${m.toFixed(1).replace('.',',')} · ${lab} · Π: ${shape==='circ'?'πεντάχορδο':'κύκλος'}`;
+   Z.style.transform=`translate(calc(${cx}px - 50%),${Math.min(innerHeight-26,cy+ext+8)}px)`; Z.classList.add('show'); }
  function set(v){ on=v; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); document.body.classList.toggle('lens',on);
-   b.title=on?'Κλείσιμο φακού (πλήκτρο Μ ή Esc) · ροδέλα: μεγέθυνση':'Μεγεθυντικός φακός (πλήκτρο Μ)';
-   if(!on) L.classList.remove('show'); else { dirty=true; if(last) setTimeout(()=>draw(last[0],last[1]),60); } }
+   b.title=on?'Κλείσιμο φακού (Μ ή Esc) · Π: κύκλος/πεντάχορδο · ροδέλα: μεγέθυνση':'Μεγεθυντικός φακός (πλήκτρο Μ)';
+   if(!on) hide(); else { dirty=true; if(last) setTimeout(()=>draw(last[0],last[1]),60); } }
+ window.LENS={set,shape(v){ shape=v||(shape==='circ'?'penta':'circ'); save(); if(on&&last) draw(last[0],last[1]); }};
  b.onclick=e=>{ e.stopPropagation(); set(!on); };
  addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return; last=[e.clientX,e.clientY]; if(on) draw(e.clientX,e.clientY); },{passive:true});
- bd.addEventListener('wheel',e=>{ if(!on) return; e.preventDefault(); M=Math.max(1.5,Math.min(5,M+(e.deltaY<0?.25:-.25))); try{localStorage.setItem('kyr-lensz',M)}catch(x){} if(last) draw(last[0],last[1]); },{passive:false});
+ bd.addEventListener('wheel',e=>{ if(!on) return; e.preventDefault(); M[shape]=Math.max(1.25,Math.min(5,M[shape]+(e.deltaY<0?.25:-.25))); save(); if(last) draw(last[0],last[1]); },{passive:false});
  addEventListener('scroll',()=>{ if(on&&last) draw(last[0],last[1]); },{passive:true});
  document.addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey||e.repeat) return; const t=e.target; if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable)) return;
-   if(document.querySelector('.modal.show')){ return; }
+   if(document.querySelector('.modal.show')) return;
    if(e.code==='Escape'&&on){ set(false); return; }
    if(innerWidth<=900) return;
    if(e.code==='KeyM'){ e.preventDefault(); set(!on); }
+   else if(e.code==='KeyP'&&on){ e.preventDefault(); LENS.shape(); }
    else if(e.code==='KeyF'&&window.FSV){ e.preventDefault(); FSV.toggle(); } });
  setInterval(()=>{ if(on&&last&&L.classList.contains('show')) draw(last[0],last[1]); },400);
 })();
