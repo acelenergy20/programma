@@ -381,7 +381,30 @@ body.zoom #zhint{display:block}
 <style id="kchrys">#botrow .btier{opacity:.45;transition:opacity .3s}#botrow .btier.on{opacity:1;color:#ffb07a;font-weight:700}#botrow .btn.bot{transition:opacity .3s,filter .3s,box-shadow .3s}#botrow .btn.bot.off{opacity:.38;filter:grayscale(.85)}#botrow .btn.bot.on{opacity:1;filter:none;box-shadow:0 0 0 1px rgba(240,138,62,.55),0 0 14px rgba(240,138,62,.25)}#botrow .btn.bot.off.pri{opacity:.7;filter:grayscale(.3)}</style>
 <style id="kboat2">#sboat .sail{top:auto!important;bottom:2px;width:150px!important;opacity:.92;transform-origin:50% 100%;animation-name:voyage2!important}@media(max-width:700px){#sboat .sail{bottom:64px;width:96px!important}}@keyframes voyage2{0%{left:-280px;transform:scale(.55)}24%{transform:scale(.9)}48%{left:calc(100% + 40px);transform:scale(.55)}50%{left:calc(100% + 40px);transform:scale(.55)}74%{transform:scale(.9)}98%{left:-280px;transform:scale(.55)}100%{left:-280px;transform:scale(.55)}}</style>
 <style id="kmodefix">.modal{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.modal.show{align-items:flex-start}.modal>.qcard{margin:auto 0;flex-shrink:0}#botrow{gap:6px!important}#botrow .btn.bot{flex:0 1 auto!important;font-size:14px!important;padding:6px 12px!important}#lvlrow .btn small{font-size:11px!important}#lvlnote:empty{display:none}</style>
-<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261129162335";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style id="viewpatch">
+/* πλήρης οθόνη και φακός: μόνο σε υπολογιστή */
+#fsfab,#lensfab{position:fixed;top:12px;z-index:9;font-size:20px!important;padding:6px 11px!important;border-radius:50%!important;display:none}
+#fsfab{right:126px}#lensfab{right:182px}
+#lensfab.on{background:#c9a24a!important;color:#fff!important;border-color:#8a6a1c!important}
+@media (min-width:901px) and (hover:hover) and (pointer:fine){#fsfab,#lensfab{display:inline-block}}
+:fullscreen header,:fullscreen a.kback,:fullscreen .foot{display:none!important}
+:fullscreen body,body:fullscreen{overflow:auto}
+/* φακός */
+#lens{position:fixed;left:0;top:0;width:260px;height:260px;border-radius:50%;overflow:hidden;pointer-events:none;z-index:70;display:none;
+ border:5px solid #c9a24a;box-shadow:0 0 0 2px #5b4630,0 14px 34px rgba(0,0,0,.45),inset 0 0 22px rgba(0,0,0,.25);background:var(--card,#fbf7ef)}
+#lens.show{display:block}
+#lens svg{position:absolute;left:0;top:0;transform:none!important;filter:none!important;animation:none!important;max-width:none!important;margin:0!important}
+#lens .lz{position:absolute;right:50%;bottom:10px;transform:translateX(50%);font:600 12px Georgia,serif;color:#5b4630;background:rgba(251,247,239,.9);border-radius:99px;padding:1px 8px}
+#lensb .needo{fill:none;stroke:#fff3b0;stroke-width:5}
+body.lens:not(.zoom) #board{transform:none;cursor:none}
+body.lens #board{cursor:none}
+/* πιόνια: μεγαλώνουν όταν περνά από πάνω το βελάκι */
+#tokens .bd{transition:transform .22s cubic-bezier(.2,.8,.3,1.2)}
+#tokens .pawn:hover .bd{transform:translate(var(--tx),var(--ty)) rotate(var(--rt)) scale(1.75)}
+#tokens .pawn .sh{transition:transform .22s ease;transform-box:fill-box;transform-origin:50% 50%}
+#tokens .pawn:hover .sh{transform:scale(1.6)}
+</style>
+<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261201071937";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -486,7 +509,7 @@ body.zoom #zhint{display:block}
  <label>Εισαγωγή<button class="btn" id="setintro">▶ Προβολή</button></label>
  <label id="instrow" style="display:none">Εφαρμογή<button class="btn" id="instb">📲 Εγκατάσταση</button></label>
 </div></div></div>
-<button class="btn" id="setfab" title="Ρυθμίσεις">⚙</button><button class="btn" id="inffab" title="Πληροφορίες">ⓘ</button>
+<button class="btn" id="lensfab" title="Μεγεθυντικός φακός (πλήκτρο Μ)" aria-pressed="false">🔎</button><button class="btn" id="fsfab" title="Πλήρης οθόνη (πλήκτρο Φ)">⛶</button><button class="btn" id="setfab" title="Ρυθμίσεις">⚙</button><button class="btn" id="inffab" title="Πληροφορίες">ⓘ</button>
 <div id="qinfo"><div class="qb"><button class="x" id="qix" aria-label="Κλείσιμο">✕</button><h2>Οι χαρακτήρες ποσότητας</h2>
 <p>Οι χαρακτήρες ποσότητας δείχνουν <b>πόσες φωνές</b> ανεβαίνει ή κατεβαίνει η μελωδία από την προηγούμενη φωνή. Το <b>ίσον</b> μένει στην ίδια φωνή. Οι <b>ανιόντες</b> χαρακτήρες (μπλε ζάρι) ανεβαίνουν, οι <b>κατιόντες</b> (κόκκινο ζάρι) κατεβαίνουν.</p>
 <h3>Σώματα και πνεύματα</h3>
@@ -1405,6 +1428,49 @@ const Tray=(function(){
   const af=v=>{document.body.dataset.bfont=v;bf.value=v;st('kyr-bfont',v)}, as=v=>{document.body.dataset.bshape=v;bs.value=v;st('kyr-bshape',v)};
   af(g('kyr-bfont')||'round'); as(g('kyr-bshape')||'candy'); bf.onchange=e=>af(e.target.value); bs.onchange=e=>as(e.target.value); }
 
+</script>
+<script id="viewpatchjs">
+/* πλήρης οθόνη */
+(function(){ const b=document.getElementById('fsfab'); if(!b) return; const de=document.documentElement;
+ const can=!!(de.requestFullscreen||de.webkitRequestFullscreen); if(!can){ b.remove(); return; }
+ const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ const lab=()=>{ const f=isFs(); b.textContent=f?'🗗':'⛶'; b.title=f?'Επιστροφή στο κανονικό μέγεθος (πλήκτρο Φ ή Esc)':'Πλήρης οθόνη (πλήκτρο Φ)'; };
+ window.FSV={toggle(){ if(isFs()){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); } else { const r=(de.requestFullscreen||de.webkitRequestFullscreen).call(de); if(r&&r.catch) r.catch(()=>{}); } }};
+ b.onclick=()=>FSV.toggle();
+ const ch=()=>{ lab(); setTimeout(()=>{ try{ fitScreen(); }catch(e){} },150); setTimeout(()=>{ try{ fitScreen(); }catch(e){} },500); };
+ document.addEventListener('fullscreenchange',ch); document.addEventListener('webkitfullscreenchange',ch); lab(); })();
+/* μεγεθυντικός φακός πάνω στον τροχό */
+(function(){ const b=document.getElementById('lensfab'), bd=document.getElementById('board'); if(!b||!bd) return;
+ const L=document.createElement('div'); L.id='lens'; L.setAttribute('aria-hidden','true'); document.body.appendChild(L);
+ let on=false, M=2.5, clone=null, dirty=true, last=null;
+ try{ const m=parseFloat(localStorage.getItem('kyr-lensz')); if(m>=1.5&&m<=5) M=m; }catch(e){}
+ new MutationObserver(()=>{ dirty=true; }).observe(bd,{childList:true,subtree:true,attributes:true});
+ function build(){ clone=bd.cloneNode(true); clone.id='lensb'; clone.removeAttribute('class'); L.innerHTML=''; L.appendChild(clone); const z=document.createElement('div'); z.className='lz'; L.appendChild(z); dirty=false; }
+ function draw(x,y){ const r=bd.getBoundingClientRect(); if(!r.width) return;
+   const inside=x>=r.left-20&&x<=r.right+20&&y>=r.top-20&&y<=r.bottom+20; if(!inside){ L.classList.remove('show'); return; }
+   if(dirty||!clone) build();
+   const D=L.offsetWidth||260, W=r.width*M, H=r.height*M;
+   clone.setAttribute('width',W); clone.setAttribute('height',H); clone.style.width=W+'px'; clone.style.height=H+'px';
+   clone.style.left=(D/2-(x-r.left)*M)+'px'; clone.style.top=(D/2-(y-r.top)*M)+'px';
+   L.style.transform=`translate(${x-D/2}px,${y-D/2}px)`; L.querySelector('.lz').textContent='×'+M.toFixed(1).replace('.',',');
+   L.classList.add('show'); }
+ function set(v){ on=v; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); document.body.classList.toggle('lens',on);
+   b.title=on?'Κλείσιμο φακού (πλήκτρο Μ ή Esc) · ροδέλα: μεγέθυνση':'Μεγεθυντικός φακός (πλήκτρο Μ)';
+   if(!on) L.classList.remove('show'); else { dirty=true; if(last) setTimeout(()=>draw(last[0],last[1]),60); } }
+ b.onclick=e=>{ e.stopPropagation(); set(!on); };
+ addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return; last=[e.clientX,e.clientY]; if(on) draw(e.clientX,e.clientY); },{passive:true});
+ bd.addEventListener('wheel',e=>{ if(!on) return; e.preventDefault(); M=Math.max(1.5,Math.min(5,M+(e.deltaY<0?.25:-.25))); try{localStorage.setItem('kyr-lensz',M)}catch(x){} if(last) draw(last[0],last[1]); },{passive:false});
+ addEventListener('scroll',()=>{ if(on&&last) draw(last[0],last[1]); },{passive:true});
+ document.addEventListener('keydown',e=>{ if(e.ctrlKey||e.metaKey||e.altKey||e.repeat) return; const t=e.target; if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable)) return;
+   if(document.querySelector('.modal.show')){ return; }
+   if(e.code==='Escape'&&on){ set(false); return; }
+   if(innerWidth<=900) return;
+   if(e.code==='KeyM'){ e.preventDefault(); set(!on); }
+   else if(e.code==='KeyF'&&window.FSV){ e.preventDefault(); FSV.toggle(); } });
+ setInterval(()=>{ if(on&&last&&L.classList.contains('show')) draw(last[0],last[1]); },400);
+})();
+/* πιόνια: το πιόνι κάτω από το βελάκι έρχεται μπροστά */
+document.addEventListener('mouseover',e=>{ const g=e.target.closest&&e.target.closest('#tokens .pawn'); if(!g) return; const par=g.parentNode; let k=par.lastElementChild; while(k&&k.classList&&k.classList.contains('arw')) k=k.previousElementSibling; if(k&&k!==g) par.insertBefore(g,k.nextSibling); });
 </script>
 </body>
 </html>
