@@ -406,7 +406,28 @@ body.lens #board{cursor:none}
 #tokens .pawn .sh{transition:transform .22s ease;transform-box:fill-box;transform-origin:50% 50%}
 #tokens .pawn:hover .sh{transform:scale(1.6)}
 </style>
-<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261201073605";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style id="ekcss">
+#board text{cursor:pointer}
+#ekarta .qcard{max-width:560px;width:100%}
+#ekarta .ekb{padding:14px 18px 18px;font-family:var(--bf),Georgia,serif;color:var(--ink)}
+#ekarta .ekmeta{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;margin:0 0 12px}
+#ekarta .ekmeta b{color:var(--acc);font-weight:600}
+#ekarta .ekgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:center}
+@media(max-width:560px){#ekarta .ekgrid{grid-template-columns:1fr}}
+#ekarta .lad{display:flex;flex-direction:column-reverse;gap:0;margin:0 auto;width:100%;max-width:230px}
+#ekarta .nt{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border:2px solid var(--gold);border-radius:10px;background:var(--card);font-size:22px;font-weight:600;color:var(--ink);transition:transform .15s,background .15s,box-shadow .15s;position:relative}
+#ekarta .nt.base{border-width:3px;background:color-mix(in srgb,var(--gold) 22%,var(--card))}
+#ekarta .nt.dsp::after{content:'◆';position:absolute;right:10px;font-size:12px;color:var(--acc)}
+#ekarta .nt small{font-size:12px;font-weight:400;color:var(--soft)}
+#ekarta .nt.play{transform:scale(1.07);background:var(--gold);color:#2a1d12;box-shadow:0 0 18px var(--gold)}
+#ekarta .iv{display:flex;align-items:center;gap:8px;margin:0 0 0 22%;border-left:3px solid var(--gold);padding:2px 0 2px 10px;font-size:13.5px;color:var(--soft)}
+#ekarta .iv b{font-size:16px;color:var(--acc);min-width:22px}
+#ekarta .ekact{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+#ekarta .eknote{font-size:13px;color:var(--soft);margin-top:10px;line-height:1.45}
+#ekarta .eksrc{font-size:12px;color:var(--soft);margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+#ekarta .eknav{display:flex;justify-content:space-between;margin-top:10px}
+</style>
+<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261201074539";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1431,6 +1452,12 @@ const Tray=(function(){
   af(g('kyr-bfont')||'round'); as(g('kyr-bshape')||'candy'); bf.onchange=e=>af(e.target.value); bs.onchange=e=>as(e.target.value); }
 
 </script>
+<div class="modal" id="ekarta"><div class="qcard"><div class="qhead" style="background:var(--acc)"><span id="ektitle">Πεντάχορδο</span><button class="btn" id="ekx" style="padding:2px 10px">✕</button></div><div class="ekb">
+<div class="ekgrid"><div class="lad" id="eklad"></div><div><div class="ekmeta" id="ekmeta"></div><div class="eknote" id="eknote"></div></div></div>
+<div class="ekact"><button class="btn pri" id="ekplay">▶ Άκουσε το πεντάχορδο</button><label style="font-size:14px"><input type="checkbox" id="ekison" checked> με ίσον</label></div>
+<div class="eknav"><button class="btn" id="ekprev">‹ προηγούμενος ήχος</button><button class="btn" id="eknext">επόμενος ήχος ›</button></div>
+<div class="eksrc">Διαστήματα κατά την Πατριαρχική Επιτροπή του 1881 (72 μόρια στη διαπασών· Νη = 256 παλμοί). Πηγές: Στοιχειώδης Διδασκαλία (1888), Δ. Ηλιόπουλος, Μέθοδος (2007). ◆ δεσπόζων φθόγγος.</div>
+</div></div></div>
 <script id="viewpatchjs">
 /* πλήρης οθόνη */
 (function(){ const b=document.getElementById('fsfab'); if(!b) return; const de=document.documentElement;
@@ -1452,7 +1479,7 @@ const Tray=(function(){
  new MutationObserver(()=>{ dirty=true; }).observe(bd,{childList:true,subtree:true,attributes:true});
  function build(){ clone=bd.cloneNode(true); clone.id='lensb'; clone.removeAttribute('class'); LI.innerHTML=''; LI.appendChild(clone); dirty=false; }
  const hide=()=>{ L.classList.remove('show'); Z.classList.remove('show'); };
- function draw(x,y){ const r=bd.getBoundingClientRect(); if(!r.width) return;
+ function draw(x,y){ if(document.querySelector('.modal.show')){ hide(); return; } const r=bd.getBoundingClientRect(); if(!r.width) return;
    if(!(x>=r.left-20&&x<=r.right+20&&y>=r.top-20&&y<=r.bottom+20)){ hide(); return; }
    if(dirty||!clone) build();
    const s=r.width/VB; let bx=(x-r.left)/s, by=(y-r.top)/s; const dx=bx-C0, dy=by-C0, d=Math.hypot(dx,dy)||1, ang=Math.atan2(dy,dx);
@@ -1473,7 +1500,7 @@ const Tray=(function(){
    LI.style.left=(W/2-5)+'px'; LI.style.top=(H/2-5)+'px'; LI.style.transform=`rotate(${-deg}deg)`;
    L.classList.add('show');
    const ext=shape==='circ'?H/2:(Math.abs(W/2*Math.sin(rot))+Math.abs(H/2*Math.cos(rot)));
-   Z.textContent=`×${m.toFixed(1).replace('.',',')} · ${lab} · Π: ${shape==='circ'?'πεντάχορδο':'κύκλος'}`;
+   Z.textContent=`×${m.toFixed(1).replace('.',',')} · ${lab} · Π: ${shape==='circ'?'πεντάχορδο':'κύκλος'} · κλικ: κάρτα ήχου`;
    Z.style.transform=`translate(calc(${cx}px - 50%),${Math.min(innerHeight-26,cy+ext+8)}px)`; Z.classList.add('show'); }
  function set(v){ on=v; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); document.body.classList.toggle('lens',on);
    b.title=on?'Κλείσιμο φακού (Μ ή Esc) · Π: κύκλος/πεντάχορδο · ροδέλα: μεγέθυνση':'Μεγεθυντικός φακός (πλήκτρο Μ)';
@@ -1494,6 +1521,65 @@ const Tray=(function(){
 })();
 /* πιόνια: το πιόνι κάτω από το βελάκι έρχεται μπροστά */
 document.addEventListener('mouseover',e=>{ const g=e.target.closest&&e.target.closest('#tokens .pawn'); if(!g) return; const par=g.parentNode; let k=par.lastElementChild; while(k&&k.classList&&k.classList.contains('arw')) k=k.previousElementSibling; if(k&&k!==g) par.insertBefore(g,k.nextSibling); });
+</script>
+<script id="ekjs">
+/* κάρτες πενταχόρδου των οκτώ ήχων */
+const EK=(function(){
+ const POS={Νη:0,Πα:12,Βου:22,Γα:30,Δι:42,Κε:54,Ζω:64};   // διατονική του Νη, μόρια
+ const IVN={12:'μείζων τόνος',10:'ελάσσων τόνος',8:'ελάχιστος τόνος',6:'ημίτονο',4:'μικρό ημίτονο',14:'υπερμείζων',20:'τριημιτόνιο'};
+ // σειρά όπως στον τροχό: α΄ β΄ γ΄ δ΄ πλ.δ΄ πλ.α΄ πλ.β΄ βαρύς
+ const E=[
+  {n:'Ήχος α΄',g:'Διατονικό',b:'Πα',f:['Πα','Βου','Γα','Δι','Κε'],iv:[10,8,12,12],d:['Πα','Δι'],t:'Η βάση του κύριου πενταχόρδου του τροχού. Τετράχορδο Πα–Δι (10+8+12 = 30) και διαζευκτικός τόνος Δι–Κε. Στα ειρμολογικά δεσπόζουν Πα και Δι, στα στιχηραρικά Πα και Γα.'},
+  {n:'Ήχος β΄',g:'Χρωματικό (μαλακό)',b:'Δι',f:['Δι','Κε','Ζω','Νη','Πα'],iv:[8,14,8,12],d:['Δι','Ζω'],acc:{Κε:'ύφεση'},t:'Βάση ο Δι. Το μαλακό χρωματικό τετράχορδο Δι–Νη (8+14+8 = 30) και ο διαζευκτικός τόνος Νη–Πα. Δεσπόζοντες: Βου, Δι, Ζω.'},
+  {n:'Ήχος γ΄',g:'Εναρμόνιο',b:'Γα',f:['Γα','Δι','Κε','Ζω','Νη'],iv:[12,12,6,12],d:['Γα','Κε'],acc:{Ζω:'ύφεση'},t:'Βάση ο Γα. Το εναρμόνιο τετράχορδο Γα–Ζω (12+12+6 = 30), με τον Ζω σε ύφεση, και τόνος Ζω–Νη. Δεσπόζοντες: Γα, Κε, Πα.'},
+  {n:'Ήχος δ΄',g:'Διατονικό',b:'Δι',f:['Δι','Κε','Ζω','Νη','Πα'],iv:[12,10,8,12],d:['Δι','Ζω'],t:'Εδώ ο παπαδικός δ΄ (Άγια) με βάση τον Δι. Στο στιχηραρικό έχει βάση τον Πα, στο ειρμολογικό (Λέγετος) τον Βου. Δεσπόζοντες του Άγια: Δι, Ζω, Βου.'},
+  {n:'Ήχος πλ. δ΄',g:'Διατονικό',b:'Νη',f:['Νη','Πα','Βου','Γα','Δι'],iv:[12,10,8,12],d:['Νη','Βου','Δι'],t:'Βάση ο Νη: η φυσική κλίμακα. Τετράχορδο Νη–Γα (12+10+8 = 30) και διαζευκτικός τόνος Γα–Δι. Κατά τριφωνία μεταφέρει τη βάση στον Γα.'},
+  {n:'Ήχος πλ. α΄',g:'Διατονικό',b:'Πα',f:['Πα','Βου','Γα','Δι','Κε'],iv:[10,8,12,12],d:['Πα','Δι','Κε'],t:'Βάση ο Πα στα στιχηραρικά και παπαδικά, ο Κε στα ειρμολογικά (τροχός). Ίδια διαστήματα με τον α΄· η διαφορά είναι στο μέλος, στα απηχήματα και στις καταλήξεις.'},
+  {n:'Ήχος πλ. β΄',g:'Χρωματικό (σκληρό)',b:'Πα',f:['Πα','Βου','Γα','Δι','Κε'],iv:[6,20,4,12],d:['Πα','Δι'],acc:{Βου:'ύφεση',Γα:'δίεση'},t:'Βάση ο Πα. Το σκληρό χρωματικό τετράχορδο Πα–Δι (6+20+4 = 30), με ύφεση στον Βου και δίεση στον Γα, και διαζευκτικός τόνος Δι–Κε.'},
+  {n:'Ήχος βαρύς',g:'Εναρμόνιο',b:'Γα',f:['Γα','Δι','Κε','Ζω','Νη'],iv:[12,12,6,12],d:['Γα','Δι','Ζω'],acc:{Ζω:'ύφεση'},t:'Εδώ ο βαρύς εναρμόνιος εκ του Γα, με την κλίμακα του γ΄ ήχου. Υπάρχει και βαρύς διατονικός εκ του Ζω (φυσικού) και βαρύς εναρμόνιος με τον Ζω σε ύφεση.'}
+ ];
+ let cur=0, ctx=null, playing=null;
+ const box=document.getElementById('ekarta'), $=id=>document.getElementById(id);
+ function pitches(e){ let p=POS[e.f[0]]; return [p].concat(e.iv.map(v=>p+=v)); }
+ function show(k){ cur=(k+8)%8; const e=E[cur]; stop();
+  $('ektitle').textContent=e.n+' · πεντάχορδο';
+  let h=''; e.f.forEach((f,i)=>{ if(i>0){ const v=e.iv[i-1]; h+=`<div class="iv"><b>${v}</b>${IVN[v]||''}</div>`; }
+    h+=`<div class="nt${i===0?' base':''}${e.d.includes(f)?' dsp':''}" data-i="${i}">${f}${e.acc&&e.acc[f]?` <small>${e.acc[f]}</small>`:''}${i===0?' <small>βάση</small>':''}</div>`; });
+  // η column-reverse θέλει τη σειρά από κάτω προς τα πάνω: φθόγγος, διάστημα, φθόγγος...
+  $('eklad').innerHTML=h;
+  $('ekmeta').innerHTML=`<b>Γένος</b><span>${e.g}</span><b>Βάση</b><span>${e.b}</span><b>Διαστήματα</b><span>${e.iv.join(' + ')} = ${e.iv.reduce((a,b)=>a+b,0)} μόρια</span><b>Δεσπόζοντες</b><span>${e.d.join(', ')}</span>`;
+  $('eknote').textContent=e.t;
+  box.classList.add('show'); }
+ function stop(){ if(playing){ playing.forEach(o=>{ try{o.stop()}catch(x){} }); playing=null; } document.querySelectorAll('#eklad .nt.play').forEach(n=>n.classList.remove('play')); $('ekplay').textContent='▶ Άκουσε το πεντάχορδο'; clearTimeout(EK._t); }
+ function play(){ if(playing){ stop(); return; }
+  try{ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)(); if(ctx.state==='suspended') ctx.resume(); }catch(x){ return; }
+  const e=E[cur], P=pitches(e);
+  const f=m=>256*Math.pow(2,m/72);   // Νη = 256 παλμοί (Επιτροπή), 72 ίσα μόρια στη διαπασών
+  const seq=[0,1,2,3,4,3,2,1,0], T=.62, t0=ctx.currentTime+.08, osc=[];
+  const voice=(fr,st,du,vol,type)=>{ const o=ctx.createOscillator(), g=ctx.createGain(); o.type=type; o.frequency.value=fr; g.gain.setValueAtTime(0,st); g.gain.linearRampToValueAtTime(vol,st+.04); g.gain.setValueAtTime(vol,st+du-.08); g.gain.linearRampToValueAtTime(0,st+du); o.connect(g).connect(ctx.destination); o.start(st); o.stop(st+du+.02); osc.push(o); };
+  if($('ekison').checked) voice(f(P[0]),t0,seq.length*T+.3,.06,'sine');
+  seq.forEach((i,k)=>{ voice(f(P[i]),t0+k*T,T*.96,.16,'triangle'); voice(f(P[i])*2,t0+k*T,T*.96,.035,'sine'); });
+  playing=osc; $('ekplay').textContent='■ Διακοπή';
+  const nts=[...document.querySelectorAll('#eklad .nt')];
+  seq.forEach((i,k)=>setTimeout(()=>{ if(!playing) return; nts.forEach(n=>n.classList.toggle('play',+n.dataset.i===i)); },(t0-ctx.currentTime+k*T)*1000));
+  EK._t=setTimeout(stop,(seq.length*T+.5)*1000); }
+ $('ekx').onclick=()=>{ stop(); box.classList.remove('show'); };
+ box.addEventListener('click',e=>{ if(e.target===box){ stop(); box.classList.remove('show'); } });
+ $('ekplay').onclick=play; $('ekprev').onclick=()=>show(cur-1); $('eknext').onclick=()=>show(cur+1);
+ document.addEventListener('keydown',e=>{ if(!box.classList.contains('show')) return; if(e.code==='Escape'){ stop(); box.classList.remove('show'); } else if(e.code==='ArrowLeft') show(cur-1); else if(e.code==='ArrowRight') show(cur+1); else if(e.code==='Space'||e.code==='Enter'){ e.preventDefault(); play(); } });
+ // ποιος ήχος βρίσκεται κάτω από ένα σημείο του τροχού (συντεταγμένες viewBox)
+ function echoAt(bx,by){ const dx=bx-CX, dy=by-CY, d=Math.hypot(dx,dy); if(d<HUB||d>R2+24) return -1; const a=Math.atan2(dy,dx);
+  if(d<R1-4){ let best=-1,bd=9; spokeStart.forEach((ri,s)=>{ const q=Math.abs(Math.atan2(Math.sin(a-nodes[ri].a),Math.cos(a-nodes[ri].a))); if(q<bd){bd=q;best=s;} }); return best; }
+  const st=nodes[spokeStart[0]].a-HW; let x=((a-st)%(2*Math.PI)+2*Math.PI)%(2*Math.PI); return Math.floor(x/(Math.PI/4))%8; }
+ return {show,echoAt,E};
+})();
+/* κλικ στον τροχό: με ανοιχτό φακό ανοίγει η κάρτα του ήχου· το όνομα του ήχου στο χείλος την ανοίγει πάντα */
+document.getElementById('board').addEventListener('click',e=>{
+ if(e.target.closest('.arw')||e.target.closest('.pawn')) return;
+ const t=e.target.closest('text'); if(t&&/^Ήχος/.test(t.textContent)){ const k=ECHOI.indexOf(t.textContent.trim()); if(k>=0){ e.stopPropagation(); EK.show(k); return; } }
+ if(!document.body.classList.contains('lens')) return;
+ const r=e.currentTarget.getBoundingClientRect(), s=900/r.width, k=EK.echoAt((e.clientX-r.left)*s,(e.clientY-r.top)*s);
+ if(k>=0){ e.stopPropagation(); e.preventDefault(); EK.show(k); } },true);
 </script>
 </body>
 </html>
