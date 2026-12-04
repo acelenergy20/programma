@@ -427,7 +427,7 @@ body.lens #board{cursor:none}
 #ekarta .eksrc{font-size:12px;color:var(--soft);margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
 #ekarta .eknav{display:flex;justify-content:space-between;margin-top:10px}
 </style>
-<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261204231922";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261204232825";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1113,7 +1113,7 @@ const NET=(function(){
  function leave(){ st.on=false; try{ ws&&ws.close(); }catch(e){} st.seat=-1; st.seats=[]; chip(); lob(); }
  function chip(){ const c=document.getElementById('netchip'); if(!c) return; c.style.display=st.on?'inline-block':'none'; if(st.on) c.textContent=`🌐 ${st.code} · Ψάλτης ${st.seat+1}`;
    const host=!st.on||st.seat===0; document.getElementById('newg').style.display=host?'':'none'; document.getElementById('npl').style.display=st.on?'none':''; render(); }
- function lob(msg){ const b=document.getElementById('netbody'); if(!b) return; const link=location.origin+location.pathname+'?k='+st.code;
+ function lob(msg){ const b=document.getElementById('netbody'); if(!b) return; const link='https://programma.politisk.gr/kyrilleion/?k='+st.code; // η πρόσκληση ανοίγει τη σελίδα υποδοχής (προεπισκόπηση σε Viber/email, παιχνίδι ή εγκατάσταση)
    if(!st.on){ b.innerHTML=`<p>Παίξτε με έως τρεις ακόμη ψάλτες, ο καθένας από τη δική του συσκευή.</p>
      <label class="nl">Το όνομά σας <input id="netname" class="pname" value="${safe(st.myName)}" placeholder="όνομα"></label>
      <div class="nrow"><button class="btn pri" id="netnew">Νέο παιχνίδι με κωδικό</button></div>
@@ -1129,7 +1129,7 @@ const NET=(function(){
      <p style="font-size:13px;opacity:.8;word-break:break-all">${link}</p><ul class="nseats">${rows}</ul>
      ${st.seat===0?`<div class="nrow"><button class="btn pri" id="netstart" ${st.seats.length<2?'disabled':''}>Έναρξη με ${st.seats.length} ψάλτες</button></div>`:'<p>Τη έναρξη την κάνει ο Ψάλτης 1.</p>'}
      <div class="nrow"><button class="btn" id="netleave">Αποχώρηση</button></div><p class="nmsg">${msg||''}</p>`;
-     document.getElementById('netshare').onclick=async()=>{ const txt=`Ελάτε να παίξουμε Κυρίλλειον, το παιχνίδι γνώσεων ψαλτικής! Κωδικός: ${st.code}`; try{ if(navigator.share){ await navigator.share({title:'Κυρίλλειον',text:txt,url:link}); return; } }catch(e){ return; } try{ await navigator.clipboard.writeText(txt+'\n'+link); lob('Το μήνυμα με τον σύνδεσμο αντιγράφηκε· επικολλήστε το σε email, Viber ή WhatsApp.'); }catch(e){ lob('Στείλτε τον σύνδεσμο από πάνω.'); } };
+     document.getElementById('netshare').onclick=async()=>{ const txt=`Ελάτε να παίξουμε Κυρίλλειον, το παιχνίδι γνώσεων ψαλτικής! Κωδικός: ${st.code}. Πατήστε τον σύνδεσμο για να μπείτε στην παρτίδα ή να εγκαταστήσετε την εφαρμογή.`; try{ if(navigator.share){ await navigator.share({title:'Κυρίλλειον',text:txt,url:link}); return; } }catch(e){ return; } try{ await navigator.clipboard.writeText(txt+'\n'+link); lob('Το μήνυμα με τον σύνδεσμο αντιγράφηκε· επικολλήστε το σε email, Viber ή WhatsApp.'); }catch(e){ lob('Στείλτε τον σύνδεσμο από πάνω.'); } };
      document.getElementById('netcopy').onclick=()=>{ try{ navigator.clipboard.writeText(link); lob('Ο σύνδεσμος αντιγράφηκε.'); }catch(e){ lob('Αντιγράψτε τον σύνδεσμο από πάνω.'); } };
      const sb=document.getElementById('netstart'); if(sb) sb.onclick=()=>{ document.getElementById('netbox').classList.remove('show'); window.SOLO=false; newGame(); guideNet(); };
      document.getElementById('netleave').onclick=leave; } }
