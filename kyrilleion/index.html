@@ -376,7 +376,7 @@ function waitGate(){if(g&&getComputedStyle(g).display!=='none'){setTimeout(waitG
   </footer>
 </div>
 <script id="kinvite">(function(){
- var KYR_STORE_LIVE=false; // γίνεται true όταν δημοσιευτεί η εφαρμογή στο Microsoft Store
+ var KYR_STORE_LIVE=true; // γίνεται true όταν δημοσιευτεί η εφαρμογή στο Microsoft Store
  try{ if(KYR_STORE_LIVE){ var st=document.getElementById('kstore'); if(st) st.style.display='inline-block'; } }catch(e){}
  var k=null; try{ k=new URLSearchParams(location.search).get('k'); }catch(e){}
  if(!k||!/^[A-Za-z0-9-]{3,16}$/.test(k)) return;
