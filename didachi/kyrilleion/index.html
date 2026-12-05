@@ -380,6 +380,28 @@ body.zoom #zhint{display:block}
 <style>.kbh{opacity:.75;font-size:13px}@media (hover:none),(pointer:coarse){.kbh{display:none}}</style><style id="kpal2">.ssub,h1 .sub{color:#ffb07a!important}.sded{color:#ece6da!important;white-space:normal!important;max-width:min(860px,88vw);margin-left:auto;margin-right:auto;line-height:1.5;text-wrap:balance}</style>
 <style id="kchrys">#botrow .btier{opacity:.45;transition:opacity .3s}#botrow .btier.on{opacity:1;color:#ffb07a;font-weight:700}#botrow .btn.bot{transition:opacity .3s,filter .3s,box-shadow .3s}#botrow .btn.bot.off{opacity:.38;filter:grayscale(.85)}#botrow .btn.bot.on{opacity:1;filter:none;box-shadow:0 0 0 1px rgba(240,138,62,.55),0 0 14px rgba(240,138,62,.25)}#botrow .btn.bot.off.pri{opacity:.7;filter:grayscale(.3)}</style>
 <style id="kboat2">#sboat .sail{top:auto!important;bottom:2px;width:150px!important;opacity:.92;transform-origin:50% 100%;animation-name:voyage2!important}@media(max-width:700px){#sboat .sail{bottom:64px;width:96px!important}}@keyframes voyage2{0%{left:-280px;transform:scale(.55)}24%{transform:scale(.9)}48%{left:calc(100% + 40px);transform:scale(.55)}50%{left:calc(100% + 40px);transform:scale(.55)}74%{transform:scale(.9)}98%{left:-280px;transform:scale(.55)}100%{left:-280px;transform:scale(.55)}}</style>
+<style id="kboat3">
+#sboat{z-index:0!important}#splash .sframe,#splash .scap{z-index:2}
+#sboat .sail{left:0!important;bottom:0;top:auto!important;width:200px!important;transform-origin:50% 100%;animation:voyage3 36s cubic-bezier(.45,.05,.55,.95) infinite!important;will-change:transform,opacity}
+#sboat .bface{animation:face3 36s step-end infinite!important;transform:perspective(700px) scaleX(-1) rotateY(24deg) rotateX(6deg)}
+/* α΄ σκέλος: έρχεται από μακριά (αριστερά, ψηλότερα, μικρό) και βγαίνει κοντά (δεξιά, χαμηλά, μεγάλο)· β΄ σκέλος: η αντίστροφη πορεία */
+@keyframes voyage3{
+ 0%  {transform:translate(-6vw,-12vh) scale(.26);opacity:0}
+ 4%  {transform:translate(2vw,-11vh) scale(.3);opacity:.6}
+ 44% {transform:translate(80vw,0) scale(.82);opacity:1}
+ 49% {transform:translate(104vw,2vh) scale(.92);opacity:1}
+ 50% {transform:translate(104vw,2vh) scale(.92);opacity:1}
+ 55% {transform:translate(80vw,0) scale(.82);opacity:1}
+ 95% {transform:translate(2vw,-11vh) scale(.3);opacity:.6}
+ 100%{transform:translate(-6vw,-12vh) scale(.26);opacity:0}}
+@keyframes face3{
+ 0%  {transform:perspective(700px) scaleX(-1) rotateY(24deg) rotateX(6deg)}
+ 50% {transform:perspective(700px) scaleX(1) rotateY(24deg) rotateX(6deg)}}
+@media(max-width:700px){#sboat .sail{width:130px!important;bottom:56px}
+ @keyframes voyage3{0%{transform:translate(-10vw,-10vh) scale(.3);opacity:0}4%{transform:translate(0,-9vh) scale(.34);opacity:.6}44%{transform:translate(66vw,-1vh) scale(1);opacity:1}49%{transform:translate(104vw,2vh) scale(1.1);opacity:1}50%{transform:translate(104vw,2vh) scale(1.1);opacity:1}55%{transform:translate(66vw,-1vh) scale(1);opacity:1}95%{transform:translate(0,-9vh) scale(.34);opacity:.6}100%{transform:translate(-10vw,-10vh) scale(.3);opacity:0}}}
+@media (prefers-reduced-motion:reduce){#sboat .sail{animation-duration:72s!important}}
+</style>
+
 <style id="kmodefix">.modal{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.modal.show{align-items:flex-start}.modal>.qcard{margin:auto 0;flex-shrink:0}#botrow{gap:6px!important}#botrow .btn.bot{flex:0 1 auto!important;font-size:14px!important;padding:6px 12px!important}#lvlrow .btn small{font-size:11px!important}#lvlnote:empty{display:none}</style>
 <style id="viewpatch">
 /* πλήρης οθόνη και φακός: μόνο σε υπολογιστή */
@@ -427,7 +449,7 @@ body.lens #board{cursor:none}
 #ekarta .eksrc{font-size:12px;color:var(--soft);margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
 #ekarta .eknav{display:flex;justify-content:space-between;margin-top:10px}
 </style>
-<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261204232825";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261205065040";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
