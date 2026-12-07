@@ -404,20 +404,21 @@ body.zoom #zhint{display:block}
  @keyframes voyage3{0%{transform:translate(-10vw,-10vh) scale(.3);opacity:0}4%{transform:translate(0,-9vh) scale(.34);opacity:.6}44%{transform:translate(66vw,-1vh) scale(1);opacity:1}49%{transform:translate(104vw,2vh) scale(1.1);opacity:1}50%{transform:translate(104vw,2vh) scale(1.1);opacity:1}55%{transform:translate(66vw,-1vh) scale(1);opacity:1}95%{transform:translate(0,-9vh) scale(.34);opacity:.6}100%{transform:translate(-10vw,-10vh) scale(.3);opacity:0}}}
 @media (prefers-reduced-motion:reduce){#sboat .sail{animation-duration:72s!important}}
 </style>
-<style id="kboat4">
+<style id="kboat4">/* boat-opaque 7/12 */
+#sboat .sail{opacity:1}
 #sboat{z-index:5!important}
 #sboat .sail{top:50%!important;bottom:auto!important;width:210px!important}
 @keyframes voyage3{
  0%  {transform:translate(-6vw,-20vh) scale(.28);opacity:0}
- 4%  {transform:translate(2vw,-19vh) scale(.32);opacity:.7}
+ 4%  {transform:translate(2vw,-19vh) scale(.32);opacity:1}
  44% {transform:translate(80vw,6vh) scale(1);opacity:1}
  49% {transform:translate(104vw,9vh) scale(1.1);opacity:1}
  50% {transform:translate(104vw,9vh) scale(1.1);opacity:1}
  55% {transform:translate(80vw,6vh) scale(1);opacity:1}
- 95% {transform:translate(2vw,-19vh) scale(.32);opacity:.7}
+ 95% {transform:translate(2vw,-19vh) scale(.32);opacity:1}
  100%{transform:translate(-6vw,-20vh) scale(.28);opacity:0}}
 @media(max-width:700px){#sboat .sail{width:140px!important}
- @keyframes voyage3{0%{transform:translate(-10vw,-14vh) scale(.3);opacity:0}4%{transform:translate(0,-13vh) scale(.34);opacity:.7}44%{transform:translate(66vw,5vh) scale(1);opacity:1}49%{transform:translate(104vw,8vh) scale(1.08);opacity:1}50%{transform:translate(104vw,8vh) scale(1.08);opacity:1}55%{transform:translate(66vw,5vh) scale(1);opacity:1}95%{transform:translate(0,-13vh) scale(.34);opacity:.7}100%{transform:translate(-10vw,-14vh) scale(.3);opacity:0}}}
+ @keyframes voyage3{0%{transform:translate(-10vw,-14vh) scale(.3);opacity:0}4%{transform:translate(0,-13vh) scale(.34);opacity:1}44%{transform:translate(66vw,5vh) scale(1);opacity:1}49%{transform:translate(104vw,8vh) scale(1.08);opacity:1}50%{transform:translate(104vw,8vh) scale(1.08);opacity:1}55%{transform:translate(66vw,5vh) scale(1);opacity:1}95%{transform:translate(0,-13vh) scale(.34);opacity:1}100%{transform:translate(-10vw,-14vh) scale(.3);opacity:0}}}
 </style>
 
 
@@ -468,7 +469,7 @@ body.lens #board{cursor:none}
 #ekarta .eksrc{font-size:12px;color:var(--soft);margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
 #ekarta .eknav{display:flex;justify-content:space-between;margin-top:10px}
 </style>
-<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261207111604";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261207124948";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
