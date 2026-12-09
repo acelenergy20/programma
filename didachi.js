@@ -170,7 +170,7 @@
         if (!seen) setTimeout(() => this.welcome(), 900);
       }
       if (this.state.open || this.hasAttribute('page')) this.toggle(true);
-      try { const pq = new URLSearchParams(location.search).get('q'); if (pq) { this.toggle(true); const t = this.$('textarea'); t.value = pq.slice(0, 1200); t.dispatchEvent(new Event('input')); t.focus(); } } catch (e) {}
+      try { const pq = new URLSearchParams(location.search).get('q'); if (pq) { this.toggle(true); const t = this.$('textarea'); t.value = pq.slice(0, 1200); t.dispatchEvent(new Event('input')); t.focus(); if (/^Στο Κυρίλλειον με ρώτησαν/.test(pq)) { history.replaceState(null, '', location.pathname); setTimeout(() => this.send(), 300); } } } catch (e) {} /* 9/12: αυτόματη αποστολή από το Κυρίλλειον */
     }
     welcome() {
       if (this.$('.wb') || !this.$('.panel').hidden) return;
