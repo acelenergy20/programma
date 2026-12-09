@@ -422,7 +422,15 @@ body.zoom #zhint{display:block}
 </style>
 
 
-<style id="kscap9">#splash .scap{position:relative;z-index:7!important}#splash .scap::before{content:"";position:absolute;inset:-6px -18px;z-index:-1;border-radius:14px;background:radial-gradient(ellipse at center,rgba(8,18,44,.72),rgba(8,18,44,0) 75%)}</style><style id="kcolor9">
+<style id="kscap9">#splash .scap{position:relative;z-index:7!important}#splash .scap::before{content:"";position:absolute;inset:-6px -18px;z-index:-1;border-radius:14px;background:radial-gradient(ellipse at center,rgba(8,18,44,.72),rgba(8,18,44,0) 75%)}</style><style id="klvlguide">/* lvlguide 9/12 */
+#lvlhelp{font-size:13px;line-height:1.45;opacity:.85;margin:0 0 8px}
+#lvldesc{font-size:13.5px;line-height:1.45;margin:2px 0 10px;padding:8px 10px;border-radius:10px;border-left:4px solid var(--kc,#d9b45a);background:color-mix(in srgb,var(--kc,#d9b45a) 14%,transparent)}
+#lvldesc:empty{display:none}
+#lvldesc b{color:var(--kc2,#ffd27a)}
+.kstep{font-weight:700;letter-spacing:.01em}
+#lvlrow.kpick{animation:kpick 1.6s ease-in-out infinite;border-radius:14px}
+@keyframes kpick{0%,100%{box-shadow:0 0 0 0 rgba(255,210,122,0)}50%{box-shadow:0 0 0 4px rgba(255,210,122,.55)}}
+</style><style id="kcolor9">
 /* 9/12: χρώμα στα επίπεδα και στους ψηφιακούς αντιπάλους */
 #lvlrow .btn[data-l="1"],#botrow .btn[data-b="vast"],#botrow .btn[data-b="kan"]{--kc:#3fa45b;--kc2:#7fd08f}
 #lvlrow .btn[data-l="2"],#botrow .btn[data-b="domA"],#botrow .btn[data-b="domB"]{--kc:#3a74d1;--kc2:#86b3ff}
@@ -483,7 +491,7 @@ body.lens #board{cursor:none}
 #ekarta .eksrc{font-size:12px;color:var(--soft);margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
 #ekarta .eknav{display:flex;justify-content:space-between;margin-top:10px}
 </style>
-<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261209151720";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261209155244";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -607,8 +615,8 @@ body.lens #board{cursor:none}
 </div></div></div>
 <div class="modal" id="modebox"><div class="qcard" style="max-width:520px"><div class="qhead" style="background:var(--acc)"><span>Πώς θα παίξετε;</span><button class="btn" id="modex" style="padding:2px 10px">✕</button></div><div class="qbody mode">
  <label class="nl">Το όνομά σας <input id="modename" class="pname" placeholder="όνομα"></label>
- <div class="nl" style="margin:4px 0 2px">Το επίπεδό σας</div><div id="lvlrow" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px"><button class="btn" data-l="1" onclick="setLevel(1);try{BOT.level(1);ADAPT.level(1)}catch(e){}" style="flex:1 1 30%">🌱 Κατ' εμπειρίαν<small style="display:block;font-size:12px;opacity:.8">Α΄ έτος</small></button><button class="btn" data-l="2" onclick="setLevel(2);try{BOT.level(2);ADAPT.level(2)}catch(e){}" style="flex:1 1 30%">📖 Κατά τέχνην<small style="display:block;font-size:12px;opacity:.8">Β΄ έτος και άνω</small></button><button class="btn" data-l="3" onclick="setLevel(3);try{BOT.level(3);ADAPT.level(3)}catch(e){}" style="flex:1 1 30%">🎼 Καθ' επιστήμην<small style="display:block;font-size:12px;opacity:.8">όλη η ύλη</small></button></div><div id="lvlnote" style="font-size:12px;opacity:.85;margin:0 0 8px;line-height:1.4"></div>
- <div class="nl" style="margin:6px 0 2px">Ψηφιακοί αντίπαλοι στο «Μόνος μου» <small style="opacity:.75">(έως 3)</small></div><div id="botrow" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"></div><button class="btn mbig" id="msolo">🎓 Μόνος μου<small>εξάσκηση και μελέτη, με τον δικό μου ρυθμό</small></button>
+ <div class="nl kstep" style="margin:4px 0 2px">① Διαλέξτε το επίπεδό σας</div><div id="lvlhelp">Το επίπεδο ορίζει ποιες ερωτήσεις θα σας τύχουν και πόσο δυνατοί θα είναι οι ψηφιακοί αντίπαλοι. Διαλέξτε όπου νιώθετε άνετα· μπορείτε να το αλλάξετε όποτε θέλετε, και μετά από 20 απαντήσεις το παιχνίδι σας προτείνει το επίπεδο που σας ταιριάζει.</div><div id="lvlrow" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px"><button class="btn" data-l="1" onclick="setLevel(1);try{BOT.level(1);ADAPT.level(1)}catch(e){}" style="flex:1 1 30%">🌱 Κατ' εμπειρίαν<small style="display:block;font-size:12px;opacity:.8">Α΄ έτος</small></button><button class="btn" data-l="2" onclick="setLevel(2);try{BOT.level(2);ADAPT.level(2)}catch(e){}" style="flex:1 1 30%">📖 Κατά τέχνην<small style="display:block;font-size:12px;opacity:.8">Β΄ έτος και άνω</small></button><button class="btn" data-l="3" onclick="setLevel(3);try{BOT.level(3);ADAPT.level(3)}catch(e){}" style="flex:1 1 30%">🎼 Καθ' επιστήμην<small style="display:block;font-size:12px;opacity:.8">όλη η ύλη</small></button></div><div id="lvlnote" style="font-size:12px;opacity:.85;margin:0 0 8px;line-height:1.4"></div>
+ <div id="lvldesc"></div><div class="nl kstep" style="margin:6px 0 2px">② Ψηφιακοί αντίπαλοι στο «Μόνος μου» <small style="opacity:.75">(έως 3)</small></div><div id="botrow" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"></div><div class="nl kstep" style="margin:10px 0 4px">③ Ξεκινήστε: μόνος ή με παρέα</div><button class="btn mbig" id="msolo">🎓 Μόνος μου<small>εξάσκηση και μελέτη, με τον δικό μου ρυθμό</small></button>
  <button class="btn mbig pri" id="mhost">👥 Με άλλους ψάλτες<small>παίρνω κωδικό και τον στέλνω σε έως 3 ψάλτες</small></button>
  <button class="btn mbig" id="mjoin">🔑 Έχω κωδικό<small>μπαίνω σε παιχνίδι που άνοιξε άλλος</small></button>
 </div></div></div>
@@ -680,7 +688,7 @@ let curEcho=-1;
 let LEVEL=1; try{LEVEL=+localStorage.getItem('kyrLevel')||1}catch(e){}
 const LEVELS=[null,{n:'Κατ\' εμπειρίαν',min:1,max:1},{n:'Κατά τέχνην',min:2,max:9},{n:'Καθ\' επιστήμην',min:1,max:9}];
 const byCat={}; function buildByCat(){ CATS.forEach(c=>{ const all=BANK.filter(b=>b.c===c.k); const L=LEVELS[LEVEL], yy=b=>(b.y||b.d||1); let lv=all.filter(b=>yy(b)>=L.min&&yy(b)<=L.max); if(lv.length<15) lv=lv.concat(shuffle(all.filter(b=>!lv.includes(b))).slice(0,15-lv.length)); byCat[c.k]=lv; }); for(const k in decks) delete decks[k]; }
-function setLevel(n){ LEVEL=n; try{localStorage.setItem('kyrLevel',n)}catch(e){} buildByCat(); document.querySelectorAll('#lvlrow button').forEach(b=>b.classList.toggle('pri',+b.dataset.l===n)); try{BOT.ui()}catch(e){} }
+function setLevel(n){ try{lvlDesc(n)}catch(e){} LEVEL=n; try{localStorage.setItem('kyrLevel',n)}catch(e){} buildByCat(); document.querySelectorAll('#lvlrow button').forEach(b=>b.classList.toggle('pri',+b.dataset.l===n)); try{BOT.ui()}catch(e){} }
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const decks={}; buildByCat(); setTimeout(()=>setLevel(LEVEL),0); function draw(cat){ try{ const a=ADAPT.pick(cat); if(a) return a; }catch(e){} if(!decks[cat]||!decks[cat].length) decks[cat]=shuffle(byCat[cat].slice()); return decks[cat].pop(); }
 document.getElementById('legend').innerHTML=CATS.map(c=>`<span><i class="dot" style="background:${c.c}"></i>${c.k}</span>`).join('');
@@ -887,6 +895,15 @@ const BOT=(function(){
  return {go:false,get sel(){return sel},tick,answer,seat,ui,level,R,prob};
 })();
 setTimeout(()=>BOT.ui(),0);
+
+/* lvlguide 9/12: περιγραφή επιπέδου και καθοδήγηση στην πρώτη επίσκεψη */
+const LVDESC={1:{c:'#3fa45b',c2:'#7fd08f',t:'<b>🌱 Κατ\' εμπειρίαν</b> · για όσους κάνουν τα πρώτα βήματα: ερωτήσεις από την ύλη του Α΄ έτους (φθόγγοι, βασικοί χαρακτήρες, ήχοι, ακολουθίες). Αντίπαλοι: Βαστακτής και Κανονάρχης.'},
+ 2:{c:'#3a74d1',c2:'#86b3ff',t:'<b>📖 Κατά τέχνην</b> · για όσους ήδη ψάλλουν: ύλη Β΄ έτους και άνω, με θεωρία, ορθογραφία και τυπικό σε βάθος. Αντίπαλοι: Α΄ και Β΄ Δομέστικος.'},
+ 3:{c:'#9a3fb5',c2:'#d79cf0',t:'<b>🎼 Καθ\' επιστήμην</b> · για δασκάλους και μελετητές: όλη η ύλη, μαζί με ιστορία, αρμονικά και τις λεπτομέρειες της Νέας Μεθόδου. Αντίπαλοι: Πρωτοψάλτης και Λαμπαδάριος.'}};
+function lvlDesc(n){ const d=document.getElementById('lvldesc'); if(!d) return; const x=LVDESC[n]; if(!x){ d.innerHTML=''; return; } d.style.setProperty('--kc',x.c); d.style.setProperty('--kc2',x.c2); d.innerHTML=x.t; }
+(function(){ let saved=null; try{ saved=localStorage.getItem('kyrLevel'); }catch(e){}
+  const row=document.getElementById('lvlrow'); if(!saved&&row){ row.classList.add('kpick'); row.addEventListener('click',()=>row.classList.remove('kpick'),{once:true}); }
+  setTimeout(()=>{ try{ lvlDesc(typeof LEVEL!=='undefined'?LEVEL:1); }catch(e){} },0); })();
 /* KYR-CHRYS ---------- επίπεδα κατά τον Χρύσανθο (§§ 409–411) και αυτόματη πρόταση ---------- */
 function autoLevel(){ const note=document.getElementById('lvlnote'); const S=ADAPT.state||{}; let tot=0, w=0;
  for(const c in (S.n||{})){ const n=S.n[c]||0; if(S.th&&S.th[c]!=null){ tot+=n; w+=n*S.th[c]; } }
