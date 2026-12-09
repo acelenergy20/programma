@@ -430,7 +430,23 @@ body.zoom #zhint{display:block}
 .kstep{font-weight:700;letter-spacing:.01em}
 #lvlrow.kpick{animation:kpick 1.6s ease-in-out infinite;border-radius:14px}
 @keyframes kpick{0%,100%{box-shadow:0 0 0 0 rgba(255,210,122,0)}50%{box-shadow:0 0 0 4px rgba(255,210,122,.55)}}
-</style><style id="kcolor9">
+</style><style id="kroles">/* kroles 9/12 */
+#rolesbtn{background:none;border:0;color:#ffd27a;font:inherit;font-size:13px;cursor:pointer;padding:0 0 6px;text-decoration:underline dotted}
+#rolesbox{display:none;font-size:13px;line-height:1.5;margin:0 0 10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,210,122,.35)}
+#rolesbox.on{display:block}
+#rolesbox ul{margin:6px 0 0;padding-left:18px}#rolesbox li{margin:4px 0}#rolesbox p{margin:0}
+</style><style id="ksteps">
+#modebox .mstep{display:none}#modebox .mstep.on{display:block;animation:mfade .25s ease}
+@keyframes mfade{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.mprog{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 8px}
+.mprog span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;border:2px solid rgba(217,180,90,.6);opacity:.6}
+.mprog span.on{background:#d9b45a;color:#2a1a05;opacity:1}.mprog span.done{background:#3f8a4f;border-color:#3f8a4f;color:#fff;opacity:1}
+.mprog i{width:40px;height:3px;border-radius:2px;background:rgba(217,180,90,.35)}.mprog i.on{background:#d9b45a}
+#modebox .mbig.msel{outline:3px solid #ffd27a;outline-offset:1px;box-shadow:0 0 0 6px rgba(255,210,122,.25)}
+#modebox .mbig.msel{background:linear-gradient(180deg,#f3d77e,#d9b45a)!important;color:#2a1a05!important}#modebox .mbig.msel small{color:#3a2a10!important;opacity:.9}
+.mnav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}.mnav .btn{flex:0 0 auto;padding:10px 18px;font-size:16px}
+</style>
+<style id="kcolor9">
 /* 9/12: χρώμα στα επίπεδα και στους ψηφιακούς αντιπάλους */
 #lvlrow .btn[data-l="1"],#botrow .btn[data-b="vast"],#botrow .btn[data-b="kan"]{--kc:#3fa45b;--kc2:#7fd08f}
 #lvlrow .btn[data-l="2"],#botrow .btn[data-b="domA"],#botrow .btn[data-b="domB"]{--kc:#3a74d1;--kc2:#86b3ff}
@@ -491,7 +507,7 @@ body.lens #board{cursor:none}
 #ekarta .eksrc{font-size:12px;color:var(--soft);margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
 #ekarta .eknav{display:flex;justify-content:space-between;margin-top:10px}
 </style>
-<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261209155244";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261209174140";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -614,11 +630,19 @@ body.lens #board{cursor:none}
  <div style="padding-top:10px"><div style="font-size:15px;margin-bottom:6px">Πεδία ερωτήσεων</div><div id="legslot"></div></div>
 </div></div></div>
 <div class="modal" id="modebox"><div class="qcard" style="max-width:520px"><div class="qhead" style="background:var(--acc)"><span>Πώς θα παίξετε;</span><button class="btn" id="modex" style="padding:2px 10px">✕</button></div><div class="qbody mode">
- <label class="nl">Το όνομά σας <input id="modename" class="pname" placeholder="όνομα"></label>
- <div class="nl kstep" style="margin:4px 0 2px">① Διαλέξτε το επίπεδό σας</div><div id="lvlhelp">Το επίπεδο ορίζει ποιες ερωτήσεις θα σας τύχουν και πόσο δυνατοί θα είναι οι ψηφιακοί αντίπαλοι. Διαλέξτε όπου νιώθετε άνετα· μπορείτε να το αλλάξετε όποτε θέλετε, και μετά από 20 απαντήσεις το παιχνίδι σας προτείνει το επίπεδο που σας ταιριάζει.</div><div id="lvlrow" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px"><button class="btn" data-l="1" onclick="setLevel(1);try{BOT.level(1);ADAPT.level(1)}catch(e){}" style="flex:1 1 30%">🌱 Κατ' εμπειρίαν<small style="display:block;font-size:12px;opacity:.8">Α΄ έτος</small></button><button class="btn" data-l="2" onclick="setLevel(2);try{BOT.level(2);ADAPT.level(2)}catch(e){}" style="flex:1 1 30%">📖 Κατά τέχνην<small style="display:block;font-size:12px;opacity:.8">Β΄ έτος και άνω</small></button><button class="btn" data-l="3" onclick="setLevel(3);try{BOT.level(3);ADAPT.level(3)}catch(e){}" style="flex:1 1 30%">🎼 Καθ' επιστήμην<small style="display:block;font-size:12px;opacity:.8">όλη η ύλη</small></button></div><div id="lvlnote" style="font-size:12px;opacity:.85;margin:0 0 8px;line-height:1.4"></div>
- <div id="lvldesc"></div><div class="nl kstep" style="margin:6px 0 2px">② Ψηφιακοί αντίπαλοι στο «Μόνος μου» <small style="opacity:.75">(έως 3)</small></div><div id="botrow" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"></div><div class="nl kstep" style="margin:10px 0 4px">③ Ξεκινήστε: μόνος ή με παρέα</div><button class="btn mbig" id="msolo">🎓 Μόνος μου<small>εξάσκηση και μελέτη, με τον δικό μου ρυθμό</small></button>
- <button class="btn mbig pri" id="mhost">👥 Με άλλους ψάλτες<small>παίρνω κωδικό και τον στέλνω σε έως 3 ψάλτες</small></button>
+<div id="mstep1" class="mstep on"><div class="mprog"><span class="on">1</span><i></i><span>2</span></div><div class="nl kstep" style="margin:2px 0 6px">① Πόσοι θα παίξουμε;</div> <label class="nl">Το όνομά σας <input id="modename" class="pname" placeholder="όνομα"></label>
+<button class="btn mbig" id="msolo">🎓 Μόνος μου<small>εξάσκηση και μελέτη, με τον δικό μου ρυθμό</small></button>
+ <button class="btn mbig" id="mhost">👥 Με άλλους ψάλτες<small>παίρνω κωδικό και τον στέλνω σε έως 3 ψάλτες</small></button>
  <button class="btn mbig" id="mjoin">🔑 Έχω κωδικό<small>μπαίνω σε παιχνίδι που άνοιξε άλλος</small></button>
+<div class="mnav"><span></span><button class="btn pri" id="mnext">Επόμενο →</button></div></div><div id="mstep2" class="mstep"><div class="mprog"><span class="done">✓</span><i class="on"></i><span class="on">2</span></div> <div class="nl kstep" style="margin:4px 0 2px">② Διαλέξτε το επίπεδό σας</div><div id="lvlhelp">Το επίπεδο ορίζει ποιες ερωτήσεις θα σας τύχουν και πόσο δυνατοί θα είναι οι ψηφιακοί αντίπαλοι. Διαλέξτε όπου νιώθετε άνετα· μπορείτε να το αλλάξετε όποτε θέλετε, και μετά από 20 απαντήσεις το παιχνίδι σας προτείνει το επίπεδο που σας ταιριάζει.</div><div id="lvlrow" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px"><button class="btn" data-l="1" onclick="setLevel(1);try{BOT.level(1);ADAPT.level(1)}catch(e){}" style="flex:1 1 30%">🌱 Κατ' εμπειρίαν<small style="display:block;font-size:12px;opacity:.8">Α΄ έτος</small></button><button class="btn" data-l="2" onclick="setLevel(2);try{BOT.level(2);ADAPT.level(2)}catch(e){}" style="flex:1 1 30%">📖 Κατά τέχνην<small style="display:block;font-size:12px;opacity:.8">Β΄ έτος και άνω</small></button><button class="btn" data-l="3" onclick="setLevel(3);try{BOT.level(3);ADAPT.level(3)}catch(e){}" style="flex:1 1 30%">🎼 Καθ' επιστήμην<small style="display:block;font-size:12px;opacity:.8">όλη η ύλη</small></button></div><div id="lvlnote" style="font-size:12px;opacity:.85;margin:0 0 8px;line-height:1.4"></div>
+ <div id="lvldesc"></div><div id="botsect"><div class="nl kstep" style="margin:6px 0 2px">③ Ψηφιακοί αντίπαλοι στο «Μόνος μου» <small style="opacity:.75">(έως 3)</small></div><button type="button" id="rolesbtn" onclick="document.getElementById('rolesbox').classList.toggle('on')">ⓘ Ποιος είναι ποιος;</button><div id="rolesbox"><p><b>Ο δεξιός και ο αριστερός χορός.</b> Στο αναλόγιο ψάλλουν εναλλάξ δύο χοροί, ο δεξιός και ο αριστερός. Οι τίτλοι των ψαλτών προέρχονται από τα οφφίκια της Μεγάλης Εκκλησίας της Κωνσταντινουπόλεως.</p><ul>
+<li><b>👑 Πρωτοψάλτης</b> · ο πρώτος του δεξιού χορού και επικεφαλής των ψαλτών του ναού. Ψάλλει τα σημαντικότερα μέλη και δίνει το ύφος και τον ρυθμό της ακολουθίας. Στο Οικουμενικό Πατριαρχείο είναι το ανώτερο ψαλτικό αξίωμα.</li>
+<li><b>🕯️ Λαμπαδάριος</b> · ο πρώτος του αριστερού χορού, δεύτερος στην ιεραρχία. Το όνομα σώζεται από τη βυζαντινή εποχή, όταν κρατούσε τη λαμπάδα στις επίσημες τελετές.</li>
+<li><b>📜 Α΄ Δομέστικος</b> · ο βοηθός του Πρωτοψάλτη στον δεξιό χορό· ψάλλει μαζί του και τον αναπληρώνει.</li>
+<li><b>📃 Β΄ Δομέστικος</b> · ο βοηθός του Λαμπαδαρίου στον αριστερό χορό.</li>
+<li><b>🎼 Βαστακτής</b> · ο μαθητευόμενος που «βαστά» το ίσον, τη σταθερή φωνή που στηρίζει το μέλος, και μαθαίνει δίπλα στους παλαιότερους.</li>
+<li><b>📖 Κανονάρχης</b> · νεαρός μαθητής που «κανοναρχεί»: απαγγέλλει δυνατά κάθε φράση του ύμνου πριν από τον χορό, για να την ψάλουν όλοι μαζί. Η τάξη αυτή σώζεται σήμερα κυρίως στο Άγιον Όρος.</li>
+<li><b>📚 Τυπικάρης</b> · ο γνώστης του Τυπικού: κρατά τα βιβλία και ορίζει τη σειρά της ακολουθίας, τι ψάλλεται, πότε και σε ποιον ήχο.</li></ul></div><div id="botrow" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"></div></div><div class="mnav"><button class="btn" id="mback">← Πίσω</button><button class="btn pri" id="mgo">Ξεκινάμε ▶</button></div></div>
 </div></div></div>
 <div class="modal" id="netbox"><div class="qcard" style="max-width:460px"><div class="qhead" style="background:var(--acc)"><span>🌐 Παιχνίδι εξ αποστάσεως</span><button class="btn" id="netx" style="padding:2px 10px">✕</button></div><div class="qbody" id="netbody"></div></div></div>
 <div id="tray"><div id="trayc"><div class="tt">ΑΝΑΒΑΣΗ · ΚΑΤΑΒΑΣΗ</div></div></div>
@@ -904,6 +928,18 @@ function lvlDesc(n){ const d=document.getElementById('lvldesc'); if(!d) return; 
 (function(){ let saved=null; try{ saved=localStorage.getItem('kyrLevel'); }catch(e){}
   const row=document.getElementById('lvlrow'); if(!saved&&row){ row.classList.add('kpick'); row.addEventListener('click',()=>row.classList.remove('kpick'),{once:true}); }
   setTimeout(()=>{ try{ lvlDesc(typeof LEVEL!=='undefined'?LEVEL:1); }catch(e){} },0); })();
+/* MSTEPS 9/12: δύο καρτέλες, πρώτα πόσοι παίζουμε, μετά επίπεδο */
+const MGO={}; let MMODE='solo';
+function mStep(n){ const a=document.getElementById('mstep1'), b=document.getElementById('mstep2'); if(!a||!b) return; a.classList.toggle('on',n==1); b.classList.toggle('on',n==2);
+  const bs=document.getElementById('botsect'); if(bs) bs.style.display=MMODE==='solo'?'':'none';
+  const g=document.getElementById('mgo'); if(g) g.textContent=MMODE==='solo'?'Ξεκινάμε ▶':(MMODE==='host'?'Ανοίγω παιχνίδι ▶':'Βάζω κωδικό ▶');
+  const q=document.querySelector('#modebox .qcard'); if(q) q.scrollTop=0; }
+function mPick(k){ MMODE=k; ['solo','host','join'].forEach(x=>{ const e=document.getElementById('m'+x); if(e){ e.classList.toggle('msel',x===k); e.setAttribute('aria-pressed',x===k); } }); }
+document.addEventListener('DOMContentLoaded',()=>{ ['solo','host','join'].forEach(x=>{ const e=document.getElementById('m'+x); if(e) e.addEventListener('click',ev=>{ ev.preventDefault(); mPick(x); }); });
+  const nx=document.getElementById('mnext'); if(nx) nx.onclick=()=>{ mStep(2); try{VOX.stop()}catch(e){} };
+  const bk=document.getElementById('mback'); if(bk) bk.onclick=()=>mStep(1);
+  const go=document.getElementById('mgo'); if(go) go.onclick=()=>{ (MGO[MMODE]||MGO.solo)(); };
+  mPick('solo'); });
 /* KYR-CHRYS ---------- επίπεδα κατά τον Χρύσανθο (§§ 409–411) και αυτόματη πρόταση ---------- */
 function autoLevel(){ const note=document.getElementById('lvlnote'); const S=ADAPT.state||{}; let tot=0, w=0;
  for(const c in (S.n||{})){ const n=S.n[c]||0; if(S.th&&S.th[c]!=null){ tot+=n; w+=n*S.th[c]; } }
@@ -1406,7 +1442,7 @@ function slideText(i){ const sl=document.querySelectorAll('#islides .slide')[i];
 function guideText(solo,name){ return `Πατήστε «Ρίξε τα ζάρια». Το μπλε ζάρι σας ανεβάζει, το κόκκινο σας κατεβάζει. Ο τροχός μεγαλώνει και τα βελάκια δείχνουν πού μπορείτε να πάτε. Διαλέξτε θέση και απαντήστε στην ερώτηση. ${solo?'Παίζετε μόνος, για εξάσκηση· με κάθε απάντηση μαθαίνετε κάτι.':'Σωστή απάντηση: ξαναρίχνετε. Λάθος: ο λόγος περνά στον άλλο χορό.'} Αρχίζει ο ${name}.`; }
 function guide(){ VOX.speak(guideText(P.length===1,nm(P[turn]))); }
 function guideNet(){ setTimeout(guide,400); }
-function modeOpen(){ const m=document.getElementById('modebox'); m.classList.add('show'); try{autoLevel()}catch(e){} try{ document.getElementById('modename').value=localStorage.getItem('kyr-name')||''; }catch(e){}
+function modeOpen(){ const m=document.getElementById('modebox'); m.classList.add('show'); try{mStep(1)}catch(e){} try{autoLevel()}catch(e){} try{ document.getElementById('modename').value=localStorage.getItem('kyr-name')||''; }catch(e){}
   VOX.speak('Πώς θα παίξετε; Μόνος σας, για εξάσκηση, ή με άλλους ψάλτες, με κωδικό.'); }
 function introClose(){ const was=!document.getElementById('intro').classList.contains('hide'); document.getElementById('intro').classList.add('hide'); YTP.stop(); AUD.stop('ymnos'); VOX.stop(); if(was) guide(); }
 function introOpen(){ imusic=false; document.getElementById('intro').classList.remove('hide');
@@ -1443,11 +1479,11 @@ const ZOOM=(function(){ let on=false, en=true; try{ en=localStorage.getItem('kyr
 })();
 
 /* τρόπος παιχνιδιού */
-{ const m=document.getElementById('modebox'), cl=()=>m.classList.remove('show'), nm0=()=>{ const v=document.getElementById('modename').value.trim(); try{ localStorage.setItem('kyr-name',v); }catch(e){} return v; };
+{ const m=document.getElementById('modebox'), cl=()=>{m.classList.remove('show');mStep(1);}, nm0=()=>{ const v=document.getElementById('modename').value.trim(); try{ localStorage.setItem('kyr-name',v); }catch(e){} return v; };
   document.getElementById('modex').onclick=cl; document.getElementById('modeb').onclick=modeOpen;
-  document.getElementById('msolo').onclick=()=>{ const n=nm0(); cl(); window.SOLO=true; if(NET.on) NET.leave(); newGame(); if(n){ P[0].name=n; render(); } guide(); };
-  document.getElementById('mhost').onclick=()=>{ const n=nm0(); cl(); VOX.stop(); NET.create(n); VOX.speak('Ο κωδικός σας ετοιμάζεται. Στείλτε τον στους ψάλτες με το κουμπί Αποστολή. Όταν μπουν, πατήστε Έναρξη.'); };
-  document.getElementById('mjoin').onclick=()=>{ const n=nm0(); cl(); VOX.stop(); NET.joinUI(n); }; }
+  MGO.solo=()=>{ const n=nm0(); cl(); window.SOLO=true; if(NET.on) NET.leave(); newGame(); if(n){ P[0].name=n; render(); } guide(); };
+  MGO.host=()=>{ const n=nm0(); cl(); VOX.stop(); NET.create(n); VOX.speak('Ο κωδικός σας ετοιμάζεται. Στείλτε τον στους ψάλτες με το κουμπί Αποστολή. Όταν μπουν, πατήστε Έναρξη.'); };
+  MGO.join=()=>{ const n=nm0(); cl(); VOX.stop(); NET.joinUI(n); }; }
 
 /* σώμα εκφωνήσεων για προηχογράφηση */
 function voiceCorpus(){ const raw=[]; const L=['Ψάλτης 1','Ψάλτης 2','Ψάλτης 3','Ψάλτης 4']; const E0=curEcho;
