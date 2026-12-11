@@ -535,7 +535,7 @@ body.lens #board{cursor:none}
 #slogo{--lg:min(56vh,84vw,500px);width:var(--lg);height:var(--lg);position:relative;margin:0 auto;border-radius:6px;overflow:hidden;box-shadow:0 0 40px rgba(217,180,90,.35)}#slogo .lg-in{position:absolute;left:0;top:0;width:640px;height:640px;transform-origin:0 0}
 #splash .sframe{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;outline:0!important}#splash .sframe::before,#splash .sframe::after{display:none!important}#splash .scorn{display:none!important}#splash #slogo img{border:0;border-radius:0;box-shadow:none;max-width:none}
 </style>
-<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261211104914";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261211111029";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1851,5 +1851,8 @@ document.getElementById('board').addEventListener('click',e=>{
  const r=e.currentTarget.getBoundingClientRect(), s=900/r.width, k=EK.echoAt((e.clientX-r.left)*s,(e.clientY-r.top)*s);
  if(k>=0){ e.stopPropagation(); e.preventDefault(); EK.show(k); } },true);
 </script>
+<script id="kwake">/* 11/12: η οθόνη μένει ανοιχτή όσο παίζεται το παιχνίδι */
+(function(){if(!('wakeLock' in navigator))return;var lk=null;function req(){if(document.visibilityState!=='visible'||lk)return;navigator.wakeLock.request('screen').then(function(l){lk=l;l.addEventListener('release',function(){lk=null;});}).catch(function(){});}
+document.addEventListener('visibilitychange',req);['pointerdown','touchend','click'].forEach(function(e){document.addEventListener(e,req,{capture:true,passive:true});});req();})();</script>
 </body>
 </html>

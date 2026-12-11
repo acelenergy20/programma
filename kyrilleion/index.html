@@ -153,7 +153,8 @@ a[href="/didachi/kyrilleion/"][style*="color: #f7e08f; border: 2px solid #d9b45a
 
 
 
-<script id="kyrver">(function(){var V="20261211104914";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+
+<script id="kyrver">(function(){var V="20261211111029";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <style>#bgart{position:fixed;left:0;right:0;bottom:0;height:78vh;color:#d9b45a;opacity:.2;pointer-events:none;z-index:0}#bgart svg{width:100%;height:100%}body{margin:0;background:radial-gradient(ellipse at 70% 10%, #1f3f7a 0%, #0d1b3a 40%, #050a18 85%) #050a18}body>div[style*="radial-gradient(ellipse at 70% 10%"]{background:transparent!important}body>*:not(#bgart):not(#kgate):not(#kpop):not(#kmute):not(script):not(style):not(audio){position:relative;z-index:1}</style>
@@ -382,7 +383,7 @@ var h=location.hash.slice(1);if(ids.indexOf(h)>=0)show(h,true);})();</script>
 <script>(function(){if(!matchMedia('(max-width:700px)').matches)return;
 var speed=38,acc=0,last=0,paused=true,hold=0,started=false;
 function bottom(){return window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2;}
-function tick(t){if(!last)last=t;var dt=Math.min(64,t-last);last=t;if(!paused&&t>hold){acc+=speed*dt/1000;if(acc>=1){var n=Math.floor(acc);acc-=n;window.scrollBy(0,n);}if(bottom())paused=true;}requestAnimationFrame(tick);}
+function tick(t){if(!last)last=t;var dt=Math.min(64,t-last);last=t;if(!paused&&t>hold&&!(window.KNARR&&window.KNARR.hold())){acc+=speed*dt/1000;if(acc>=1){var n=Math.floor(acc);acc-=n;window.scrollBy(0,n);}if(bottom())paused=true;}requestAnimationFrame(tick);}
 function skipUpd(){var k=document.getElementById('kskip'),e=document.getElementById('kend');if(!k||!e)return;k.classList.toggle('on',e.getBoundingClientRect().top>window.innerHeight*0.6);}window.addEventListener('scroll',skipUpd,{passive:true});function begin(){if(started)return;started=true;skipUpd();setTimeout(function(){paused=false;},1500);requestAnimationFrame(tick);}
 function rest(ms){hold=performance.now()+ms;}
 window.addEventListener('touchstart',function(){paused=true;},{passive:true});
@@ -391,6 +392,48 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 var g=document.getElementById('kgate');
 function waitGate(){if(g&&getComputedStyle(g).display!=='none'){setTimeout(waitGate,300);return;}begin();}
 (window.KREADY||Promise.resolve()).then(waitGate);})();</script>
+<script id="kwake">/* 11/12: η οθόνη μένει ανοιχτή όσο είναι ανοιχτή η σελίδα */
+(function(){if(!('wakeLock' in navigator))return;var lk=null;function req(){if(document.visibilityState!=='visible'||lk)return;navigator.wakeLock.request('screen').then(function(l){lk=l;l.addEventListener('release',function(){lk=null;});}).catch(function(){});}
+document.addEventListener('visibilitychange',req);['pointerdown','touchend','click'].forEach(function(e){document.addEventListener(e,req,{capture:true,passive:true});});req();})();</script>
+<script id="knarr">/* 11/12: αφήγηση της αρχικής σελίδας στο κινητό, ανά ενότητα */
+(function(){if(!matchMedia('(max-width:700px)').matches)return;
+var TTS='https://hera-voice.politisk.workers.dev/k/tts?t=';
+function vis(e){return e&&e.offsetParent!==null&&e.textContent.trim();}
+function clean(t){return t.replace(/[⚙›←-⇿☀-➿]|\p{Extended_Pictographic}/gu,'').replace(/Κυρίλλου ΣΤ΄/g,'Κυρίλλου του Έκτου').replace(/Κύριλλος ΣΤ΄/g,'Κύριλλος ο Έκτος').replace(/25ης Νοεμβρίου/g,'εικοστής πέμπτης Νοεμβρίου').replace(/Γ΄ Πατριαρχική/g,'Τρίτη Πατριαρχική').replace(/ΚΥΡΙΛΛΕΙΟΝ/g,'Κυρίλλειον').replace(/\s+/g,' ').trim();}
+function grab(id,sel){var r=document.getElementById(id);if(!r)return [];var out=[];r.querySelectorAll(sel).forEach(function(e){if(vis(e)&&!(e.closest&&e.closest('#xboat,#kpop,#kgate,.kdice'))){var t=clean(e.textContent);if(t){if(!/[.;!?·:»]$/.test(t))t+='.';out.push(t);}}});return out;}
+function split(arr){var o=[];arr.forEach(function(t){(t.match(/[^.;!?·]+[.;!?·]+["»)]*\s*|[^.;!?·]+$/g)||[t]).forEach(function(x){x=x.trim();if(!x)return;if(o.length&&x.length<18&&o[o.length-1].length<160)o[o.length-1]+=' '+x;else o.push(x);});});return o;}
+var SEC=[
+ {id:'hero',s:function(){return split(grab('hero','.gold, .gold + div, p'));}},
+ {id:'kpatr',s:function(){return ['Το Κυρίλλειον αφιερώνεται στη συμπλήρωση τριάντα πέντε χρόνων ευκλεούς Πατριαρχίας της Αυτού Θειοτάτης Παναγιότητος, του Οικουμενικού Πατριάρχου κυρίου κυρίου Βαρθολομαίου του Πρώτου.'];}},
+ {id:'pos',s:function(){return split(grab('pos','h2, h3, p'));}},
+ {id:'agios',s:function(){return split(grab('agios','h2, p'));}},
+ {id:'efarmogi',s:function(){return split(grab('efarmogi','h2, p'));}},
+ {id:'kend',s:function(){return ['Καλή επιτυχία, ψάλτη!','Διαλέξτε πώς θα παίξετε, και πατήστε Παίξτε τώρα.'];}}];
+SEC.forEach(function(x){x.el=document.getElementById(x.id);x.list=null;});
+function curSec(){var y=innerHeight*0.38,best=0;for(var i=0;i<SEC.length;i++){var e=SEC[i].el;if(!e||!e.offsetParent)continue;var r=e.getBoundingClientRect();if(r.top<=y)best=i;}return best;}
+var au=new Audio(),pre=new Audio(),on=false,unlocked=false,cs=-1,idx=0,playing=false,doneSec=false,ka=document.getElementById('kaud');
+au.preload='auto';pre.preload='auto';
+function muted(){try{return localStorage.getItem('kyrMute')==='1';}catch(e){return false;}}
+function duck(v){if(!ka)return;try{ka.loop=true;var a=ka.volume,b=v,t0=performance.now();(function st(){var k=Math.min(1,(performance.now()-t0)/600);ka.volume=a+(b-a)*k;if(k<1)requestAnimationFrame(st);})();}catch(e){}}
+function url(t){return TTS+encodeURIComponent(t.slice(0,590));}
+function list(i){var x=SEC[i];if(!x.list)x.list=x.s();return x.list;}
+function step(){if(!on)return;if(muted()){playing=false;duck(1);setTimeout(step,1500);return;}
+ var s=curSec();if(s!==cs){cs=s;idx=0;doneSec=false;}
+ var L=list(cs);if(idx>=L.length){doneSec=true;playing=false;duck(1);setTimeout(step,500);return;}
+ var t=L[idx++];playing=true;doneSec=false;duck(.3);
+ au.src=url(t);var nx=L[idx];if(nx)pre.src=url(nx);
+ var fin=false,go=function(){if(fin)return;fin=true;setTimeout(step,cs===curSec()?250:450);};
+ au.onended=go;au.onerror=function(){setTimeout(go,300);};
+ var pr=au.play();if(pr&&pr.catch)pr.catch(function(){fin=true;playing=false;on=false;});}
+window.KNARR={dbg:function(){return {on:on,cs:cs,idx:idx,cur:curSec(),playing:playing,doneSec:doneSec};},hold:function(){if(!on||!playing||doneSec)return false;var e=SEC[cs]&&SEC[cs].el;if(!e)return false;return e.getBoundingClientRect().bottom<innerHeight*0.55;}};
+function unlock(){if(unlocked)return;unlocked=true;try{au.src='data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';var p=au.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
+function start(){if(on)return;on=true;unlock();setTimeout(step,900);}
+['pointerdown','touchend','click'].forEach(function(ev){document.addEventListener(ev,function(){if(!unlocked)unlock();if(!on)start();},{capture:true,passive:true});});
+var g=document.getElementById('kgate');
+function waitGate(){if(g&&getComputedStyle(g).display!=='none'){setTimeout(waitGate,300);return;}setTimeout(function(){start();},600);}
+(window.KREADY||Promise.resolve()).then(waitGate);
+var kk=document.getElementById('kskip');if(kk)kk.addEventListener('click',function(){on=false;try{au.pause();}catch(e){}});
+})();</script>
 <footer style="border-top: 1px solid rgba(217,180,90,0.35); padding: 30px 32px 40px">
     <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.6; color: #c9bb98; text-align: center">
       <div>Η εφαρμογή αναπτύχθηκε από τον πρωτοψάλτη Κωνσταντίνο Πολίτη, με τη μέριμνα του Ιεροψαλτικού Πολιτιστικού Συλλόγου Ιεράς Μητροπόλεως Διδυμοτείχου, Ορεστιάδος και Σουφλίου «Θρασύβουλος Στανίτσας», και επιχορηγήθηκε από το Υπουργείο Πολιτισμού.</div>
