@@ -581,7 +581,7 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 <style id="kintro1112">#intro .kdp{display:flex;gap:14px;align-items:center;margin:14px 0;padding:12px 14px;border:3px solid #b8892a;border-left:8px solid #7a1f1f;border-radius:14px;background:linear-gradient(135deg,#fff6d6 0%,#f6dc8e 55%,#e8c15f 100%);color:#3b1508;box-shadow:0 0 0 3px rgba(255,215,94,.35),0 8px 22px rgba(122,31,31,.35)}#intro .kdp p{color:#3b1508!important;margin:0;font-weight:500}#intro .kdp b{color:#7a1f1f!important}#intro .kdp img{box-shadow:0 0 0 3px #b8892a,0 4px 12px rgba(0,0,0,.35)}#intro .kdp img{width:110px;height:auto;border-radius:8px;flex:none}#intro .kdp p{margin:0}#intro .kdc{font-size:.85em;opacity:.8}
 @media (max-width:560px){#intro .kdp{flex-direction:column;text-align:center}}
 #tray{align-items:flex-end!important;justify-content:flex-end!important;padding:0 12px 8px!important;background:none!important;pointer-events:none}#trayc{width:min(64vw,300px)!important;padding:3px!important;border-width:4px!important;pointer-events:auto}#trayc canvas{width:100%!important;height:auto!important;display:block}#trayc .tt{font-size:11px!important;margin:1px 0 3px!important}@media (max-width:700px){#tray{justify-content:center!important}}</style>
-<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261211202429";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261211203728";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1185,7 +1185,15 @@ const ADAPT=(function(){
    toggle(v){ S.on=!!v; save(); }, reset(){ S={on:S.on,th:{},n:{},q:{},rec:[]}; save(); }, get state(){ return S; }, id, diff };
 })();
 function safe(v){ return String(v==null?'':v).replace(/[<>"'&`\\]/g,'').slice(0,40); }
-function nm(p){ return p.name? `${safe(p.name)} (${p.label})` : p.label; }
+function nm(p){ return p.name? safe(p.name) : p.label; }
+/* 11/12: κλητική όταν το παιχνίδι απευθύνεται στον παίκτη (Κωνσταντίνε, Ψάλτη 1, Βαστακτή, Κανονάρχη) */
+function vocW(w){ if(!/[α-ωάέήίόύώϊϋΐΰ]$/i.test(w.replace(/ς$/,'σ'))&&!/ς$/.test(w)) return w;
+ const low=w.toLowerCase(); const acc=/[άέήίόύώ]/;
+ const syl=x=>{ const t=x.toLowerCase().replace(/(αι|ει|οι|ου|αυ|ευ|υι)(?![̈ϊϋ])/g,'A').replace(/[ιυ](?=[αεηιουωάέήίόύώ])/g,''); return (t.match(/[αεηιουωάέήίόύώϊϋΐΰA]/g)||[]).length; };
+ if(/ος$/.test(low)||/ός$/.test(low)){ if(/ός$/.test(low)) return w.slice(0,-2)+'έ'; return syl(w)<=2? w.slice(0,-1).replace(/ο$/,'ο') : w.slice(0,-2)+'ε'; }
+ if(/(ης|ής|ας|άς|ες|ές|ους|ούς)$/.test(low)) return w.slice(0,-1);
+ return w; }
+function voc(p){ const base=p.name? safe(p.name) : p.label; return base.split(/(\s+)/).map(x=>/^[Ͱ-Ͽἀ-῿]+$/.test(x)?vocW(x):x).join(''); }
 /* ---------- φωνὴ τῆς Διδαχῆς: ἀνάγνωση καὶ καθοδήγηση (Web Speech) ---------- */
 const VOX=(function(){ let on=true, v=null; const ss=window.speechSynthesis;
  function pick(){ if(!ss) return; const vs=ss.getVoices(); v=vs.find(x=>/^el/i.test(x.lang)&&/female|Athina|Melina|Google/i.test(x.name))||vs.find(x=>/^el/i.test(x.lang))||null; }
@@ -1457,7 +1465,7 @@ const NET=(function(){
 })();
 function remoteRoll(b,r){ rollB=b; rollR=r; spin('B',b); spin('R',r); SND.sig(turn,1);
  reachB=reachable(P[turn].pos,b,1); reachR=reachable(P[turn].pos,r,-1); reach=new Set([...reachB,...reachR]); phase='move'; render(); DCARD.show(b,r);
- say(`${nm(P[turn])}: ανάβαση ${b} φωνών ή κατάβαση ${r} φωνών.`); }
+ say(`${voc(P[turn])}, ανάβαση ${b} ${b===1?'φωνής':'φωνών'} ή κατάβαση ${r} ${r===1?'φωνής':'φωνών'}.`); }
 
 /* ---------- ζάρια δίπλα στον τροχό · χαρακτήρες ποσότητας ---------- */
 const QN={B:['','Ολίγον','Ολίγον με κέντημα από κάτω','Πεταστή με κέντημα από πάνω','Ολίγον με υψηλή δεξιά','Πεταστή με υψηλή αριστερά','Ολίγον με κέντημα και υψηλή'],
@@ -1496,7 +1504,7 @@ function doRoll(){
  const done=(b,r)=>{ rollB=b; rollR=r; spin('B',rollB); spin('R',rollR);
    reachB=reachable(P[turn].pos,rollB,1); reachR=reachable(P[turn].pos,rollR,-1);
    reach=new Set([...reachB,...reachR]); phase='move'; render(); DCARD.show(rollB,rollR);
-   say(`${nm(P[turn])}: ανάβαση ${rollB} φωνών (μπλε) ή κατάβαση ${rollR} φωνών (κόκκινο). Διάλεξε κελί.`); NET.send('roll',{b,r}); };
+   say(`${voc(P[turn])}, ανάβαση ${rollB} ${rollB===1?'φωνής':'φωνών'} (μπλε) ή κατάβαση ${rollR} ${rollR===1?'φωνής':'φωνών'} (κόκκινο). Διάλεξε κελί.`); NET.send('roll',{b,r}); };
  let p=null; try{ if(window.THREE&&window.CANNON) p=Tray.roll(); }catch(e){ p=null; }
  if(p){ let fired=false; const fin=(b,r)=>{ if(fired) return; fired=true; try{ document.getElementById('tray').classList.remove('show'); }catch(e){} done(b,r); };
    p.then(([b,r])=>fin(b,r)); setTimeout(()=>fin(1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)),10000); } else { SND.dice(); const b=1+Math.floor(Math.random()*6), r=1+Math.floor(Math.random()*6); spin('B',b); spin('R',r); setTimeout(()=>done(b,r),1150); }
@@ -1544,7 +1552,7 @@ function resolve(ok,cat,kind){
  try{ const mine=!p.bot&&(NET.on?turn===NET.seat:true); if(mine){ if(ok){ if(NET.on||turn===0) ACCT.score(window._qd||1); } else { HG.hit(p); render(); } } }catch(e){}
  if(kind==='final'&&ok){ SND.win(); sayQ(`«Άξιος!» Ο ${nm(p)} συμπλήρωσε την Οκτώηχο και το θυμίαμά του ανέβηκε στη μνήμη του Αγίου Κυρίλλου. Πρωτοψάλτης της παρτίδας!`); phase='over'; render(); return; }
  if(ok){ let got=null; if(kind==='wedge'){ got=addEcho(p,curEcho,cat); if(!AUD.play('echos_'+WECH[curEcho],.9)){ SND.sig(turn,1.8); SND.okSoft(); } } else SND.okSoft();
-   sayQ(`«Άξιος!» ${kind==='wedge'&&got?ECHOI[curEcho]+': ένας κόκκος θυμιάματος στο θυμιατό σου. '+(nextEcho(p)<0?'Η Οκτώηχος συμπληρώθηκε· πήγαινε στο Ίσον. ':'Επόμενος στόχος: '+ECHOI[nextEcho(p)]+'. '):''}${nm(p)}, ξαναρίχνεις.`); phase='roll'; }
+   sayQ(`«Άξιος!» ${kind==='wedge'&&got?ECHOI[curEcho]+': ένας κόκκος θυμιάματος στο θυμιατό σου. '+(nextEcho(p)<0?'Η Οκτώηχος συμπληρώθηκε· πήγαινε στο Ίσον. ':'Επόμενος στόχος: '+ECHOI[nextEcho(p)]+'. '):''}${voc(p)}, ξαναρίχνεις.`); phase='roll'; }
  else if(P.length===1){ SND.no(); phase='roll'; sayQ('Δεν πειράζει· έμαθες κάτι καινούργιο. Ρίξε ξανά τα ζάρια.'); }
  else { SND.no(); turn=nextTurn(); phase='roll'; setTimeout(()=>SND.sig(turn,.8),700); sayQ(`Ο λόγος περνά στον άλλο χορό· σειρά έχει ο ${nm(P[turn])}.`); }
  render();
@@ -1654,8 +1662,8 @@ const ZOOM=(function(){ let on=false, en=true; try{ en=localStorage.getItem('kyr
  function inn(){ if(on||!en) return; const bd=document.getElementById('board'); if(!bd||bd.offsetParent===null) return; on=true;
    const st0=bd.style.transform, an0=bd.style.animation; bd.style.animation='none'; bd.style.transform='none'; let r=bd.getBoundingClientRect(); try{ let big=null,bm=0; bd.querySelectorAll('circle').forEach(c=>{ const v=+c.getAttribute('r')||0; if(v>bm){bm=v;big=c;} }); if(big){ const q=big.getBoundingClientRect(); if(q.width>r.width*0.6) r={left:q.left-q.width*0.06,top:q.top-q.height*0.06,width:q.width*1.12,height:q.height*1.12}; } }catch(e){} bd.style.transform=st0; bd.style.animation=an0; const W=r.width, H=r.height, cx=r.left+W/2, cy=r.top+H/2, Z=Math.min(innerWidth*.92,innerHeight*.90)/Math.max(W,H); /* 11/12: κέντρο χωρίς την κλίση, περιθώριο για τα ονόματα των ήχων */
    const R=document.documentElement.style; R.setProperty('--zx',(innerWidth/2-cx).toFixed(1)+'px'); R.setProperty('--zy',(innerHeight/2-cy).toFixed(1)+'px'); R.setProperty('--zs',Math.max(1,Z).toFixed(3));
-   try{ const zs=Math.max(1,Z); let zx=innerWidth/2-cx, zy=innerHeight/2-cy; const big=[...bd.querySelectorAll('circle')].sort((p,q)=>(+q.getAttribute('r'))-(+p.getAttribute('r')))[0];
-     if(big){ const a0=bd.style.animation, t0=bd.style.transform; bd.style.animation='none'; for(let it=0;it<2;it++){ bd.style.transform=`translate(${zx}px,${zy}px) rotateX(0) rotate(0) scale(${zs})`; const q=big.getBoundingClientRect(); zx+=innerWidth/2-(q.left+q.width/2); zy+=innerHeight/2-(q.top+q.height/2); } bd.style.transform=t0; bd.style.animation=a0;
+   try{ const zs=Math.max(1,Z); const mob=innerWidth<=700, ty=mob?Math.min(innerHeight/2,58+W*zs/2):innerHeight/2; let zx=innerWidth/2-cx, zy=ty-cy; const big=[...bd.querySelectorAll('circle')].sort((p,q)=>(+q.getAttribute('r'))-(+p.getAttribute('r')))[0];
+     if(big){ const a0=bd.style.animation, t0=bd.style.transform; bd.style.animation='none'; for(let it=0;it<2;it++){ bd.style.transform=`translate(${zx}px,${zy}px) rotateX(0) rotate(0) scale(${zs})`; const q=big.getBoundingClientRect(); zx+=innerWidth/2-(q.left+q.width/2); zy+=ty-(q.top+q.height/2); } bd.style.transform=t0; bd.style.animation=a0;
        R.setProperty('--zx',zx.toFixed(1)+'px'); R.setProperty('--zy',zy.toFixed(1)+'px'); } }catch(e){}
    document.body.classList.remove('zoomout'); document.body.classList.add('zoom'); }
  function out(){ if(!on) return; on=false; document.body.classList.remove('zoom'); document.body.classList.add('zoomout'); setTimeout(()=>document.body.classList.remove('zoomout'),650); }
@@ -1680,7 +1688,7 @@ function voiceCorpus(){ const raw=[]; const L=['Ψάλτης 1','Ψάλτης 2'
    `«Άξιος!» Ο ${n} συμπλήρωσε την Οκτώηχο και το θυμίαμά του ανέβηκε στη μνήμη του Αγίου Κυρίλλου. Πρωτοψάλτης της παρτίδας!`,`«Άξιος!» ${n}, ξαναρίχνεις.`,
    guideText(true,n),guideText(false,n));
    ECHOI.forEach((e,k)=>{ const nx=ORD[ORD.indexOf(k)+1]; raw.push(`«Άξιος!» ${e}: ένας κόκκος θυμιάματος στο θυμιατό σου. ${nx==null?'Η Οκτώηχος συμπληρώθηκε· πήγαινε στο Ίσον. ':'Επόμενος στόχος: '+ECHOI[nx]+'. '}${n}, ξαναρίχνεις.`); });
-   for(let b=1;b<=6;b++) for(let r=1;r<=6;r++) raw.push(`${n}: ανάβαση ${b} φωνών (μπλε) ή κατάβαση ${r} φωνών (κόκκινο). Διάλεξε κελί.`,`${n}: ανάβαση ${b} φωνών ή κατάβαση ${r} φωνών.`); });
+   for(let b=1;b<=6;b++) for(let r=1;r<=6;r++) raw.push(`${n}: ανάβαση ${b} φωνών (μπλε) ή κατάβαση ${r} φωνών (κόκκινο). Διάλεξε κελί.`,`${n}: ανάβαση ${b} ${b===1?'φωνής':'φωνών'} ή κατάβαση ${r} ${r===1?'φωνής':'φωνών'}.`); });
  raw.push('Στο Ίσον προσφέρει θυμίαμα όποιος έχει συμπληρώσει την Οκτώηχο, και τους οκτώ ήχους με τη σειρά. Ρίξε ξανά.','Δεν πειράζει· έμαθες κάτι καινούργιο. Ρίξε ξανά τα ζάρια.',
    'Πώς θα παίξεις; Μόνος σου, για εξάσκηση, ή με άλλους ψάλτες, με κωδικό.','Παιχνίδι εξ αποστάσεως. Ο κωδικός σου ετοιμάζεται. Απόστειλέ τον στους ψάλτες με το κουμπί Αποστολή. Όταν μπουν, πάτα Έναρξη.');
  SLIDES.forEach((_,i)=>raw.push(slideText(i))); SPLASH.sents().forEach(x=>raw.push(x));
@@ -1995,7 +2003,7 @@ document.getElementById('board').addEventListener('click',e=>{
  window.DOV={open,close};
 })();
 /* 11/12: Μέγα Ίσον (Κουκουζέλη) σε επανάληψη, πολύ χαμηλά, όσο διαρκεί το παιχνίδι */
-const BGL=(function(){ const ok=/politisk\.gr$/.test(location.hostname); let a=null, want=false, ducked=false; const V=matchMedia('(pointer:coarse)').matches?.10:.06;
+const BGL=(function(){ const ok=/politisk\.gr$/.test(location.hostname); let a=null, want=false, ducked=false; const V=matchMedia('(pointer:coarse)').matches?.06:.035; /* 11/12: χαμηλότερα */
  function el(){ if(!a){ a=new Audio('audio/megaison.mp3'); a.loop=true; a.preload='none'; a.volume=V; } return a; }
  function apply(){ if(!ok) return; const x=el(); const play=want&&!ducked&&document.visibilityState==='visible'&&(!window.SND||SND.on!==false); if(play){ x.volume=V; const p=x.play(); if(p&&p.catch) p.catch(()=>{}); } else x.pause(); }
  document.addEventListener('visibilitychange',apply);
@@ -2103,6 +2111,8 @@ document.addEventListener('visibilitychange',req);['pointerdown','touchend','cli
  },true);
 })();
 </script>
+<style id="kovx">html,body{overflow-x:hidden;max-width:100%}@supports(overflow:clip){html,body{overflow-x:clip}}</style>
+<style id="kdcardm">@media(max-width:700px){#dcard{zoom:1!important;box-sizing:border-box!important;max-width:calc(100vw - 16px)!important;position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important;z-index:39!important;display:none;padding:6px 10px!important}#dcard.show{display:grid!important;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}#dcard .dt{grid-column:1/-1;margin:0!important}#dcard .dpair{gap:8px}#dcard .dd .fc{width:46px!important;height:46px!important}#dcard .dd b{font-size:11.5px!important;margin-top:3px!important}#dcard .dd span{font-size:11.5px}#dcard .drow{flex-direction:column;margin:0!important;gap:5px}#dcard .drow button{padding:6px 8px;font-size:12px!important;white-space:nowrap}}</style>
 <style id="kgatecss">.kwait{animation:kwaitp .7s ease-in-out infinite alternate}@keyframes kwaitp{from{filter:none}to{filter:brightness(1.25) drop-shadow(0 0 6px rgba(255,215,94,.8))}}</style>
 </body>
 </html>
