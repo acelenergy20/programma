@@ -14,7 +14,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d1b36">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon2.png">
+<link rel="icon" type="image/png" href="icon2-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Κυρίλλειον">
 <title>Κυρίλλειον · Παιχνίδι γνώσεων της Ψαλτικής</title>
@@ -580,7 +581,7 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 <style id="kintro1112">#intro .kdp{display:flex;gap:14px;align-items:center;margin:14px 0;padding:12px 14px;border:3px solid #b8892a;border-left:8px solid #7a1f1f;border-radius:14px;background:linear-gradient(135deg,#fff6d6 0%,#f6dc8e 55%,#e8c15f 100%);color:#3b1508;box-shadow:0 0 0 3px rgba(255,215,94,.35),0 8px 22px rgba(122,31,31,.35)}#intro .kdp p{color:#3b1508!important;margin:0;font-weight:500}#intro .kdp b{color:#7a1f1f!important}#intro .kdp img{box-shadow:0 0 0 3px #b8892a,0 4px 12px rgba(0,0,0,.35)}#intro .kdp img{width:110px;height:auto;border-radius:8px;flex:none}#intro .kdp p{margin:0}#intro .kdc{font-size:.85em;opacity:.8}
 @media (max-width:560px){#intro .kdp{flex-direction:column;text-align:center}}
 #tray{align-items:flex-end!important;justify-content:flex-end!important;padding:0 12px 8px!important;background:none!important;pointer-events:none}#trayc{width:min(64vw,300px)!important;padding:3px!important;border-width:4px!important;pointer-events:auto}#trayc canvas{width:100%!important;height:auto!important;display:block}#trayc .tt{font-size:11px!important;margin:1px 0 3px!important}@media (max-width:700px){#tray{justify-content:center!important}}</style>
-<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261211201103";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261211202429";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1252,7 +1253,7 @@ function yr(n){ n=+n; const th=n>=2000?'δύο χιλιάδες':'χίλια', r
  // φωνὴ τῆς Ἥρας (Azure AthinaNeural) μέσω τοῦ διακομιστῆ· ἀλλιῶς ἡ φωνὴ τῆς συσκευῆς
  const TTS=/politisk\.gr$/.test(location.hostname)?'https://hera-voice.politisk.workers.dev/k/tts?t=':null;
  let au=null, remoteOk=true; /* 11/12: Azure ξανά ενεργό (pay-as-you-go, F0) */
- let gen=0, busy=false;
+ let gen=0, busy=false, halt=null, haltT=0, curTxt='', curNx=null;
  // κομμάτια εκφώνησης (πρόταση προς πρόταση), ώστε να επαναχρησιμοποιούνται οι προηχογραφήσεις
  function pieces(c){ const raw=[]; (c.match(/[^.;!?·:]+[.;!?·:]+["»)]*\s*|[^.;!?·:]+$/g)||[c]).forEach(x=>{ x=x.trim(); if(!x) return;
    while(x.length>480){ let cut=x.lastIndexOf(', ',480); if(cut<100) cut=480; raw.push(x.slice(0,cut+1).trim()); x=x.slice(cut+1).trim(); } if(x) raw.push(x); });
@@ -1264,10 +1265,10 @@ function yr(n){ n=+n; const th=n>=2000?'δύο χιλιάδες':'χίλια', r
  function src(c){ const k=key(c); if(PRE.has(k)) return 'voice/'+k+'.mp3'; if(!TTS||!remoteOk) return null; return VLANG==='el'?TTS+encodeURIComponent(c.slice(0,590)):TTS+encodeURIComponent(vmark(c).slice(0,690))+'&l='+VLANG; }
  function speakSeq(list,h){ h=h||{}; gen++; const g=gen; busy=true; try{ au&&au.pause(); }catch(e){} try{ ss&&ss.cancel(); }catch(e){}
    let i=0; const pre={}; const mk=k=>{ if(k<list.length&&!(k in pre)){ const u=src(list[k]); if(u){ const a=new Audio(); a.preload='auto'; a.src=u; pre[k]=a; } else pre[k]=null; } return pre[k]; };
-   let wd=null; const step=()=>{ clearTimeout(wd); if(g!==gen) return; if(i>=list.length){ busy=false; h.done&&h.done(); return; } const k=i++; const kk=i;
+   let wd=null; const step=()=>{ clearTimeout(wd); if(g!==gen) return; if(halt){ const f=halt; halt=null; clearTimeout(haltT); busy=false; gen++; try{ au&&au.pause(); }catch(e){} try{ f(); }catch(e){} return; } if(i>=list.length){ busy=false; h.done&&h.done(); return; } const k=i++; const kk=i;
      wd=setTimeout(()=>{ if(g===gen&&i===kk){ try{ au&&au.pause(); }catch(e){} try{ ss&&ss.cancel(); }catch(e){} step(); } }, list[k].length*140+5000);
      const a=mk(k); mk(k+1);
-     if(a){ au=a; h.onStart&&h.onStart(k,a); let gone=false; const nx=()=>{ if(gone) return; gone=true; step(); }; a.onended=nx;
+     if(a){ au=a; curTxt=list[k]; curNx=null; h.onStart&&h.onStart(k,a); let gone=false; const nx=()=>{ if(gone) return; gone=true; step(); }; curNx=nx; a.onended=nx;
        if(!/tts\?/.test(a.src)) a.addEventListener('timeupdate',()=>{ if(a.duration&&isFinite(a.duration)&&a.duration-a.currentTime<0.30) nx(); }); /* 11/12: όχι πρόωρο κόψιμο σε ροή TTS */
        const fb=()=>{ if(g!==gen||a.onerror===null) return; a.onerror=null; if(!PRE.has(key(list[k]))) remoteOk=false; loc(k); };
        a.onerror=fb; a.play().catch(err=>{ if(err&&err.name==='NotAllowedError') return; fb(); }); return; }
@@ -1277,10 +1278,19 @@ function yr(n){ n=+n; const th=n>=2000?'δύο χιλιάδες':'χίλια', r
      u.onboundary=e=>h.onWord&&h.onWord(k,e.charIndex/(u.text.length||1)); u.onend=()=>step(); h.onStart&&h.onStart(k,null); ss.speak(u); };
    step(); }
  function speak(t,cb){ if(!on||!t){ cb&&cb(); return; } speakSeq(pieces(clean(t)),{done:cb}); }
- function stop(){ busy=false; gen++; try{ au&&au.pause(); }catch(e){} try{ ss&&ss.cancel(); }catch(e){} }
+ /* 11/12: πρώτα ολοκληρώνεται η φράση, μετά εκτελείται η εντολή */
+ function finishPhrase(cb){ if(!busy||!on){ cb(); return; } const first=!halt; halt=cb; if(!first) return;
+   let maxMs=15000;
+   try{ const x=au; if(x&&!x.paused&&curNx&&x.duration&&isFinite(x.duration)&&x.readyState>=3&&curTxt){ const len=curTxt.length, pos=Math.floor(x.currentTime/x.duration*len);
+       const re=/[.;!?·:]["»)]*(\s|$)/g; re.lastIndex=Math.max(0,pos); const m=re.exec(curTxt); let tStop=x.duration;
+       if(m&&m.index<len-3){ tStop=Math.min(x.duration,x.duration*(m.index+1)/len+0.35); }
+       maxMs=Math.max(300,(x.duration-x.currentTime)*1000+1500);
+       if(tStop<x.duration-0.2){ const nx=curNx; const tu=()=>{ if(x.currentTime>=tStop){ x.removeEventListener('timeupdate',tu); try{x.pause()}catch(e){} nx(); } }; x.addEventListener('timeupdate',tu); } } }catch(e){}
+   clearTimeout(haltT); haltT=setTimeout(()=>{ if(halt){ const f=halt; halt=null; busy=false; gen++; try{ au&&au.pause(); }catch(e){} try{ ss&&ss.cancel(); }catch(e){} f(); } }, maxMs); }
+ function stop(){ if(halt){ const f=halt; halt=null; clearTimeout(haltT); setTimeout(f,0); } busy=false; gen++; try{ au&&au.pause(); }catch(e){} try{ ss&&ss.cancel(); }catch(e){} }
  function whenIdle(fn,pad,max){ pad=pad==null?400:pad; max=max||30000; const t0=Date.now(); let q=null;
    (function chk(){ if(!busy||!on){ if(q==null) q=Date.now(); if(Date.now()-q>=pad||Date.now()-t0>max){ fn(); return; } } else q=null; if(Date.now()-t0>max){ fn(); return; } setTimeout(chk,120); })(); }
- return { whenIdle, idle:()=>!busy, speak, speakSeq, stop, clean, norm, pieces, key, src, pre:()=>PRE.size, toggle(){ on=!on; if(!on){ try{ss&&ss.cancel()}catch(e){} try{au&&au.pause()}catch(e){} } return on; }, get on(){return on}, ok:()=>!!ss, hasGreek:()=>!!v };
+ return { whenIdle, idle:()=>!busy, finishPhrase, speak, speakSeq, stop, clean, norm, pieces, key, src, pre:()=>PRE.size, toggle(){ on=!on; if(!on){ try{ss&&ss.cancel()}catch(e){} try{au&&au.pause()}catch(e){} } return on; }, get on(){return on}, ok:()=>!!ss, hasGreek:()=>!!v };
 })();
 const SPK={
  q:(kind,cat,q,opts)=>`${kind==='final'?'Το θυμίαμα στο Ίσον. ':kind==='wedge'?'Θέση ήχου: '+ECHOI[curEcho]+'. ':''}${cat}. ${q.q} ${opts?opts.map(x=>x+'.').join(' '):''}`,
@@ -2081,5 +2091,18 @@ document.addEventListener('visibilitychange',req);['pointerdown','touchend','cli
  if(!sp||getComputedStyle(sp).display==='none'){ off(); return; }
  new MutationObserver(()=>{ if(sp.classList.contains('out')||sp.style.display==='none') off(); }).observe(sp,{attributes:true,attributeFilter:['class','style']}); })();
 </script>
+<script id="kgate">/* 11/12: όσο μιλά η αφήγηση, το πάτημα περιμένει να τελειώσει η φράση */
+(function(){ let waiting=false;
+ const SEL='button,a,[role=button],.mbig,.opt,label,#board,#idots i,.kdots i,[data-echo]';
+ window.addEventListener('click',e=>{ if(window._kpass||!e.isTrusted) return; if(typeof VOX==='undefined'||VOX.idle()||!VOX.on) return;
+   const t=e.target; if(!t||!t.closest) return; if(t.closest('#voxb,#sndb,input,textarea,select,#kcons,#acctbox,#kbreak')) return;
+   const hit=t.closest(SEL); if(!hit) return;
+   e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); if(waiting) return; waiting=true;
+   const cx=e.clientX, cy=e.clientY; hit.classList.add('kwait');
+   VOX.finishPhrase(()=>{ waiting=false; hit.classList.remove('kwait'); window._kpass=true; try{ t.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:cx,clientY:cy})); }finally{ window._kpass=false; } });
+ },true);
+})();
+</script>
+<style id="kgatecss">.kwait{animation:kwaitp .7s ease-in-out infinite alternate}@keyframes kwaitp{from{filter:none}to{filter:brightness(1.25) drop-shadow(0 0 6px rgba(255,215,94,.8))}}</style>
 </body>
 </html>
