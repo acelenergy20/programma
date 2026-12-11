@@ -532,10 +532,35 @@ body.lens #board{cursor:none}
 @media (prefers-reduced-motion:reduce){#slogo .onbtn{animation:none}}
 
 #slogo.run .lg-wheel,#slogo.run .lg-db,#slogo.run .lg-dr,#slogo.run .lg-fade,#slogo.run .lg-glow,#slogo.run .onbtn{animation-play-state:running}
-#slogo{--lg:min(56vh,84vw,500px);width:var(--lg);height:var(--lg);position:relative;margin:0 auto;border-radius:6px;overflow:hidden;box-shadow:0 0 40px rgba(217,180,90,.35)}#slogo .lg-in{position:absolute;left:0;top:0;width:640px;height:640px;transform-origin:0 0}
+#slogo{--lg:min(56vh,92vw,500px);width:var(--lg);height:var(--lg);position:relative;margin:0 auto;border-radius:6px;overflow:hidden;box-shadow:0 0 40px rgba(217,180,90,.35)}#slogo .lg-in{position:absolute;left:0;top:0;width:640px;height:640px;transform-origin:0 0}
 #splash .sframe{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;outline:0!important}#splash .sframe::before,#splash .sframe::after{display:none!important}#splash .scorn{display:none!important}#splash #slogo img{border:0;border-radius:0;box-shadow:none;max-width:none}
 </style>
-<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261211111029";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style id="k1112b">#board{overflow:visible}header h1 .sub,#hboat,header>.k{display:none!important}</style>
+<style id="kdov">#dov{position:fixed;inset:0;z-index:9500;background:#fbf7ef;display:none;flex-direction:column}#dov.show{display:flex}
+#dov .dbar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#0d1b36;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#dov .dback{font:700 16px Georgia,serif;color:#0d1b36;background:linear-gradient(#f6dc8e,#d9b45a);border:0;border-radius:999px;padding:10px 18px;cursor:pointer;box-shadow:0 2px 0 #8a6a20}
+#dov .dt{color:#e9d9b0;font:15px Georgia,serif;letter-spacing:.12em}#dov iframe{flex:1;border:0;width:100%;background:#fbf7ef}</style>
+<style id="ksplash1112">#splash .scap,#splash #stap,#splash #sskip{display:none!important}
+#sfinger{position:absolute;left:0;top:0;width:150px;height:102px;z-index:12;pointer-events:none;opacity:0;transform-origin:0 0;transition:opacity .5s}
+#sfinger.show{opacity:1}#sfinger .fb{width:100%;height:100%;transform-origin:0 50%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
+#sfinger.show .fb{animation:ftap 1.1s ease-in-out infinite}
+@keyframes ftap{0%,100%{transform:translateX(0) scale(1)}45%{transform:translateX(12px) scale(.96)}55%{transform:translateX(12px) scale(.96)}}
+#slogo .onbtn.lgpress{animation:lgpress .9s ease-out 1!important}
+@keyframes lgpress{0%{transform:translateY(0)}18%{transform:translateY(10px) scale(.97)}40%{transform:translateY(0) scale(1.06);filter:brightness(1.6)}100%{transform:none;filter:none}}
+body.xmas-on #sboat{z-index:40!important}
+body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;filter:drop-shadow(0 14px 22px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(255,215,94,.5))!important}
+#splash .sframe{cursor:pointer}</style>
+<style id="kcens">.pz svg.cens{transform:none!important;animation:none!important;width:128px!important;height:228px!important;filter:drop-shadow(3px 8px 6px rgba(20,10,0,.45))!important;overflow:visible}
+.pz svg.cens .swing{transform-origin:60px 6px;transform-box:view-box}
+.pz svg.cens.act .swing{animation:censw 2.6s ease-in-out infinite}
+@keyframes censw{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.pz svg.cens .smk{stroke-dasharray:140;stroke-dashoffset:140;animation:smk 5.5s ease-out infinite;opacity:0}
+.pz svg.cens .smk.s1{animation-delay:1.8s}.pz svg.cens .smk.s2{animation-delay:3.6s}
+@keyframes smk{0%{stroke-dashoffset:140;opacity:0;transform:translate(0,0)}15%{opacity:.9}70%{opacity:.5}100%{stroke-dashoffset:0;opacity:0;transform:translate(3px,-10px)}}
+.pz svg.cens .cnext{fill:rgba(255,215,94,.55);animation:cnx 1.4s ease-in-out infinite}
+@keyframes cnx{50%{fill:rgba(255,236,160,.95)}}
+@media (prefers-reduced-motion:reduce){.pz svg.cens .swing,.pz svg.cens .smk{animation:none!important}}</style>
+<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261211132006";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -606,10 +631,12 @@ body.lens #board{cursor:none}
    <li><b>Σωστή απάντηση:</b> «Άξιος!», και ξαναρίχνεις.</li>
    <li><b>Λάθος:</b> ο λόγος περνά στον άλλο χορό, όπως εναλλάσσονται στο αναλόγιο ο δεξιός και ο αριστερός χορός. Σειρά έχει ο επόμενος ψάλτης.</li></ul>
    <h3 style="color:var(--acc);font-weight:normal;margin-bottom:4px">Το θυμιατό σου</h3>
-   <p>Ο μικρός τροχός δίπλα στο όνομά σου είναι <b>το θυμιατό σου</b>, με οκτώ θέσεις: <b>έξι χρώματα</b>, ένα για κάθε πεδίο ερωτήσεων (Θ, Ο, Τ, Υ, Ι, Α), και <b>δύο ελεύθερης επιλογής</b> (★). Όταν σταθείς σε <b>θέση ήχου</b> (το εξωτερικό τετράγωνο κάθε ακτίνας, με τη μεγάλη μαρτυρία) και απαντήσεις σωστά, μπαίνει στο θυμιατό σου το χρώμα του πεδίου της ερώτησης. Λάμπουν μόνο οι θέσεις ήχου με τα χρώματα που σου λείπουν. Όταν συμπληρώσεις και τα έξι χρώματα, λάμπουν όλες, και κάθε θέση ήχου γεμίζει μία από τις δύο θέσεις ελεύθερης επιλογής (★). Όσο παίζεις, το θυμιατό σου ζωντανεύει και κινείται.</p>
-   <p><b>Συμβουλή:</b> Γι’ αυτό, όταν διαλέγεις ζάρι, προτίμησε εκείνο που σε φέρνει σε <b>θέση ήχου</b>: μόνο εκεί η σωστή απάντηση προσθέτει έναν <b>κόκκο θυμιάματος</b> στο θυμιατό σου.</p>
+   <p>Δίπλα στο όνομά σου κρέμεται <b>το θυμιατό σου</b>. Στο κύπελλό του χωρούν οκτώ κόκκοι θυμιάματος, ένας για κάθε ήχο της Οκτωήχου.</p>
+   <p>Οι ήχοι κατακτώνται <b>με τη σειρά</b>: α΄, β΄, γ΄, δ΄, βαρύς, πλ. β΄, πλ. α΄, πλ. δ΄. Κάθε φορά λάμπει μόνο η <b>θέση του ήχου</b> που είναι η σειρά σου, το εξωτερικό τετράγωνο της ακτίνας του. Αν σταθείς εκεί και απαντήσεις σωστά, μπαίνει ένας κόκκος στο θυμιατό σου. Οι θέσεις των άλλων ήχων είναι απλές ερωτήσεις.</p>
+   <p>Ο ψάλτης που έχει σειρά λικνίζει το θυμιατό του, και από το κύπελλο ανεβαίνει λεπτός καπνός.</p>
+   <p><b>Συμβουλή:</b> Όταν διαλέγεις θέση, ακολούθησε το αστεράκι (★): σε φέρνει πιο κοντά στη θέση του ήχου που είναι η σειρά σου.</p>
    <h3 style="color:var(--acc);font-weight:normal;margin-bottom:4px">Στο Ίσον: το θυμίαμα</h3>
-   <p>Όταν γεμίσει το θυμιατό σου, με τα έξι χρώματα και τις δύο ελεύθερες θέσεις, επιστρέφεις στο <b>Ίσον</b> με όποιο ζάρι θέλεις. Εκεί απαντάς στην <b>τελική ερώτηση</b>.</p>
+   <p>Όταν γεμίσει το θυμιατό σου με τους οκτώ κόκκους, επιστρέφεις στο <b>Ίσον</b> με όποιο ζάρι θέλεις. Εκεί απαντάς στην <b>τελική ερώτηση</b>.</p>
    <ul><li><b>Σωστή απάντηση:</b> «Άξιος!». Το θυμίαμά σου ανεβαίνει στη μνήμη του Αγίου και αναδεικνύεσαι <b>Πρωτοψάλτης της παρτίδας</b>.</li>
    <li><b>Λάθος:</b> ο λόγος περνά στον άλλο χορό και ξαναδοκιμάζεις στον επόμενο γύρο.</li></ul>
   </section>
@@ -636,7 +663,14 @@ body.lens #board{cursor:none}
 </div>
 <div style="position:absolute;inset:0;box-shadow:inset 0 0 0 2px rgba(217,180,90,.55),inset 0 0 0 9px rgba(13,24,56,.6),inset 0 0 0 10px rgba(217,180,90,.35)"></div>
 </div></div></div><div class="stitle" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ΚΥΡΙΛΛΕΙΟΝ</div><div class="ssub" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">παιχνίδι γνώσεων ψαλτικής</div></div>
- <div class="scap" id="scap"></div><div id="stap">🔊 Άγγιξε την οθόνη για να ακούσεις</div><button class="btn pri" id="sskip">Παράλειψη ⏭</button></div>
+ <div id="sfinger" aria-hidden="true"><div class="fb"><svg viewBox="0 0 220 150" width="100%" height="100%"><defs><linearGradient id="fgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e8f0"/></linearGradient></defs>
+<g stroke="#141414" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="url(#fgl)">
+<path d="M8,58 Q4,48 14,44 L40,40 Q52,38 56,48 L60,92 Q60,104 48,106 L20,108 Q8,108 8,96 Z" fill="#f3f0e8"/>
+<path d="M18,52 L46,48 M18,98 L48,96" fill="none" stroke-width="3"/>
+<path d="M56,50 Q62,36 80,36 L104,38 Q116,40 116,48 L198,44 Q214,44 214,56 Q214,68 198,68 L122,70 Q118,74 116,78 Q132,80 132,92 Q132,102 118,102 Q130,106 128,116 Q126,126 112,124 Q120,132 112,140 Q104,146 92,140 L70,128 Q58,122 58,108 Z"/>
+<path d="M98,40 Q90,24 104,18 Q116,14 120,30 L122,46" />
+<path d="M116,78 Q104,79 96,76 M118,102 Q104,103 96,99 M112,124 Q100,123 92,118" fill="none" stroke-width="3.5"/>
+</g><ellipse cx="170" cy="52" rx="26" ry="5" fill="#fff" opacity=".7"/></svg></div></div><div class="scap" id="scap"></div><div id="stap">🔊 Άγγιξε την οθόνη για να ακούσεις</div><button class="btn pri" id="sskip">Παράλειψη ⏭</button></div>
 <div id="intro"><div class="ibox">
  <div class="islides" id="islides"></div>
  <div class="inav"><button class="btn" id="iprev">‹</button><span id="idots"></span><button class="btn pri" id="inext">Επόμενο ›</button></div>
@@ -650,6 +684,7 @@ body.lens #board{cursor:none}
  <label>Φωνή της Διδαχής<button class="btn" id="voxb" title="Η Διδαχή διαβάζει δυνατά">🗣 Φωνή</button></label>
  <label>Ήχοι παιχνιδιού<button class="btn" id="sndb">🔔 Ήχοι</button></label>
  <label>Παιχνίδι με κωδικό<button class="btn" id="netb">🌐 Εξ αποστάσεως</button></label>
+ <label>Μέγεθος γραμμάτων<span><button class="btn" id="fzm" aria-label="Μικρότερα γράμματα">Α−</button> <b id="fzv">100%</b> <button class="btn" id="fzp" aria-label="Μεγαλύτερα γράμματα">Α+</button></span></label>
  <label>Εισαγωγή<button class="btn" id="setintro">▶ Προβολή</button></label>
  <label id="instrow" style="display:none">Εφαρμογή<button class="btn" id="instb">📲 Εγκατάσταση</button></label>
 </div></div></div>
@@ -801,7 +836,8 @@ function drawBoard(){
    nodes.filter(n=>n.type==='spoke').forEach(n=>{ h+=glyph(n.mk,n.x,n.y,n.a*180/Math.PI+90,40,0); }); };
  h+=`<circle cx="${CX}" cy="${CY}" r="440" fill="${TH.disk}" stroke="${TH.line}" stroke-width="3"/>`;
  // όνομα ήχων στο εξωτερικό χείλος
- ECHOI.forEach((e,i)=>{ const a=nodes[spokeStart[i]].a-HW+Math.PI/8; const [x,y]=pol(432,a); let deg=a*180/Math.PI+90; if(Math.sin(a)>0.2) deg+=180; h+=`<text x="${x}" y="${y}" font-family="Georgia" font-size="15" fill="${TH.label}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${deg} ${x} ${y})">${e}</text>`;
+ const ELAB=['α΄ (Ανανές)','β΄ (Νεανές)','γ΄ (Νανά)','δ΄ (Άγια)','πλ. δ΄ (Νεάγιε)','πλ. α΄ (Ανέανες)','πλ. β΄ (Νεέανες)','βαρύς (Αανές)'];
+ ECHOI.forEach((e,i)=>{ const a=nodes[spokeStart[i]].a; const [x,y]=pol(Math.sin(a)>0.2?451:447,a); let deg=a*180/Math.PI+90; if(Math.sin(a)>0.2) deg+=180; h+=`<text data-echo="${i}" x="${x}" y="${y}" font-family="Georgia" font-size="26" font-weight="bold" letter-spacing=".5" fill="${TH.label}" paint-order="stroke" stroke="rgba(13,24,56,.55)" stroke-width="3" text-anchor="middle" dominant-baseline="middle" transform="rotate(${deg} ${x} ${y})"><title>${e}</title>${ELAB[i]}</text>`;
    const b=nodes[spokeStart[i]].a-HW; const [lx1,ly1]=pol(R2,b),[lx2,ly2]=pol(440,b); h+=`<line x1="${lx1}" y1="${ly1}" x2="${lx2}" y2="${ly2}" stroke="${TH.line}" stroke-width="2"/>`; });
  // διακοσμητικοί ομόκεντροι κύκλοι, όπως στον τροχό του χειρογράφου
  h+=`<defs><clipPath id="astc"><circle cx="${CX}" cy="${CY}" r="${R1-2}"/></clipPath></defs><image href="${AST}" x="${CX-R1*1.3-62}" y="${CY-R1*1.3-92}" width="${2.6*R1}" height="${2.6*R1}" clip-path="url(#astc)" opacity="${TH.ast}" pointer-events="none"/>`;
@@ -829,6 +865,15 @@ function drawBoard(){
    const b1=a+Math.asin(CW/2/R1), b2=nodes[spokeStart[(s+1)%8]].a-Math.asin(CW/2/R1); const [p1x,p1y]=pol(R1,b1),[p2x,p2y]=pol(R1,b2);
    h+=`<path d="M${p1x},${p1y} A${R1},${R1} 0 0 1 ${p2x},${p2y}" stroke="${TH.line}" stroke-width="2.4" fill="none"/>`; }
  MARKS();
+ // πορεία των ήχων (Χρύσανθος): α΄→β΄→γ΄→δ΄ · δ΄→βαρύς διά του Ίσου · βαρύς→πλ.β΄→πλ.α΄→πλ.δ΄ · πλ.δ΄→α΄ διά του Ίσου
+ { const A=i=>nodes[spokeStart[i]].a, d=.29, R0=433, FC='rgba(255,228,160,.42)';
+   h+=`<defs><marker id="eflw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${FC}"/></marker></defs><g class="eflow" pointer-events="none">`;
+   for(let k=0;k<8;k++){ const e1=ORD[k], e2=ORD[(k+1)%8]; let a1=A(e1), a2=A(e2);
+     const ring=Math.abs(((e2-e1+8)%8))===1||Math.abs(((e1-e2+8)%8))===1;
+     if(ring&&(e2===(e1+1)%8)){ if(a2<a1) a2+=2*Math.PI; const [x1,y1]=pol(R0,a1+d),[x2,y2]=pol(R0,a2-d); h+=`<path d="M${x1.toFixed(1)},${y1.toFixed(1)} A${R0},${R0} 0 0 1 ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" stroke="${FC}" stroke-width="3" marker-end="url(#eflw)"/>`; }
+     else if(ring){ if(a2>a1) a2-=2*Math.PI; const [x1,y1]=pol(R0,a1-d),[x2,y2]=pol(R0,a2+d); h+=`<path d="M${x1.toFixed(1)},${y1.toFixed(1)} A${R0},${R0} 0 0 0 ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" stroke="${FC}" stroke-width="3" marker-end="url(#eflw)"/>`; }
+     else { const [x1,y1]=pol(R1-8,a1),[x2,y2]=pol(HUB+10,a1),[x3,y3]=pol(HUB+10,a2),[x4,y4]=pol(R1-8,a2); h+=`<path d="M${x1.toFixed(1)},${y1.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)}" stroke="${FC}" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 9"/><path d="M${x3.toFixed(1)},${y3.toFixed(1)} L${x4.toFixed(1)},${y4.toFixed(1)}" stroke="${FC}" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 9" marker-end="url(#eflw)"/>`; } }
+   h+='</g>'; }
  // κέντρο: Ίσον
  h+=`<circle class="cell" data-id="${HUBID}" cx="${CX}" cy="${CY}" r="${HUB}" fill="#fbf7ef" stroke="${TH.line}" stroke-width="3"><title>Ίσον · ο Άγιος Κύριλλος ΣΤ΄</title></circle>`;
  h+=`<image href="${ICON}" x="${CX-HUB+3}" y="${CY-HUB+3}" width="${2*HUB-6}" height="${2*HUB-6}" pointer-events="none"/>`;
@@ -851,23 +896,52 @@ function newGame(remoteN){
  P=[...Array(n)].map((_,i)=>({label:'Ψάλτης '+(i+1),name:'',pos:HUBID,w:new Set(),col:PCOL[i]})); if(window.SOLO&&!NET.on&&remoteN==null) BOT.seat(P);
  turn=0;phase='roll';reach.clear();render();try{ if(!window._boot) SND.start(); }catch(e){} { const m=`Αρχίζει ο ${nm(P[0])}.`; if(window._boot) document.getElementById('msg').textContent=m; else say(m); }; NET.applyNames();
 }
-// θυμιατό: 6 θέσεις χρωμάτων (πεδία) + 2 ελεύθερης επιλογής (★)
-function slotsOf(p){ const S=[]; for(let i=0;i<6;i++) S.push(p.w.has('c'+i)?i:null); for(let f=0;f<2;f++){ const x=[...p.w].find(v=>String(v).startsWith('f'+f+':')); S.push(x!=null?+String(x).split(':')[1]:null); } return S; }
-function allColors(p){ for(let i=0;i<6;i++) if(!p.w.has('c'+i)) return false; return true; }
-function needCat(p,cat){ const ci=CATS.findIndex(c=>c.k===cat); if(!p.w.has('c'+ci)) return true; return allColors(p)&&p.w.size<8; }
-function addPiece(p,cat){ const ci=CATS.findIndex(c=>c.k===cat); if(ci<0) return null; if(!p.w.has('c'+ci)){ p.w.add('c'+ci); return 'color'; } if(!allColors(p)) return null;
-  for(let f=0;f<2;f++){ if(![...p.w].some(v=>String(v).startsWith('f'+f+':'))){ p.w.add('f'+f+':'+ci); return 'free'; } } return null; }
-function miniWheel(p){ const S=slotsOf(p); let h='<svg viewBox="0 0 120 120" width="150" height="150">'; for(let i=0;i<8;i++){const a1=-Math.PI/2+(i-.5)*Math.PI/4,a2=a1+Math.PI/4;const x1=60+52*Math.cos(a1),y1=60+52*Math.sin(a1),x2=60+52*Math.cos(a2),y2=60+52*Math.sin(a2);
-  const v=S[i], c=v!=null?CATS[v].c:(i<6?CATS[i].c+'33':'#f1e8d8');
-  h+=`<path d="M60,60L${x1},${y1}A52,52 0 0 1 ${x2},${y2}Z" fill="${c}" stroke="#5b4630" ${i>=6?'stroke-dasharray="3 2"':''}/>`;const am=-Math.PI/2+i*Math.PI/4;
-  const lab=i<6?CATS[i].k:(v!=null?'★ '+CATS[v].k:'★ ελεύθερο'); let rot=am*180/Math.PI; if(rot>90||rot<-90) rot+=180; const tx=60+33*Math.cos(am), ty=60+33*Math.sin(am);
-  h+=`<text x="${tx}" y="${ty}" font-size="${lab.length>9?6.9:lab.length>7?7.6:8.4}" font-weight="bold" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rot.toFixed(1)} ${tx} ${ty})" fill="${v!=null?'#fff':'#5b2a14'}" font-family="Georgia">${lab}</text>`}
-  h+=`<circle cx="60" cy="60" r="56" fill="none" stroke="#5b4630" stroke-width="2"/><circle cx="60" cy="60" r="11" fill="#fbf7ef" stroke="#5b4630"/></svg>`; return h; }
+// θυμιατό: 8 θέσεις = 8 ήχοι, με τη σειρά του τροχού: α΄ β΄ γ΄ δ΄ βαρύς πλ.β΄ πλ.α΄ πλ.δ΄ (11/12)
+const ORD=[0,1,2,3,7,6,5,4], ESH=['Α΄','Β΄','Γ΄','Δ΄','Πλ.Δ΄','Πλ.Α΄','Πλ.Β΄','Βαρύς'];
+function slotsOf(p){ return ORD.map(e=>{ const x=[...p.w].find(v=>String(v).startsWith('e'+e+':')); return x!=null?+String(x).split(':')[1]:null; }); }
+function nextEcho(p){ for(const e of ORD) if(![...p.w].some(v=>String(v).startsWith('e'+e+':'))) return e; return -1; }
+function isTarget(p,nd){ return !!(p&&nd&&nd.wedge&&nd.echo===nextEcho(p)); }
+function targetNode(p){ const e=nextEcho(p); return e<0?nodes.find(n=>n.type==='hub'):nodes.find(n=>n.wedge&&n.echo===e); }
+function needCat(p,cat){ return false; }
+function addEcho(p,e,cat){ const ci=CATS.findIndex(c=>c.k===cat); if(e!==nextEcho(p)) return null; p.w.add('e'+e+':'+(ci<0?0:ci)); return 'echo'; }
+const DIST=new Map(); function distTo(t){ if(DIST.has(t)) return DIST.get(t); const d=new Array(nodes.length).fill(1e9); d[t]=0; const q=[t]; while(q.length){ const c=q.shift(); for(const nb of nodes[c].nb) if(d[nb]>d[c]+1){ d[nb]=d[c]+1; q.push(nb); } } DIST.set(t,d); return d; }
+function miniWheel(p){ const S=slotsOf(p), pi=P.indexOf(p), act=pi===turn&&phase!=='over', ne=nextEcho(p), nk=ne<0?-1:ORD.indexOf(ne), filled=S.filter(v=>v!=null).length, u='c'+pi;
+  // κόκκοι στο κύπελλο: πίσω σειρά 4, μπροστά 4, με τη σειρά των ήχων
+  const G=[[36,147],[52,143],[68,143],[84,147],[33,158],[50,161],[70,161],[87,158]];
+  let gr=''; G.forEach(([x,y],k)=>{ const v=S[k]; if(v!=null){ const c=CATS[v].c; gr+=`<g><title>${ECHOI[ORD[k]]}</title><ellipse cx="${x}" cy="${y+2}" rx="7.6" ry="3.4" fill="#000" opacity=".35"/><ellipse cx="${x}" cy="${y}" rx="8" ry="6" fill="${c}" stroke="rgba(0,0,0,.5)" stroke-width=".8"/><ellipse cx="${x-2.4}" cy="${y-2.2}" rx="2.8" ry="1.5" fill="#fff" opacity=".8"/></g>`; }
+    else gr+=`<ellipse cx="${x}" cy="${y}" rx="7" ry="4.2" fill="rgba(90,55,10,.35)" ${k===nk?`class="cnext"`:''}/>`; });
+  const wisps=filled?Math.min(3,1+Math.floor(filled/3)):1;
+  let sm=''; for(let k=0;k<wisps;k++) sm+=`<path class="smk s${k}" d="M${56+k*5},138 C${46+k*6},118 ${70-k*4},104 ${58+k*3},86 S${50+k*5},52 ${62-k*2},30" fill="none" stroke="url(#${u}sm)" stroke-width="${3.4-k*.6}" stroke-linecap="round"/>`;
+  const chain=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#b9b9c0" stroke-width="2.4" stroke-dasharray="3.2 1.6" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#6d6d74" stroke-width=".7" stroke-dasharray="1.2 3.6"/>`;
+  return `<svg class="cens${act?' act':''}" viewBox="0 0 120 214" width="112" height="200" aria-label="Θυμιατό · ${filled}/8"><defs>
+   <linearGradient id="${u}gd" x1="0" x2="1"><stop offset="0" stop-color="#8a6416"/><stop offset=".35" stop-color="#f6dc8e"/><stop offset=".55" stop-color="#d9b04a"/><stop offset="1" stop-color="#7a5510"/></linearGradient>
+   <linearGradient id="${u}sv" x1="0" x2="1"><stop offset="0" stop-color="#7c7f88"/><stop offset=".4" stop-color="#f4f5f8"/><stop offset=".6" stop-color="#c9ccd3"/><stop offset="1" stop-color="#6a6d75"/></linearGradient>
+   <radialGradient id="${u}in" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#f1cf72"/><stop offset="1" stop-color="#8a5f12"/></radialGradient>
+   <linearGradient id="${u}sm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+   <pattern id="${u}lt" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="url(#${u}gd)"/><rect x="1.6" y="1.6" width="3.8" height="3.8" fill="#2a1a05" opacity=".85"/></pattern></defs>
+  <g class="swing">
+   ${chain(60,10,20,150)}${chain(60,10,100,150)}${chain(60,10,60,60)}
+   <circle cx="30" cy="106" r="5.2" fill="url(#${u}sv)" stroke="#55575e" stroke-width=".6"/><circle cx="91" cy="104" r="5.2" fill="url(#${u}sv)" stroke="#55575e" stroke-width=".6"/>
+   <path d="M55,4 Q60,-2 65,4 Q66,10 60,12 Q54,10 55,4Z" fill="url(#${u}sv)" stroke="#55575e" stroke-width=".6"/>
+   <g class="smoke">${sm}</g>
+   <path d="M60,56 C50,56 46,66 44,76 C42,86 34,90 34,100 L86,100 C86,90 78,86 76,76 C74,66 70,56 60,56Z" fill="url(#${u}gd)" stroke="#5c420c" stroke-width=".8"/>
+   <path d="M47,80 C46,86 42,90 41,96 L79,96 C78,90 74,86 73,80Z" fill="url(#${u}lt)" stroke="#5c420c" stroke-width=".6"/>
+   <path d="M30,100 Q60,92 90,100 L92,110 Q60,104 28,110Z" fill="url(#${u}sv)" stroke="#55575e" stroke-width=".7"/>
+   <circle cx="60" cy="58" r="3.2" fill="url(#${u}sv)"/>
+   <ellipse cx="60" cy="152" rx="42" ry="17" fill="url(#${u}in)" stroke="#6a4a0e" stroke-width="1"/>
+   <ellipse cx="60" cy="154" rx="34" ry="9" fill="#5a3a08" opacity=".35"/>
+   ${gr}
+   <path d="M18,152 Q18,182 60,186 Q102,182 102,152 Q102,170 60,170 Q18,170 18,152Z" fill="url(#${u}sv)" stroke="#55575e" stroke-width=".8"/>
+   <path d="M26,160 q8,6 16,0 q8,6 16,0 q8,6 16,0 q8,6 16,0" fill="none" stroke="#8d9099" stroke-width="1.1" opacity=".8"/>
+   <ellipse cx="60" cy="152" rx="42" ry="17" fill="none" stroke="url(#${u}gd)" stroke-width="3"/>
+   <path d="M52,183 L54,194 L66,194 L68,183Z" fill="url(#${u}gd)" stroke="#5c420c" stroke-width=".6"/>
+   <ellipse cx="60" cy="199" rx="20" ry="6" fill="url(#${u}gd)" stroke="#5c420c" stroke-width=".7"/>
+  </g></svg>`; }
 function render(){ if(phase!=='move'&&window.DCARD) window.DCARD.hide();
- const box=(p,i)=>`<div class="player ${i===turn?'turn':''}" style="--pc:${p.col}"><h3 style="color:${p.col};font-weight:bold;margin:2px 0 4px">${p.label}</h3><input class="pname" value="${safe(p.name)}" placeholder="${p.bot?p.bot.e+' '+p.bot.t:'όνομα'}" ${(NET.on&&i!==NET.seat)||p.bot?'readonly':''} onchange="P[${i}].name=safe(this.value.trim());NET.send('name',{i:${i},v:P[${i}].name});render()" style="color:${p.col}"><div class="instr">${INSTR[i]}</div><div class="pz">${miniWheel(p)}</div><div style="font-size:13px;color:#6b5f55">θυμιατό · ${p.w.size}/8</div></div>`;
+ const box=(p,i)=>`<div class="player ${i===turn?'turn':''}" style="--pc:${p.col}"><h3 style="color:${p.col};font-weight:bold;margin:2px 0 4px">${p.label}</h3><input class="pname" value="${safe(p.name)}" placeholder="${p.bot?p.bot.e+' '+p.bot.t:'όνομα'}" ${(NET.on&&i!==NET.seat)||p.bot?'readonly':''} onchange="P[${i}].name=safe(this.value.trim());NET.send('name',{i:${i},v:P[${i}].name});render()" style="color:${p.col}"><div class="instr">${INSTR[i]}</div><div class="pz">${miniWheel(p)}</div><div style="font-size:13px;color:#6b5f55">θυμιατό · ${p.w.size}/8</div><div class="ptgt" style="font-size:13px;font-weight:bold;color:#7a1f1f">${nextEcho(p)<0?'Στόχος: το Ίσον':'Στόχος: '+ECHOI[nextEcho(p)]}</div></div>`;
  for(let i=0;i<4;i++){ const el=document.getElementById('ps'+i); el.innerHTML=P[i]?box(P[i],i):''; el.style.display=P[i]?'block':'none'; }
  
- document.querySelectorAll('#board .cell').forEach(el=>{const id=+el.dataset.id; const nd=nodes[id]; el.classList.toggle('need',!!(nd&&nd.wedge&&P[turn]&&needCat(P[turn],nd.cat)));el.classList.toggle('reach',reach.has(id));el.classList.toggle('rb',reachB.has(id));el.classList.toggle('rr',!reachB.has(id)&&reachR.has(id));});
+ document.querySelectorAll('#board .cell').forEach(el=>{const id=+el.dataset.id; const nd=nodes[id]; el.classList.toggle('need',isTarget(P[turn],nd));el.classList.toggle('reach',reach.has(id));el.classList.toggle('rb',reachB.has(id));el.classList.toggle('rr',!reachB.has(id)&&reachR.has(id));});
  let t='<defs><radialGradient id="skin" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fbe3c6"/><stop offset=".7" stop-color="#eac09a"/><stop offset="1" stop-color="#c8906a"/></radialGradient>'+P.map((p,i)=>`<radialGradient id="pg${i}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${PLIGHT[i]}"/><stop offset=".45" stop-color="${PCOL[i]}"/><stop offset="1" stop-color="${PDARK[i]}"/></radialGradient>`).join('')+'</defs>';
  P.forEach((p,i)=>{const n=nodes[p.pos];const atHub=p.pos===HUBID, ha=A0+Math.PI/8+[3,0,2,1][i]*Math.PI/2; const off=atHub?[(HUB-6)*Math.cos(ha),(HUB-6)*Math.sin(ha)+8]:[[-17,-18],[17,-18],[-17,18],[17,18]][i]; const SC=atHub?2.5:1.75;const x=n.x+off[0],y=n.y+off[1];const up=lifted===i; const vx=CX-x, vy=CY-y, vl=Math.hypot(vx,vy)||1, ux=vx/vl, uy=vy/vl;
   t+=`<g class="pawn${up?' up':''}" data-p="${i}" data-c="${p.pos}" style="cursor:pointer">
@@ -890,7 +964,8 @@ function render(){ if(phase!=='move'&&window.DCARD) window.DCARD.hide();
    else if(n.type==='spoke'){ const pa=n.a+Math.PI/2*(side||1); x=n.x+(CW/2+26)*Math.cos(pa); y=n.y+(CW/2+26)*Math.sin(pa); ang=pa*180/Math.PI+90; }
    else { x=n.x+side*22; y=n.y-HUB-24; ang=0; }
    return `<g class="arw" data-c="${id}" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang.toFixed(1)})"><g class="bob"><path d="M-13,-22 L13,-22 L13,-4 L22,-4 L0,18 L-22,-4 L-13,-4 Z" fill="${col}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g></g>`; };
- if(P[turn]) nodes.forEach(nd=>{ if(nd.wedge&&needCat(P[turn],nd.cat)){ const dg=nd.a*180/Math.PI+90; t+=`<rect class="needo" x="${nd.x-CW/2-3}" y="${nd.y-CL/2-3}" width="${CW+6}" height="${CL+6}" rx="6" transform="rotate(${dg} ${nd.x} ${nd.y})"/>`; } });
+ if(P[turn]) nodes.forEach(nd=>{ if(isTarget(P[turn],nd)){ const dg=nd.a*180/Math.PI+90; t+=`<rect class="needo" x="${nd.x-CW/2-3}" y="${nd.y-CL/2-3}" width="${CW+6}" height="${CL+6}" rx="6" transform="rotate(${dg} ${nd.x} ${nd.y})"/>`; } });
+ if(phase==='move'&&P[turn]&&reach.size){ const tn=targetNode(P[turn]); if(tn){ const d=distTo(tn.id); let best=null; reach.forEach(id=>{ if(best==null||d[id]<d[best]) best=id; }); if(best!=null){ const bn=nodes[best]; t+=`<g class="bestc" transform="translate(${bn.x.toFixed(1)},${bn.y.toFixed(1)})"><circle r="27" fill="none" stroke="#ffd75e" stroke-width="5"/><text y="9" text-anchor="middle" font-size="26" fill="#ffd75e" stroke="#5b3a00" stroke-width="1.2">★</text></g>`; } } }
  if(phase==='move') reach.forEach(id=>{ const b=reachB.has(id), r=reachR.has(id); if(b) t+=arrow(id,'#1f5fc4',b&&r?-1:0); if(r) t+=arrow(id,'#c42626',b&&r?1:0); });
  document.getElementById('tokens').innerHTML=t; try{ BOT.tick(); }catch(e){} try{ if(phase==='move'&&reach.size) setTimeout(()=>ZOOM.inn(),30); else ZOOM.out(); }catch(e){}
  document.querySelectorAll('#tokens .arw').forEach(g=>g.onclick=ev=>{ ev.stopPropagation(); onCell(+g.dataset.c); });
@@ -927,9 +1002,8 @@ const BOT=(function(){
    if(Math.random()>b.st) return ids[Math.floor(Math.random()*ids.length)];
    const sc=id=>{ const n=nodes[id]; let v=Math.random()*.5;
      if(n.type==='hub') v+=p.w.size===8?100:-5;
-     else if(n.wedge&&needCat(p,n.cat)) v+=20+sk(b,n.cat)*40;   // θέση ήχου = κόκκος θυμιάματος
-     else if(n.wedge) v+=1;
-     else v+=sk(b,n.cat)*10;                                   // προτιμά τα πεδία όπου είναι δυνατός
+     else if(isTarget(p,n)) v+=60+sk(b,n.cat)*20;   // ο επόμενος ήχος στη σειρά = κόκκος θυμιάματος
+     else { const tn=targetNode(p); if(tn) v-=distTo(tn.id)[id]*1.6; v+=sk(b,n.cat)*10; }                                   // προτιμά τα πεδία όπου είναι δυνατός
      if(p.w.size===8&&n.type==='spoke') v+=8+n.k;                    // με γεμάτο θυμιατό, προς το Ίσον
      return v; };
    return ids.sort((x,y)=>sc(y)-sc(x))[0]; }
@@ -1379,8 +1453,8 @@ function doRoll(){
 document.getElementById('roll').onclick=doRoll; document.getElementById('sB').onclick=doRoll; document.getElementById('sR').onclick=doRoll;
 function onCell(id,remote){ if(phase!=='move'||!reach.has(id)) return; if(!remote&&P[turn]&&P[turn].bot&&!BOT.go) return; if(!remote&&!NET.mine()) return; if(!remote) NET.send('move',{id}); SND.step(); P[turn].pos=id; reach.clear(); reachB.clear(); reachR.clear(); phase='ask'; render();
  const n=nodes[id];
- if(n.type==='hub'){ if(P[turn].w.size===8){ ask(CATS[Math.floor(Math.random()*6)].k,'final'); } else { say('Στο Ίσον προσφέρει θυμίαμα όποιος έχει γεμίσει το θυμιατό του: έξι χρώματα και δύο ελεύθερης επιλογής. Ρίξε ξανά.'); phase='roll'; } return; }
- curEcho=n.wedge?n.echo:-1; ask(n.cat, n.wedge?'wedge':'plain');
+ if(n.type==='hub'){ if(P[turn].w.size===8){ ask(CATS[Math.floor(Math.random()*6)].k,'final'); } else { say('Στο Ίσον προσφέρει θυμίαμα όποιος έχει συμπληρώσει την Οκτώηχο, και τους οκτώ ήχους με τη σειρά. Ρίξε ξανά.'); phase='roll'; } return; }
+ const tg=isTarget(P[turn],n); curEcho=tg?n.echo:-1; ask(n.cat, tg?'wedge':'plain');
 }
 /* ---------- ερώτηση ---------- */
 function ask(cat,kind,given){
@@ -1417,8 +1491,8 @@ function ask(cat,kind,given){
 function resolve(ok,cat,kind){
  const p=P[turn];
  if(kind==='final'&&ok){ SND.win(); sayQ(`«Άξιος!» Ο ${nm(p)} συμπλήρωσε την Οκτώηχο και το θυμίαμά του ανέβηκε στη μνήμη του Αγίου Κυρίλλου. Πρωτοψάλτης της παρτίδας!`); phase='over'; render(); return; }
- if(ok){ let got=null; if(kind==='wedge'){ got=addPiece(p,cat); if(!AUD.play('echos_'+WECH[curEcho],.9)){ SND.sig(turn,1.8); SND.okSoft(); } } else SND.okSoft();
-   sayQ(`«Άξιος!» ${kind==='wedge'?(got==='color'?'Το χρώμα '+cat+' μπαίνει στο θυμιατό σου. ':got==='free'?'Κομμάτι ελεύθερης επιλογής, '+cat+', στο θυμιατό σου. ':'Αυτό το χρώμα το έχεις ήδη. '):''}${nm(p)}, ξαναρίχνεις.`); phase='roll'; }
+ if(ok){ let got=null; if(kind==='wedge'){ got=addEcho(p,curEcho,cat); if(!AUD.play('echos_'+WECH[curEcho],.9)){ SND.sig(turn,1.8); SND.okSoft(); } } else SND.okSoft();
+   sayQ(`«Άξιος!» ${kind==='wedge'&&got?ECHOI[curEcho]+': ένας κόκκος θυμιάματος στο θυμιατό σου. '+(nextEcho(p)<0?'Η Οκτώηχος συμπληρώθηκε· πήγαινε στο Ίσον. ':'Επόμενος στόχος: '+ECHOI[nextEcho(p)]+'. '):''}${nm(p)}, ξαναρίχνεις.`); phase='roll'; }
  else if(P.length===1){ SND.no(); phase='roll'; sayQ('Δεν πειράζει· έμαθες κάτι καινούργιο. Ρίξε ξανά τα ζάρια.'); }
  else { SND.no(); turn=nextTurn(); phase='roll'; setTimeout(()=>SND.sig(turn,.8),700); sayQ(`Ο λόγος περνά στον άλλο χορό· σειρά έχει ο ${nm(P[turn])}.`); }
  render();
@@ -1427,7 +1501,7 @@ document.getElementById('newg').onclick=()=>newGame();
 document.getElementById('netb').onclick=()=>NET.open();
 document.getElementById('netx').onclick=()=>document.getElementById('netbox').classList.remove('show');
 document.getElementById('voxb').onclick=()=>{ const o=VOX.toggle(); document.getElementById('voxb').textContent=o?'🗣 Φωνή':'🤐 Χωρίς φωνή'; };
-document.getElementById('sndb').onclick=()=>{ const o=SND.toggle(); if(!o){ AUD.stop('ymnos'); YTP.stop(); } document.getElementById('sndb').textContent=o?'🔔 Ήχοι':'🔕 Σίγαση'; };
+document.getElementById('sndb').onclick=()=>{ const o=SND.toggle(); if(!o){ AUD.stop('ymnos'); YTP.stop(); } try{ BGL.refresh(); }catch(e){} document.getElementById('sndb').textContent=o?'🔔 Ήχοι':'🔕 Σίγαση'; };
 document.getElementById('np').onchange=()=>newGame();
 
 /* ---------- κάρτες ---------- */
@@ -1461,26 +1535,27 @@ window.renderAudio=function(){ const t=document.getElementById('audtab'); if(!t)
 const SLIDES=[
  `<h4>Διδαχή · παιχνίδι γνώσεων της ψαλτικής</h4><h2>Κυρίλλειον</h2><img class="icn" src="${ICON}" alt="">
   <p>Το παιχνίδι είναι αφιερωμένο στη μνήμη του <b>Αγίου Ιερομάρτυρος Κυρίλλου ΣΤ΄</b>, Πατριάρχου Κωνσταντινουπόλεως. Ο «αποφασιστικός και διορατικός» Πατριάρχης στήριξε την Επιτροπή των τριών Διδασκάλων Χρυσάνθου, Γρηγορίου και Χουρμουζίου και θεσμοθέτησε το έργο της, τη <b>Νέα Μέθοδο</b> (1814). Με πατριαρχική και συνοδική εγκύκλιο της 25ης Νοεμβρίου 1815 ιδρύθηκε η Γ΄ Πατριαρχική Μουσική Σχολή. Χάρη σε αυτή τη μεταρρύθμιση η ψαλτική τέχνη ανανεώθηκε και έφτασε ζωντανή ως τις μέρες μας.</p>
-  <p>Μαρτύρησε στην Αδριανούπολη στις 18 Απριλίου 1821, όπως και ο Πατριάρχης Γρηγόριος Ε΄, επειδή θεωρήθηκε ότι μετείχε στη Φιλική Εταιρεία και ενίσχυε τους επαναστατημένους Έλληνες. Το παιχνίδι φέρει το όνομά του: κάθε σωστή απάντηση είναι ένας κόκκος θυμιάματος στη μνήμη του.</p>`,
+  <p>Μαρτύρησε στην Αδριανούπολη στις 18 Απριλίου 1821, όπως και ο Πατριάρχης Γρηγόριος Ε΄, επειδή θεωρήθηκε ότι μετείχε στη Φιλική Εταιρεία και ενίσχυε τους επαναστατημένους Έλληνες. Το παιχνίδι φέρει το όνομά του: κάθε σωστή απάντηση είναι ένας κόκκος θυμιάματος στη μνήμη του.</p>
+  <p class="icred" style="font-size:.82em;opacity:.8">Η εφαρμογή αναπτύχθηκε από τον πρωτοψάλτη Κωνσταντίνο Πολίτη, με τη μέριμνα του Ιεροψαλτικού Πολιτιστικού Συλλόγου Ιεράς Μητροπόλεως Διδυμοτείχου, Ορεστιάδος και Σουφλίου «Θρασύβουλος Στανίτσας», και επιχορηγήθηκε από το Υπουργείο Πολιτισμού.</p>`,
  `<h4>Ο στόχος</h4><h2>Να αριστεύσεις στην ψαλτική</h2>
   <p>Στο κέντρο του τροχού, στο <b>Ίσον</b>, ο Άγιος ευλογεί τους ψάλτες και τους νουθετεί να αριστεύσουν.</p>
-  <p>Στόχος κάθε ψάλτη είναι να συμπληρώσει την <b>Οκτώηχο</b>: να γεμίσει τις οκτώ θέσεις του <b>θυμιατού</b> του, με τα έξι χρώματα των πεδίων και δύο κομμάτια ελεύθερης επιλογής, και να επιστρέψει στο Ίσον, για να προσφέρει το θυμίαμά του στη μνήμη και στο μαρτύριο του Αγίου.</p>`,
+  <p>Στόχος κάθε ψάλτη είναι να συμπληρώσει την <b>Οκτώηχο</b>: να γεμίσει το <b>θυμιατό</b> του με οκτώ κόκκους θυμιάματος, έναν για κάθε ήχο με τη σειρά, και να επιστρέψει στο Ίσον, για να προσφέρει το θυμίαμά του στη μνήμη και στο μαρτύριο του Αγίου.</p>`,
  `<h4>Ο τροχός</h4><h2>Ανάβαση και κατάβαση</h2>
   <ul><li><i>«Αρχή, μέση και τέλος, σύστημα πάντων των σημαδίων, των ανιόντων και κατιόντων, το ίσον εστί»</i>.</li>
-  <li>Ρίχνεις δύο ζάρια με χαρακτήρες ποσότητας. Το <b>μπλε</b> σάς ανεβάζει δεξιόστροφα, το <b>κόκκινο</b> σε κατεβάζει αριστερόστροφα. Διαλέγεις ένα από τα δύο.</li>
+  <li>Ρίχνεις δύο ζάρια με χαρακτήρες ποσότητας. Το <b>μπλε</b> σε ανεβάζει δεξιόστροφα, το <b>κόκκινο</b> σε κατεβάζει αριστερόστροφα. Διαλέγεις ένα από τα δύο.</li>
   <li>Κάθε ήχος ανοίγει <b>δύο πεντάχορδα</b>: ένα στην περιφέρεια και ένα στην ακτίνα του προς το Ίσον, με την ίδια διαδοχή χρωμάτων και μαρτυριών.</li>
   <li>Κάθε ψάλτης έχει το χρώμα και το όργανό του: <b>καμπάνα, σήμαντρο, θυμιατό, κατζίον</b>.</li></ul>`,
  `<h4>Οι ερωτήσεις</h4><h2>«Άξιος!»</h2>
   <ul><li>Σε όποια θέση σταθείς, απαντάς σε ερώτηση του πεδίου της: Θεωρία, Ορθογραφία, Τυπικό, Υμνολογία, Ιστορία, Αρμονικά.</li>
   <li><b>Σωστά:</b> «Άξιος!» και ξαναρίχνεις. <b>Λάθος:</b> ο λόγος περνά στον άλλο χορό.</li>
-  <li>Στη <b>θέση ενός ήχου</b>, δηλαδή στο εξωτερικό τετράγωνο κάθε ακτίνας, η σωστή απάντηση βάζει στο θυμιατό σου το χρώμα του πεδίου. Μετά τα έξι χρώματα, γεμίζουν οι δύο θέσεις ελεύθερης επιλογής (★).</li>
-  <li><b>Συμβουλή:</b> Γι’ αυτό, όταν διαλέγεις ζάρι, προτίμησε εκείνο που σε φέρνει σε <b>θέση ήχου</b>: μόνο εκεί η σωστή απάντηση προσθέτει έναν <b>κόκκο θυμιάματος</b> στο θυμιατό σου.</li></ul>`,
+  <li>Οι ήχοι κατακτώνται <b>με τη σειρά</b>: α΄, β΄, γ΄, δ΄, βαρύς, πλ. β΄, πλ. α΄, πλ. δ΄. Λάμπει μόνο η θέση του ήχου που είναι η σειρά σου· εκεί η σωστή απάντηση βάζει έναν κόκκο θυμιάματος στο θυμιατό σου.</li>
+  <li><b>Συμβουλή:</b> Όταν διαλέγεις θέση, ακολούθησε το αστεράκι (★): σε φέρνει πιο κοντά στη θέση του ήχου που είναι η σειρά σου.</li></ul>`,
  `<h4>Επίπεδα και αντίπαλοι</h4><h2>Κατ’ εμπειρίαν, κατά τέχνην, καθ’ επιστήμην</h2>
   <ul><li>Τα τρία επίπεδα ακολουθούν τους τρεις τρόπους μάθησης που περιγράφει ο <b>Χρύσανθος</b> (Θεωρητικόν μέγα, §§ 409–411): <b>κατ’ εμπειρίαν</b>, όποιος έμαθε από την τριβή (Α΄ έτος) · <b>κατά τέχνην</b>, όποιος γνωρίζει τους χαρακτήρες και τους κανόνες (Β΄ έτος και άνω) · <b>καθ’ επιστήμην</b>, όποιος γνωρίζει και τις αιτίες (όλη η ύλη).</li>
   <li>Μετά από 20 απαντήσεις, το παιχνίδι <b>προτείνει μόνο του</b> το επίπεδο από την πρόοδό σου. Μπορείς πάντα να το αλλάξεις.</li>
   <li>Στο «Μόνος μου» παίζεις με έως τρεις <b>ψηφιακούς ψάλτες</b>. Ανάβουν όσοι ταιριάζουν στο επίπεδό σου: <b>Κανονάρχης</b> και <b>Βαστακτής</b> (κατ’ εμπειρίαν), <b>Α΄ και Β΄ Δομέστικος</b> (κατά τέχνην), <b>Λαμπαδάριος</b> και <b>Πρωτοψάλτης</b> (καθ’ επιστήμην). Ο <b>Τυπικάρης</b> κρατά τα βιβλία και ορίζει την τάξη· είναι δυνατός στο Τυπικό, τη Λειτουργική και την Υμνολογία.</li></ul>`,
  `<h4>Το τέλος</h4><h2>Το θυμίαμα στο Ίσον</h2>
-  <p>Όταν το θυμιατό σου γεμίσει με τα έξι χρώματα και τις δύο ελεύθερες θέσεις, επιστρέφεις στο Ίσον και απαντάς στην <b>τελική ερώτηση</b>. Με τη σωστή απάντηση το θυμίαμά σου ανεβαίνει στη μνήμη του Αγίου και αναδεικνύεσαι <b>Πρωτοψάλτης της παρτίδας</b>.</p>
+  <p>Όταν το θυμιατό σου γεμίσει με τους οκτώ κόκκους, επιστρέφεις στο Ίσον και απαντάς στην <b>τελική ερώτηση</b>. Με τη σωστή απάντηση το θυμίαμά σου ανεβαίνει στη μνήμη του Αγίου και αναδεικνύεσαι <b>Πρωτοψάλτης της παρτίδας</b>.</p>
   <button class="btn pri enter" id="ienter">Ας αρχίσουμε</button>`];
 let islide=0, imusic=false;
 function introShow(i){ islide=Math.max(0,Math.min(SLIDES.length-1,i));
@@ -1546,9 +1621,9 @@ function voiceCorpus(){ const raw=[]; const L=['Ψάλτης 1','Ψάλτης 2'
  L.forEach(n=>{ raw.push(`Συνδέθηκες. Σειρά έχει ο ${n}.`,`Ο λόγος περνά στον άλλο χορό· σειρά έχει ο ${n}.`,`Αρχίζει ο ${n}.`,
    `«Άξιος!» Ο ${n} συμπλήρωσε την Οκτώηχο και το θυμίαμά του ανέβηκε στη μνήμη του Αγίου Κυρίλλου. Πρωτοψάλτης της παρτίδας!`,`«Άξιος!» ${n}, ξαναρίχνεις.`,
    guideText(true,n),guideText(false,n));
-   CATS.forEach(c=>raw.push(`«Άξιος!» Το χρώμα ${c.k} μπαίνει στο θυμιατό σου. ${n}, ξαναρίχνεις.`,`«Άξιος!» Κομμάτι ελεύθερης επιλογής, ${c.k}, στο θυμιατό σου. ${n}, ξαναρίχνεις.`)); raw.push(`«Άξιος!» Αυτό το χρώμα το έχεις ήδη. ${n}, ξαναρίχνεις.`);
+   ECHOI.forEach((e,k)=>{ const nx=ORD[ORD.indexOf(k)+1]; raw.push(`«Άξιος!» ${e}: ένας κόκκος θυμιάματος στο θυμιατό σου. ${nx==null?'Η Οκτώηχος συμπληρώθηκε· πήγαινε στο Ίσον. ':'Επόμενος στόχος: '+ECHOI[nx]+'. '}${n}, ξαναρίχνεις.`); });
    for(let b=1;b<=6;b++) for(let r=1;r<=6;r++) raw.push(`${n}: ανάβαση ${b} φωνών (μπλε) ή κατάβαση ${r} φωνών (κόκκινο). Διάλεξε κελί.`,`${n}: ανάβαση ${b} φωνών ή κατάβαση ${r} φωνών.`); });
- raw.push('Στο Ίσον προσφέρει θυμίαμα όποιος έχει γεμίσει το θυμιατό του: έξι χρώματα και δύο ελεύθερης επιλογής. Ρίξε ξανά.','Δεν πειράζει· έμαθες κάτι καινούργιο. Ρίξε ξανά τα ζάρια.',
+ raw.push('Στο Ίσον προσφέρει θυμίαμα όποιος έχει συμπληρώσει την Οκτώηχο, και τους οκτώ ήχους με τη σειρά. Ρίξε ξανά.','Δεν πειράζει· έμαθες κάτι καινούργιο. Ρίξε ξανά τα ζάρια.',
    'Πώς θα παίξεις; Μόνος σου, για εξάσκηση, ή με άλλους ψάλτες, με κωδικό.','Παιχνίδι εξ αποστάσεως. Ο κωδικός σου ετοιμάζεται. Απόστειλέ τον στους ψάλτες με το κουμπί Αποστολή. Όταν μπουν, πάτα Έναρξη.');
  SLIDES.forEach((_,i)=>raw.push(slideText(i))); SPLASH.sents().forEach(x=>raw.push(x));
  const set=new Map(); raw.forEach(t=>VOX.pieces(VOX.clean(t)).forEach(c=>set.set(VOX.key(c),c))); return [...set].map(([k,c])=>({k,c})); }
@@ -1608,7 +1683,17 @@ const LOGO=(function(){ const el=document.getElementById('slogo'); if(!el) retur
    (el.getAnimations?el.getAnimations({subtree:true}):[]).forEach(x=>{ try{ x.currentTime=0; x.play(); }catch(e){} });
    t0=performance.now(); last=-1;
    iv=setInterval(()=>{ const t=performance.now()-t0; if(last<6900&&t>=6900) click(); if(last<7380&&t>=7380) light(); if(t>=7700) fire(); last=t; if(t>=8300){ clearInterval(iv); hold(); } },40); }
- return {poster,play,run:poster};
+ function press(){ const b=el.querySelector('.onbtn'); if(b){ b.classList.remove('lgpress'); void b.offsetWidth; b.classList.add('lgpress'); } setTimeout(click,40); setTimeout(light,430); }
+ return {poster,play,press,run:poster};
+})();
+/* 11/12: δάχτυλο κινουμένων σχεδίων που δείχνει το ΟΝ */
+const FING=(function(){ const f=document.getElementById('sfinger'); let iv=0;
+ function place(){ const on=document.getElementById('lgt2'), sp=document.getElementById('splash'); if(!on||!f||!sp) return; const r=on.getBoundingClientRect(), q=sp.getBoundingClientRect();
+   const w=Math.max(90,Math.min(170,r.width*1.6)); f.style.width=w+'px'; f.style.height=(w*150/220)+'px';
+   const tipX=r.left-q.left+r.width*.62, tipY=r.bottom-q.top+4; // η άκρη του δείκτη κάτω από το ΟΝ
+   f.style.transform=`translate(${tipX}px,${tipY}px) rotate(-128deg) translate(${-w*0.985}px,${-w*0.37*150/220*1.0}px)`; }
+ return { show(){ if(!f) return; place(); f.classList.add('show'); clearInterval(iv); iv=setInterval(place,500); addEventListener('resize',place); },
+          hide(){ if(!f) return; f.classList.remove('show'); clearInterval(iv); } };
 })();
 const SPLASH=(function(){ const el=document.getElementById('splash'); let started=false, ended=false, tmo=null;
  try{ const si=document.getElementById('sicon'); if(si) si.src=ICON; }catch(e){}
@@ -1616,26 +1701,15 @@ const SPLASH=(function(){ const el=document.getElementById('splash'); let starte
  const text='Κυρίλλειον. Παιχνίδι γνώσεων ψαλτικής. '+paras.join(' ');
  const SENTS=[]; ['Κυρίλλειον.','Παιχνίδι γνώσεων ψαλτικής.',...paras,'Το Κυρίλλειον αφιερώνεται στη συμπλήρωση τριάντα πέντε χρόνων ευκλεούς Πατριαρχίας του Οικουμενικού Πατριάρχου Βαρθολομαίου του Πρώτου, από τις 22 Οκτωβρίου 1991.','Η εφαρμογή αναπτύχθηκε από τον πρωτοψάλτη Κωνσταντίνο Πολίτη, με τη μέριμνα του Ιεροψαλτικού Πολιτιστικού Συλλόγου Ιεράς Μητροπόλεως Διδυμοτείχου, Ορεστιάδος και Σουφλίου «Θρασύβουλος Στανίτσας», και επιχορηγήθηκε από το Υπουργείο Πολιτισμού.'].forEach(p=>(p.match(/[^.;!]+[.;!»]+[»]?\s*|[^.;!]+$/g)||[p]).forEach(x=>{ x=x.trim(); if(x) SENTS.push(x); }));
 
- function begin(){ if(started||ended) return; started=true; clearTimeout(tmo); document.getElementById('stap').style.display='none';
-   SND.unlock();
-   const hymn=()=>AUD.ready().then(()=>{ if(!ended&&!AUD.play('ymnos',(matchMedia('(pointer:coarse)').matches?.34:.17))) SND.start(); });
-   const sents=SENTS;
-   tmo=setTimeout(finish, 32000+text.length*90);
-   const go=()=>{ if(ended) return;
-     if(!VOX.on){ let k=0; const nx=()=>{ if(ended) return; if(k>=sents.length){ setTimeout(finish,800); return; } SUPER.show(sents[k],null); setTimeout(nx,Math.max(2200,sents[k].length*70)); k++; }; nx(); return; }
-     const E=[]; sents.forEach((x,si)=>{ const c=VOX.clean(x), ps=VOX.pieces(c); let off=0; ps.forEach(p=>{ E.push({c:p,si,off,len:p.length,tot:c.length}); off+=p.length+1; }); });
-     let cs=-1; VOX.speakSeq(E.map(e=>e.c),{ onStart:(k,a)=>{ const e=E[k]; if(e.si!==cs){ cs=e.si; SUPER.show(sents[e.si],null); } SUPER.frac(e.off/e.tot);
-         if(a) a.ontimeupdate=()=>{ if(a.duration&&isFinite(a.duration)) SUPER.frac(Math.min(1,(e.off+Math.min(1,a.currentTime/a.duration*1.06)*e.len)/e.tot)); }; },
-       onWord:(k,f)=>{ const e=E[k]; SUPER.frac((e.off+f*e.len)/e.tot); }, done:()=>setTimeout(finish,1000) }); };
-   /* 11/12: πρώτα το λογότυπο και το κλικ του ΟΝ, μετά ο αφηγητής, μετά η ψαλτική */
-   let gone=false; const startAll=()=>{ if(gone||ended) return; gone=true; go(); setTimeout(hymn,4000); };
-   try{ LOGO.play(startAll); }catch(e){ setTimeout(startAll,1300); } setTimeout(startAll,9500); }
- function finish(){ if(ended) return; ended=true; clearTimeout(tmo); VOX.stop(); AUD.stop('ymnos'); el.classList.add('out');
+ function begin(){ if(started||ended) return; started=true; clearTimeout(tmo); SND.unlock(); try{ FING.hide(); }catch(e){}
+   /* 11/12: το δάχτυλο δείχνει το ΟΝ· με το πάτημα ανάβει και μπαίνουμε στο παιχνίδι */
+   setTimeout(()=>{ try{ LOGO.press(); }catch(e){} },60); setTimeout(finish,1250); }
+ function finish(){ if(ended) return; ended=true; clearTimeout(tmo); VOX.stop(); AUD.stop('ymnos'); try{ BGL.start(); }catch(e){} el.classList.add('out');
    document.body.classList.add('entering'); try{ SND.start(); }catch(e){}
    setTimeout(()=>{ el.style.display='none'; }, 1000);
    setTimeout(()=>{ document.body.classList.remove('entering'); modeOpen(); }, 3900); }
  function open(){ el.style.display='flex'; el.classList.remove('out');
-   const ac=SND.ac&&SND.ac(); setTimeout(()=>{ if(started) return; const a=SND.ac&&SND.ac(); if(a&&a.state==='running') begin(); else { try{ LOGO.poster(); }catch(e){} document.getElementById('stap').style.display='block'; SUPER.show(paras[0].split(/(?<=\.)\s/)[0],null,true); tmo=setTimeout(finish,28000); } },300); }
+   setTimeout(()=>{ if(started) return; try{ LOGO.play(()=>{ if(!started) FING.show(); }); }catch(e){ try{ FING.show(); }catch(_){} } },300); }
  el.addEventListener('pointerdown',e=>{ if(e.target.id==='sskip') return; begin(); });
  document.getElementById('sskip').onclick=e=>{ e.stopPropagation(); if(!started){ SND.unlock(); } started=true; finish(); };
  return {open,finish,sents:()=>SENTS};
@@ -1846,11 +1920,36 @@ const EK=(function(){
 /* κλικ στον τροχό: με ανοιχτό φακό ανοίγει η κάρτα του ήχου· το όνομα του ήχου στο χείλος την ανοίγει πάντα */
 document.getElementById('board').addEventListener('click',e=>{
  if(e.target.closest('.arw')||e.target.closest('.pawn')) return;
- const t=e.target.closest('text'); if(t&&/^Ήχος/.test(t.textContent)){ const k=ECHOI.indexOf(t.textContent.trim()); if(k>=0){ e.stopPropagation(); EK.show(k); return; } }
+ const t=e.target.closest('text'); if(t&&t.dataset&&t.dataset.echo!=null){ const k=+t.dataset.echo; if(k>=0){ e.stopPropagation(); EK.show(k); return; } }
  if(!document.body.classList.contains('lens')) return;
  const r=e.currentTarget.getBoundingClientRect(), s=900/r.width, k=EK.echoAt((e.clientX-r.left)*s,(e.clientY-r.top)*s);
  if(k>=0){ e.stopPropagation(); e.preventDefault(); EK.show(k); } },true);
 </script>
+<div id="dov" role="dialog" aria-label="Διδαχή"><div class="dbar"><button class="dback" id="dback">← Επιστροφή στο παιχνίδι</button><span class="dt">ΔΙΔΑΧΗ</span></div><iframe id="dovf" title="Διδαχή" allow="microphone; autoplay"></iframe></div>
+<script id="kdovjs">/* 11/12: η Διδαχή ανοίγει πάνω από το παιχνίδι· η παρτίδα μένει όπως ήταν */
+(function(){ const D=document.getElementById('dov'), F=document.getElementById('dovf');
+ function open(href){ try{ VOX.stop(); }catch(e){} try{ BGL.duck(true); }catch(e){} F.src=href; D.classList.add('show'); }
+ function close(){ D.classList.remove('show'); setTimeout(()=>{ F.src='about:blank'; },50); try{ BGL.duck(false); }catch(e){} }
+ document.getElementById('dback').onclick=close;
+ document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a.askd,a.kback'); if(!a) return; if(!/politisk\.gr$/.test(location.hostname)) return; e.preventDefault(); e.stopPropagation(); open(a.getAttribute('href')); },true);
+ addEventListener('keydown',e=>{ if(e.key==='Escape'&&D.classList.contains('show')) close(); });
+ window.DOV={open,close};
+})();
+/* 11/12: Μέγα Ίσον (Κουκουζέλη) σε επανάληψη, πολύ χαμηλά, όσο διαρκεί το παιχνίδι */
+const BGL=(function(){ const ok=/politisk\.gr$/.test(location.hostname); let a=null, want=false, ducked=false; const V=matchMedia('(pointer:coarse)').matches?.10:.06;
+ function el(){ if(!a){ a=new Audio('audio/megaison.mp3'); a.loop=true; a.preload='none'; a.volume=V; } return a; }
+ function apply(){ if(!ok) return; const x=el(); const play=want&&!ducked&&document.visibilityState==='visible'&&(!window.SND||SND.on!==false); if(play){ x.volume=V; const p=x.play(); if(p&&p.catch) p.catch(()=>{}); } else x.pause(); }
+ document.addEventListener('visibilitychange',apply);
+ return { start(){ want=true; apply(); }, stop(){ want=false; apply(); }, duck(d){ ducked=!!d; apply(); }, refresh:apply };
+})();
+</script>
+<script id="kfz">/* 11/12: μέγεθος γραμμάτων για όσους βλέπουν δύσκολα */
+(function(){ let z=1; try{ z=+localStorage.getItem('kyr-fz')||1; }catch(e){}
+ const st=document.createElement('style'); document.head.appendChild(st);
+ function apply(){ z=Math.max(.9,Math.min(1.6,Math.round(z*10)/10)); st.textContent=z===1?'':`.qcard,.ibox,#msg,.player,#qinfo .qb,#mstep1,#mstep2,.mbox,#dcard{zoom:${z}}`; const v=document.getElementById('fzv'); if(v) v.textContent=Math.round(z*100)+'%'; try{ localStorage.setItem('kyr-fz',z); }catch(e){} }
+ document.getElementById('fzm').onclick=()=>{ z-=.1; apply(); }; document.getElementById('fzp').onclick=()=>{ z+=.1; apply(); };
+ addEventListener('keydown',e=>{ if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)) return; if(e.key==='+'||e.key==='='){ z+=.1; apply(); } else if(e.key==='-'){ z-=.1; apply(); } });
+ apply(); })();</script>
 <script id="kwake">/* 11/12: η οθόνη μένει ανοιχτή όσο παίζεται το παιχνίδι */
 (function(){if(!('wakeLock' in navigator))return;var lk=null;function req(){if(document.visibilityState!=='visible'||lk)return;navigator.wakeLock.request('screen').then(function(l){lk=l;l.addEventListener('release',function(){lk=null;});}).catch(function(){});}
 document.addEventListener('visibilitychange',req);['pointerdown','touchend','click'].forEach(function(e){document.addEventListener(e,req,{capture:true,passive:true});});req();})();</script>
