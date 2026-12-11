@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Κυρίλλειον · Διαχείριση</title>
+<style>
+:root{--por:#4a1027;--gold:#b8892e;--bg:#faf7f2;--card:#fff;--ink:#1d1418;--muted:#6a5a60;--line:#e6dcd2;--ok:#2f7350;--crit:#a8322a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+header{background:var(--por);color:#f6ecd8;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font:400 24px Georgia,serif;margin:0;flex:1}
+header .who{font-size:14px;opacity:.9}
+main{max-width:1200px;margin:0 auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+h2{font:400 22px Georgia,serif;margin:0 0 10px}
+label{display:block;margin:8px 0 2px;font-size:13.5px;color:var(--muted)}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;width:100%;max-width:360px;background:#fff}
+input[type=checkbox]{width:auto}
+button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--gold);background:#fbf3df;color:#4a3410;cursor:pointer}
+button.pri{background:var(--por);color:#fff;border-color:var(--por)}
+button:disabled{opacity:.5;cursor:default}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button.on{background:var(--por);color:#fff;border-color:var(--por)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.num{border-top:3px solid var(--por);padding-top:8px}
+.num b{display:block;font:400 34px Georgia,serif}
+.num span{color:var(--muted);font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{font-size:12px;border:1px solid currentColor;border-radius:99px;padding:0 8px;white-space:nowrap}
+.ok{color:var(--ok)}.crit{color:var(--crit)}.muted{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.err{color:var(--crit);min-height:1.4em}
+.tablewrap{overflow-x:auto}
+.cats{font-size:12.5px;color:var(--muted)}
+#print{display:none}
+@media print{
+ body{background:#fff} header,main{display:none!important}
+ #print{display:block}
+ .sheet{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:66mm;gap:4mm;page-break-after:always;padding:6mm}
+ .kc{border:1.5px dashed #999;border-radius:4mm;padding:4mm 5mm;display:grid;grid-template-columns:1fr 30mm;gap:3mm;align-items:center;font-family:Georgia,serif}
+ .kc h3{margin:0 0 1mm;font-size:16pt;letter-spacing:.06em;color:#4a1027}
+ .kc .org{font-size:9pt;color:#555;margin-bottom:2mm}
+ .kc .f{font-size:9pt;color:#555}
+ .kc .v{font:bold 14pt "Courier New",monospace;margin-bottom:2mm}
+ .kc .h{font-size:8pt;color:#555}
+ .kc .qr svg{width:30mm;height:30mm}
+}
+</style>
+</head>
+<body>
+<header><h1>Κυρίλλειον · Διαχείριση</h1><span class="who" id="who"></span><button id="logout" style="display:none">Αποσύνδεση</button></header>
+<main>
+<section class="card" id="login">
+ <h2>Σύνδεση</h2>
+ <p class="muted">Για διαχειριστές και υπεύθυνους φορέων (Μητροπόλεις, Σχολές).</p>
+ <label>Όνομα χρήστη</label><input id="lu" autocomplete="username">
+ <label>Κωδικός</label><input id="lp" type="password" autocomplete="current-password">
+ <p><button class="pri" id="lgo">Σύνδεση</button></p><div class="err" id="lerr"></div>
+</section>
+
+<div id="app" style="display:none">
+ <div class="tabs" id="tabs"><button data-t="ov" class="on">Επισκόπηση</button><button data-t="pl">Παίκτες</button><button data-t="bt">Κωδικοί φορέων</button><button data-t="tr">Τουρνουά</button></div>
+
+ <section class="card tab" id="t-ov">
+  <h2 id="ovtitle">Επισκόπηση</h2>
+  <div class="nums" id="ovnums"></div>
+  <h2 style="margin-top:18px">Φορείς</h2>
+  <div class="tablewrap"><table id="ovorgs"></table></div>
+ </section>
+
+ <section class="card tab" id="t-pl" style="display:none">
+  <h2>Παίκτες</h2>
+  <div class="row"><div><label>Αναζήτηση</label><input id="q" placeholder="όνομα χρήστη"></div><div><label>Φορέας</label><select id="qorg"></select></div><button id="csv">⬇ Excel (CSV)</button></div>
+  <div class="tablewrap" style="margin-top:12px"><table id="pltab"></table></div>
+  <p class="muted" style="font-size:13px">Η επίδοση μετρά από τις 12/12/2026, όταν μπήκε η καταγραφή απαντήσεων.</p>
+ </section>
+
+ <section class="card tab" id="t-bt" style="display:none">
+  <h2>Έκδοση κωδικών φορέα</h2>
+  <p class="muted">Οι κωδικοί φορέων έχουν <b>ατέρμονη κλεψύδρα</b>, χωρίς διαφημίσεις, και δεν περιέχουν κανένα προσωπικό στοιχείο. Οι κωδικοί πρόσβασης εμφανίζονται <b>μόνο μία φορά</b>· τυπώστε ή κατεβάστε τους αμέσως.</p>
+  <div id="bnew">
+   <label>Όνομα φορέα</label><input id="borg" placeholder="π.χ. Ι.Μ. Διδυμοτείχου, Ορεστιάδος και Σουφλίου">
+   <label>Πρόθεμα κωδικών (2–6 λατινικά)</label><input id="bpre" placeholder="π.χ. DDO" maxlength="6">
+  </div>
+  <label>Ομάδα / τμήμα</label><input id="blab" placeholder="π.χ. Κατηχητικό Αγ. Γεωργίου">
+  <label>Πλήθος κωδικών</label><input id="bn" type="number" min="1" max="500" value="20">
+  <label>Λήξη (προαιρετικά)</label><input id="bexp" type="date">
+  <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input id="bfix" type="checkbox" checked> Ο κωδικός δεν αλλάζει από τον παίκτη</label>
+  <p><button class="pri" id="bgo">Έκδοση</button> <span id="bprog" class="muted"></span></p><div class="err" id="berr"></div>
+  <div id="bres" style="display:none">
+   <h2>Νέοι κωδικοί</h2>
+   <p><button id="bprint">🖨 Εκτύπωση καρτών</button> <button id="bcsv">⬇ Excel (CSV)</button></p>
+   <div id="bmgr"></div>
+   <div class="tablewrap"><table id="btab"></table></div>
+  </div>
+ </section>
+
+ <section class="card tab" id="t-tr" style="display:none">
+  <h2>Τουρνουά φορέα</h2>
+  <p class="muted">Κατά τη διάρκεια του τουρνουά μετρούν οι πόντοι των κωδικών του φορέα. Ο υπεύθυνος του φορέα βλέπει μόνο τον δικό του πίνακα.</p>
+  <div class="row"><div><label>Φορέας</label><select id="torg"></select></div></div>
+  <label>Όνομα τουρνουά</label><input id="tname" placeholder="π.χ. Τουρνουά Χριστουγέννων">
+  <div class="row"><div><label>Από</label><input id="tfrom" type="date"></div><div><label>Έως</label><input id="tto" type="date"></div></div>
+  <p><button class="pri" id="tgo">Ορισμός τουρνουά</button> <button id="tclr">Τέλος / μηδενισμός</button> <button id="tbrd">↻ Πίνακας</button></p><div class="err" id="terr"></div>
+  <div id="tinfo" class="muted"></div>
+  <div class="tablewrap"><table id="ttab"></table></div>
+ </section>
+</div>
+</main>
+<div id="print"></div>
+<script src="qrcode.js"></script>
+<script>
+(function(){
+const W='https://kyrilleion.politisk.workers.dev', GAME='https://programma.politisk.gr/didachi/kyrilleion/';
+const $=id=>document.getElementById(id), esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let T=null, ME=null, D=null, lastBatch=null, sortK='pts', sortD=-1;
+try{ T=sessionStorage.getItem('kyr-adm'); }catch(e){}
+async function call(p,b){ const r=await fetch(W+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}); let j={}; try{ j=await r.json(); }catch(e){} if(!r.ok) throw new Error(j.error||('Σφάλμα '+r.status)); return j; }
+const dt=x=>x?new Date(x).toLocaleDateString('el-GR'):'—', dtt=x=>x?new Date(x).toLocaleString('el-GR',{dateStyle:'short',timeStyle:'short'}):'—';
+const pc=(a,b)=>b?Math.round(100*a/b)+'%':'—';
+async function boot(){ if(!T){ $('login').style.display=''; $('app').style.display='none'; return; }
+ try{ ME=await call('/acct/me',{t:T}); if(ME.role!=='admin'&&ME.role!=='mgr') throw new Error('Ο λογαριασμός αυτός δεν έχει δικαίωμα διαχείρισης.'); }catch(e){ T=null; try{sessionStorage.removeItem('kyr-adm')}catch(_){} $('lerr').textContent=e.message; $('login').style.display=''; $('app').style.display='none'; return; }
+ $('login').style.display='none'; $('app').style.display=''; $('logout').style.display=''; $('who').textContent=(ME.role==='admin'?'Διαχειριστής':'Υπεύθυνος φορέα')+' · '+ME.u+(ME.org?' · '+ME.org:'');
+ $('bnew').style.display=ME.role==='admin'?'':'none'; await load(); }
+async function load(){ D=await call('/adm/overview',{t:T}); renderOv(); renderPl(); fillOrgs(); }
+function stats(us){ const now=Date.now(), wk=7*864e5; return {n:us.length, nw:us.filter(u=>now-u.cr<wk).length, act:us.filter(u=>u.ls&&now-u.ls<wk).length, ans:us.reduce((s,u)=>s+u.n,0), ok:us.reduce((s,u)=>s+u.ok,0)}; }
+function renderOv(){ const us=D.users.filter(u=>!u.mgr), s=stats(us), own=us.filter(u=>!u.org), org=us.filter(u=>u.org);
+ $('ovtitle').textContent=D.role==='admin'?'Επισκόπηση':'Επισκόπηση φορέα';
+ $('ovnums').innerHTML=[[s.n,'λογαριασμοί συνολικά'],[s.nw,'νέοι τις τελευταίες 7 ημέρες'],[s.act,'ενεργοί τις τελευταίες 7 ημέρες'],[s.ans,'απαντήσεις καταγεγραμμένες'],[pc(s.ok,s.ans),'σωστές απαντήσεις']].concat(D.role==='admin'?[[own.length,'ελεύθερες εγγραφές'],[org.length,'κωδικοί φορέων']]:[]).map(([b,t])=>`<div class="num"><b>${b}</b><span>${t}</span></div>`).join('');
+ $('ovorgs').innerHTML='<tr><th>Φορέας</th><th>Πρόθεμα</th><th>Υπεύθυνος</th><th>Κωδικοί</th><th>Ενεργοί 7 ημ.</th><th>Τουρνουά</th></tr>'+D.orgs.map(o=>{ const u=us.filter(x=>x.org===o.id), st=stats(u); return `<tr><td>${esc(o.name)}</td><td>${esc(o.id)}</td><td>${esc(o.mgr||'')}</td><td class="n">${u.length}</td><td class="n">${st.act}</td><td>${o.tour?esc(o.tour.name)+' · '+dt(o.tour.from)+'–'+dt(o.tour.to):'—'}</td></tr>`; }).join('');
+}
+function renderPl(){ const q=$('q').value.trim().toLowerCase(), fo=$('qorg').value; let us=D.users.filter(u=>!u.mgr&&(!q||u.u.toLowerCase().includes(q))&&(!fo||(fo==='-'?!u.org:u.org===fo)));
+ us.sort((a,b)=>{ const va=sortK==='rate'?(a.n?a.ok/a.n:-1):a[sortK], vb=sortK==='rate'?(b.n?b.ok/b.n:-1):b[sortK]; return (va>vb?1:va<vb?-1:0)*sortD; });
+ const H=[['u','Όνομα χρήστη'],['org','Φορέας'],['cr','Εγγραφή'],['ls','Τελευταία σύνδεση'],['pts','Πόντοι'],['n','Απαντήσεις'],['rate','% σωστές'],['','Ανά πεδίο'],['','']];
+ $('pltab').innerHTML='<tr>'+H.map(([k,t])=>`<th data-k="${k}">${t}${k===sortK?(sortD<0?' ▼':' ▲'):''}</th>`).join('')+'</tr>'+us.map(u=>`<tr><td>${esc(u.u)}${u.off?' <span class="pill crit">ανενεργός</span>':''}${u.inf?' <span class="pill ok">∞</span>':''}</td><td>${esc(u.org||'—')}</td><td>${dt(u.cr)}</td><td>${dtt(u.ls)}</td><td class="n">${u.pts}</td><td class="n">${u.n}</td><td class="n">${pc(u.ok,u.n)}</td><td class="cats">${Object.entries(u.c||{}).map(([c,[n,ok]])=>esc(c)+' '+ok+'/'+n).join(' · ')}</td><td>${u.org?`<button data-r="${esc(u.u)}">Νέος κωδικός</button> <button data-o="${esc(u.u)}" data-v="${u.off?0:1}">${u.off?'Ενεργοποίηση':'Απενεργοποίηση'}</button>`:''}</td></tr>`).join('');
+ $('pltab').querySelectorAll('th[data-k]').forEach(th=>{ if(th.dataset.k) th.onclick=()=>{ if(sortK===th.dataset.k) sortD=-sortD; else { sortK=th.dataset.k; sortD=-1; } renderPl(); }; });
+ $('pltab').querySelectorAll('button[data-r]').forEach(b=>b.onclick=async()=>{ if(!confirmIt('Νέος κωδικός για '+b.dataset.r+';')) return; try{ const r=await call('/adm/reset',{t:T,u:b.dataset.r}); b.outerHTML=`<b style="font-family:monospace">${esc(r.p)}</b>`; }catch(e){ alertIt(e.message); } });
+ $('pltab').querySelectorAll('button[data-o]').forEach(b=>b.onclick=async()=>{ try{ await call('/adm/off',{t:T,u:b.dataset.o,off:b.dataset.v==='1'}); await load(); }catch(e){ alertIt(e.message); } });
+ window._plRows=us; }
+function confirmIt(m){ return window.confirm(m); } function alertIt(m){ $('lerr').textContent=m; const e=document.querySelector('.tab:not([style*="none"]) .err'); if(e) e.textContent=m; }
+function fillOrgs(){ const opts=D.orgs.map(o=>`<option value="${esc(o.id)}">${esc(o.name)} (${esc(o.id)})</option>`).join('');
+ $('qorg').innerHTML=(D.role==='admin'?'<option value="">όλοι</option><option value="-">χωρίς φορέα</option>':'')+opts; $('torg').innerHTML=opts; }
+function csv(rows,cols,name){ const L=[cols.map(c=>c[1]).join(';')].concat(rows.map(r=>cols.map(c=>{ const v=typeof c[0]==='function'?c[0](r):r[c[0]]; return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'; }).join(';'))); const b=new Blob(['﻿'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+$('csv').onclick=()=>csv(window._plRows||[],[['u','Όνομα χρήστη'],['org','Φορέας'],[r=>dt(r.cr),'Εγγραφή'],[r=>dtt(r.ls),'Τελευταία σύνδεση'],['pts','Πόντοι'],['n','Απαντήσεις'],['ok','Σωστές'],[r=>Object.entries(r.c||{}).map(([c,[n,ok]])=>c+' '+ok+'/'+n).join(' | '),'Ανά πεδίο']],'kyrilleion-paiktes.csv');
+$('q').oninput=renderPl; $('qorg').onchange=renderPl;
+$('tabs').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b)); document.querySelectorAll('.tab').forEach(s=>s.style.display=s.id==='t-'+b.dataset.t?'':'none'); if(b.dataset.t==='tr') board(); };
+$('lgo').onclick=async()=>{ $('lerr').textContent=''; try{ const r=await call('/acct/login',{u:$('lu').value.trim(),p:$('lp').value}); T=r.t; try{sessionStorage.setItem('kyr-adm',T)}catch(e){} $('lp').value=''; boot(); }catch(e){ $('lerr').textContent=e.message; } };
+$('lp').onkeydown=e=>{ if(e.key==='Enter') $('lgo').click(); };
+$('logout').onclick=()=>{ call('/acct/logout',{t:T}).catch(()=>{}); T=null; try{sessionStorage.removeItem('kyr-adm')}catch(e){} location.reload(); };
+$('bgo').onclick=async()=>{ $('berr').textContent=''; let n=Math.max(1,Math.min(500,+$('bn').value||0)); const base={t:T,org:$('borg').value.trim(),prefix:$('bpre').value.trim(),label:$('blab').value.trim(),exp:$('bexp').value||'',fixed:$('bfix').checked};
+ if(ME.role==='admin'&&(!base.org||base.prefix.length<2)){ $('berr').textContent='Συμπληρώστε όνομα φορέα και πρόθεμα.'; return; }
+ $('bgo').disabled=true; const made=[]; let mgr=null, info=null;
+ try{ while(n>0){ const k=Math.min(50,n); $('bprog').textContent='Έκδοση… '+made.length; const r=await call('/adm/batch',{...base,n:k}); made.push(...r.made); if(r.mgr) mgr=r.mgr; info=r; n-=k; } }catch(e){ $('berr').textContent=e.message; }
+ $('bgo').disabled=false; $('bprog').textContent=made.length?('Εκδόθηκαν '+made.length+' κωδικοί.'):'';
+ if(made.length){ lastBatch={org:info.name,label:base.label,made}; $('bres').style.display=''; $('btab').innerHTML='<tr><th>Όνομα χρήστη</th><th>Κωδικός</th></tr>'+made.map(x=>`<tr><td>${esc(x.u)}</td><td style="font-family:monospace">${esc(x.p)}</td></tr>`).join('');
+  $('bmgr').innerHTML=mgr?`<p class="card" style="background:#fff7e6"><b>Λογαριασμός υπευθύνου του φορέα</b> (για να βλέπει μόνο τους δικούς του παίκτες σε αυτή τη σελίδα):<br>Όνομα χρήστη: <b>${esc(mgr.u)}</b> · Κωδικός: <b style="font-family:monospace">${esc(mgr.p)}</b><br><span class="muted">Δώστε τον μόνο στον υπεύθυνο του φορέα. Δεν θα ξαναεμφανιστεί.</span></p>`:''; load(); } };
+$('bcsv').onclick=()=>lastBatch&&csv(lastBatch.made,[['u','Όνομα χρήστη'],['p','Κωδικός']],'kyrilleion-kodikoi.csv');
+$('bprint').onclick=()=>{ if(!lastBatch) return; const P=$('print'); P.innerHTML=''; let sh=null;
+ lastBatch.made.forEach((x,i)=>{ if(i%8===0){ sh=document.createElement('div'); sh.className='sheet'; P.appendChild(sh); }
+  const c=document.createElement('div'); c.className='kc'; c.innerHTML=`<div><h3>ΚΥΡΙΛΛΕΙΟΝ</h3><div class="org">${esc(lastBatch.org)}${lastBatch.label?' · '+esc(lastBatch.label):''}</div><div class="f">Όνομα χρήστη</div><div class="v">${esc(x.u)}</div><div class="f">Κωδικός</div><div class="v">${esc(x.p)}</div><div class="h">programma.politisk.gr/kyrilleion · ① → «Σύνδεση»</div></div><div class="qr"></div>`; sh.appendChild(c);
+  try{ const q=qrcode(0,'M'); q.addData(GAME+'?u='+encodeURIComponent(x.u)); q.make(); c.querySelector('.qr').innerHTML=q.createSvgTag({cellSize:3,margin:0,scalable:true}); }catch(e){} });
+ setTimeout(()=>window.print(),400); };
+async function board(){ $('terr').textContent=''; const id=$('torg').value; if(!id){ $('tinfo').textContent='Δεν υπάρχει ακόμη φορέας.'; $('ttab').innerHTML=''; return; } try{ const r=await call('/adm/board',{t:T,org:id}); $('tinfo').innerHTML=r.tour?`<b>${esc(r.tour.name)}</b> · ${dt(r.tour.from)} έως ${dt(r.tour.to)}`:'Δεν έχει οριστεί τουρνουά.'; $('ttab').innerHTML=r.top.length?'<tr><th>#</th><th>Όνομα χρήστη</th><th>Πόντοι τουρνουά</th></tr>'+r.top.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.u)}</td><td class="n">${x.p}</td></tr>`).join(''):''; }catch(e){ $('terr').textContent=e.message; } }
+$('torg').onchange=board; $('tbrd').onclick=board;
+$('tgo').onclick=async()=>{ try{ await call('/adm/tour',{t:T,org:$('torg').value,name:$('tname').value.trim()||'Τουρνουά',from:$('tfrom').value,to:$('tto').value}); await load(); board(); }catch(e){ $('terr').textContent=e.message; } };
+$('tclr').onclick=async()=>{ if(!confirmIt('Τέλος του τουρνουά και μηδενισμός του πίνακα;')) return; try{ await call('/adm/tour',{t:T,org:$('torg').value,clear:true}); await load(); board(); }catch(e){ $('terr').textContent=e.message; } };
+boot();
+})();
+</script>
+</body>
+</html>
