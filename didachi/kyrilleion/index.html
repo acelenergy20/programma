@@ -581,7 +581,7 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 <style id="kintro1112">#intro .kdp{display:flex;gap:14px;align-items:center;margin:14px 0;padding:12px 14px;border:3px solid #b8892a;border-left:8px solid #7a1f1f;border-radius:14px;background:linear-gradient(135deg,#fff6d6 0%,#f6dc8e 55%,#e8c15f 100%);color:#3b1508;box-shadow:0 0 0 3px rgba(255,215,94,.35),0 8px 22px rgba(122,31,31,.35)}#intro .kdp p{color:#3b1508!important;margin:0;font-weight:500}#intro .kdp b{color:#7a1f1f!important}#intro .kdp img{box-shadow:0 0 0 3px #b8892a,0 4px 12px rgba(0,0,0,.35)}#intro .kdp img{width:110px;height:auto;border-radius:8px;flex:none}#intro .kdp p{margin:0}#intro .kdc{font-size:.85em;opacity:.8}
 @media (max-width:560px){#intro .kdp{flex-direction:column;text-align:center}}
 #tray{align-items:flex-end!important;justify-content:flex-end!important;padding:0 12px 8px!important;background:none!important;pointer-events:none}#trayc{width:min(64vw,300px)!important;padding:3px!important;border-width:4px!important;pointer-events:auto}#trayc canvas{width:100%!important;height:auto!important;display:block}#trayc .tt{font-size:11px!important;margin:1px 0 3px!important}@media (max-width:700px){#tray{justify-content:center!important}}</style>
-<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261211205136";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261211211210";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1048,7 +1048,7 @@ const BOT=(function(){
      if(p.w.size===8&&n.type==='spoke') v+=8+n.k;                    // με γεμάτο θυμιατό, προς το Ίσον
      return v; };
    return ids.sort((x,y)=>sc(y)-sc(x))[0]; }
- function tick(){ if(NET.on||!P[turn]||!P[turn].bot||phase==='over'||phase==='spin'||phase==='ask') return;
+ function tick(){ if(NET.on||!P[turn]||!P[turn].bot||phase==='over'||phase==='spin'||phase==='ask'||phase==='music') return;
    const k=turn+'|'+phase+'|'+P[turn].pos+'|'+reach.size; if(k===key) return; key=k; const b=P[turn].bot;
    if(phase==='roll') later(()=>{ key=''; doRoll(); },rnd(1200,2200));
    else if(phase==='move'){ document.getElementById('msg').textContent=`${b.e} Ο ${b.n} διαλέγει δρόμο…`;
@@ -1307,6 +1307,10 @@ const SPK={
 function nextTurn(){ let t=turn; for(let i=0;i<P.length;i++){ t=(t+1)%P.length; if(!NET.on||NET.seats.some(x=>x.seat===t)) return t; } return turn; }
 function say(s){document.getElementById('msg').textContent=s; VOX.speak(s); }
 function sayQ(s){document.getElementById('msg').textContent=s; VOX.whenIdle(()=>VOX.speak(s),250,20000); }
+/* 11/12: κάθε ψάλτης κινείται μόνο στο πεντάχορδο του ήχου-στόχου (Ίσον → ακτίνα → θέση ήχου), με ανάκλαση στα άκρα· μία επιλογή ανά ζάρι */
+function trackOf(p){ let e=nextEcho(p); if(e<0){ const n=nodes[p.pos]; e=n?(n.type==='spoke'?n.s:(n.wedge?n.echo:0)):0; } const base=NR+e*SP; return [HUBID,base+3,base+2,base+1,base,spokeStart[e]]; }
+function bounceIx(i,L){ const M=L-1; for(let g=0;g<8&&(i<0||i>M);g++){ if(i>M) i=2*M-i; if(i<0) i=-i; } return Math.max(0,Math.min(M,i)); }
+function reachDice(p,b,r){ const T=trackOf(p); let ix=T.indexOf(p.pos); if(ix<0) ix=0; return [new Set([T[bounceIx(ix+b,T.length)]]), new Set([T[bounceIx(ix-r,T.length)]])]; }
 function reachable(start,steps,dir){ // dir +1 ανάβαση (δεξιόστροφα), -1 κατάβαση· στις ακτίνες ελεύθερα
  const res=new Set(); (function go(cur,prev,left){ if(left===0){res.add(cur);return} for(const nb of nodes[cur].nb){ if(nb===prev) continue;
    if(nodes[cur].type==='ring'&&nodes[nb].type==='ring'&&nb!==(cur+dir+NR)%NR) continue; go(nb,cur,left-1);} })(start,-1,steps); return res; }
@@ -1354,7 +1358,7 @@ const AUD=(function(){ const raw={}, buf={}, src={}; let db=null;
  function stop(k){ try{ cur[k]&&cur[k].stop(); }catch(e){} }
  async function put(k,file){ const ab=await file.arrayBuffer(); raw[k]=ab; delete buf[k]; src[k]='local'; try{ db&&db.transaction('a','readwrite').objectStore('a').put(ab,k); }catch(e){} }
  function clear(k){ delete raw[k]; delete buf[k]; delete src[k]; try{ db&&db.transaction('a','readwrite').objectStore('a').delete(k); }catch(e){} }
- return {load,play,stop,put,clear,ready:()=>ready,has:k=>!!raw[k],src:k=>src[k]};
+ return {load,play,stop,put,clear,ready:()=>ready,has:k=>!!raw[k],src:k=>src[k],dur:k=>buf[k]?buf[k].duration:0};
 })();
 const SND=(function(){ let ac=null, on=true;
  const ctx=()=>{ if(!ac){ try{ ac=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(ac&&ac.state==='suspended') ac.resume(); return ac; };
@@ -1464,7 +1468,7 @@ const NET=(function(){
    leave:()=>leave(), mine:()=>!st.on||turn===st.seat||(st.seat===0&&!st.seats.some(x=>x.seat===turn)), send, lob, applyNames(){ if(!st.on) return; st.seats.forEach(x=>{ if(P[x.seat]&&x.name) P[x.seat].name=safe(x.name); }); render(); }, open(){ document.getElementById('netbox').classList.add('show'); lob(); }, hasLink:()=>!!qp.get('k'), create:(n)=>{ st.myName=n||st.myName; document.getElementById('netbox').classList.add('show'); create(); }, joinUI:(n)=>{ st.myName=n||st.myName; document.getElementById('netbox').classList.add('show'); lob(); setTimeout(()=>{ const c=document.getElementById('netcode'); c&&c.focus(); },100); } };
 })();
 function remoteRoll(b,r){ rollB=b; rollR=r; spin('B',b); spin('R',r); SND.sig(turn,1);
- reachB=reachable(P[turn].pos,b,1); reachR=reachable(P[turn].pos,r,-1); reach=new Set([...reachB,...reachR]); phase='move'; render(); DCARD.show(b,r);
+ [reachB,reachR]=reachDice(P[turn],b,r); reach=new Set([...reachB,...reachR]); phase='move'; render(); DCARD.show(b,r);
  say(`${voc(P[turn])}, ανάβαση ${b} ${b===1?'φωνής':'φωνών'} ή κατάβαση ${r} ${r===1?'φωνής':'φωνών'}.`); }
 
 /* ---------- ζάρια δίπλα στον τροχό · χαρακτήρες ποσότητας ---------- */
@@ -1502,7 +1506,7 @@ document.getElementById('qinfo').onclick=e=>{ e.stopPropagation(); if(e.target.i
 function doRoll(){
  if(phase!=='roll'||!NET.mine()) return; if(P[turn]&&P[turn].bot&&!BOT.go) return; phase='spin'; /* woodice 9/12 */ try{ VOX.stop(); }catch(e){}
  const done=(b,r)=>{ rollB=b; rollR=r; spin('B',rollB); spin('R',rollR);
-   reachB=reachable(P[turn].pos,rollB,1); reachR=reachable(P[turn].pos,rollR,-1);
+   [reachB,reachR]=reachDice(P[turn],rollB,rollR);
    reach=new Set([...reachB,...reachR]); phase='move'; render(); DCARD.show(rollB,rollR);
    say(`${voc(P[turn])}, ανάβαση ${rollB} ${rollB===1?'φωνής':'φωνών'} (μπλε) ή κατάβαση ${rollR} ${rollR===1?'φωνής':'φωνών'} (κόκκινο). Διάλεξε κελί.`); NET.send('roll',{b,r}); };
  let p=null; try{ if(window.THREE&&window.CANNON) p=Tray.roll(); }catch(e){ p=null; }
@@ -1547,12 +1551,23 @@ function ask(cat,kind,given){
  m.classList.add('show');
  if(P[turn]&&P[turn].bot&&!NET.on) BOT.answer(q,OPTS,foot,finish,kind);
 }
+/* 11/12: με τον κόκκο θυμιάματος ακούγεται το τροπάριο του ήχου· το Μέγα Ίσον σωπαίνει ώσπου να τελειώσει */
+const TROP=(function(){ let busy=false, endT=0, poll=0, fin=null;
+ function done(){ if(!busy) return; busy=false; clearTimeout(endT); clearInterval(poll); try{ BGL.duck(false); }catch(e){} const f=fin; fin=null; f&&f(); }
+ function play(e,cb){ fin=cb; busy=true; try{ BGL.duck(true); }catch(_){} const k='echos_'+WECH[e]; const L=ECHOI[e];
+   if(SND.on&&YTP.has(k)){ YTP.play(k,'Τροπάριο · '+L); const t0=Date.now(); poll=setInterval(()=>{ const b=document.getElementById('ytbox'); if(Date.now()-t0>2500&&(!b||!b.classList.contains('show'))) done(); },400); endT=setTimeout(done,((YT_SLOTS[k]&&YT_SLOTS[k].dur)||40)*1000+8000); return; }
+   if(SND.on&&AUD.has(k)){ AUD.play(k,.9); let w=0; poll=setInterval(()=>{ const d=AUD.dur(k); if(d&&!w){ w=1; clearInterval(poll); clearTimeout(endT); endT=setTimeout(done,d*1000+400); } },300); endT=setTimeout(done,90000); return; }
+   try{ SND.sig(turn,1.8); }catch(_){} endT=setTimeout(done,2600); }
+ return {play,get busy(){return busy}};
+})();
 function resolve(ok,cat,kind){
  const p=P[turn];
  try{ const mine=!p.bot&&(NET.on?turn===NET.seat:true); if(mine){ if(ok){ if(NET.on||turn===0) ACCT.score(window._qd||1); } else { HG.hit(p); render(); } } }catch(e){}
  if(kind==='final'&&ok){ SND.win(); sayQ(`«Άξιος!» Ο ${nm(p)} συμπλήρωσε την Οκτώηχο και το θυμίαμά του ανέβηκε στη μνήμη του Αγίου Κυρίλλου. Πρωτοψάλτης της παρτίδας!`); phase='over'; render(); return; }
- if(ok){ let got=null; if(kind==='wedge'){ got=addEcho(p,curEcho,cat); if(!AUD.play('echos_'+WECH[curEcho],.9)){ SND.sig(turn,1.8); SND.okSoft(); } } else SND.okSoft();
-   sayQ(`«Άξιος!» ${kind==='wedge'&&got?ECHOI[curEcho]+': ένας κόκκος θυμιάματος στο θυμιατό σου. '+(nextEcho(p)<0?'Η Οκτώηχος συμπληρώθηκε· πήγαινε στο Ίσον. ':'Επόμενος στόχος: '+ECHOI[nextEcho(p)]+'. '):''}${voc(p)}, ξαναρίχνεις.`); phase='roll'; }
+ if(ok){ let got=null; if(kind==='wedge') got=addEcho(p,curEcho,cat); SND.okSoft();
+   if(kind==='wedge'&&got){ const e0=curEcho; phase='music'; sayQ(`«Άξιος!» ${ECHOI[e0]}: ένας κόκκος θυμιάματος στο θυμιατό σου. Ακούμε το τροπάριο του ήχου.`); render();
+     VOX.whenIdle(()=>TROP.play(e0,()=>{ if(phase!=='music') return; phase='roll'; render(); sayQ(`${nextEcho(p)<0?'Η Οκτώηχος συμπληρώθηκε· πήγαινε στο Ίσον. ':'Επόμενος στόχος: '+ECHOI[nextEcho(p)]+'. '}${voc(p)}, ξαναρίχνεις.`); }),250,20000); return; }
+   sayQ(`«Άξιος!» ${voc(p)}, ξαναρίχνεις.`); phase='roll'; }
  else if(P.length===1){ SND.no(); phase='roll'; sayQ('Δεν πειράζει· έμαθες κάτι καινούργιο. Ρίξε ξανά τα ζάρια.'); }
  else { SND.no(); turn=nextTurn(); phase='roll'; setTimeout(()=>SND.sig(turn,.8),700); sayQ(`Ο λόγος περνά στον άλλο χορό· σειρά έχει ο ${nm(P[turn])}.`); }
  render();
