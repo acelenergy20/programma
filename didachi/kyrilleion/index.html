@@ -18,6 +18,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Κυρίλλειον">
 <title>Κυρίλλειον · Παιχνίδι γνώσεων της Ψαλτικής</title>
+<style id="kboot">html.kb body>*{visibility:hidden!important}html.kb body>#splash{visibility:visible!important}html.kb body{background:#0b1430!important}</style>
+<script>document.documentElement.classList.add('kb');setTimeout(function(){document.documentElement.classList.remove('kb')},12000);</script>
 <style>
 :root{--bg:#f4efe6;--card:#fbf7ef;--line:#e6dccb;--ink:#2b2420;--soft:#6b5f55;--acc:#7a1f1f;--gold:#a8843a}
 *{box-sizing:border-box}
@@ -138,7 +140,7 @@ nav button.on,.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
 #ytbox button{border:0;background:none;color:#7a1f1f;font-size:15px;cursor:pointer}
 #intro{position:fixed;inset:0;z-index:25;background:radial-gradient(circle at 50% 30%,rgba(60,30,10,.55),rgba(20,10,5,.85));display:flex;align-items:center;justify-content:center;padding:14px}
 #intro.hide{display:none}
-#intro .ibox{position:relative;max-width:640px;width:100%;background:linear-gradient(180deg,#fbf6ea,#f1e6cf);border:3px solid #a8843a;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.45);padding:26px 30px 18px;max-height:92vh;overflow:auto}
+#intro .ibox{-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;position:relative;max-width:640px;width:100%;background:linear-gradient(180deg,#fbf6ea,#f1e6cf);border:3px solid #a8843a;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.45);padding:26px 30px 18px;max-height:92vh;overflow:auto}
 #intro h2{margin:6px 0 8px;font-weight:normal;color:#7a1f1f;font-size:30px;text-align:center}
 #intro h4{margin:0;text-align:center;letter-spacing:.16em;color:#a8843a;font-weight:normal;font-size:13px;text-transform:uppercase}
 #intro p,#intro li{font-size:16.5px;line-height:1.6;color:#2b2420}
@@ -536,6 +538,7 @@ body.lens #board{cursor:none}
 #splash .sframe{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;outline:0!important}#splash .sframe::before,#splash .sframe::after{display:none!important}#splash .scorn{display:none!important}#splash #slogo img{border:0;border-radius:0;box-shadow:none;max-width:none}
 </style>
 <style id="k1112b">#board{overflow:visible}header h1 .sub,#hboat,header>.k{display:none!important}</style>
+<style id="kboatoff">body.xmas-on #sboat,#sboat{display:none!important}#mboat{position:relative;height:118px;overflow:hidden;margin:-6px 0 4px}#mboat .xcap{display:none!important}#mboat .msail .bob{position:static!important}#mboat .msail{position:absolute;bottom:0;left:0;width:112px;animation:mbv 22s ease-in-out infinite alternate;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}#mboat .msail .bface{animation:none!important;transform:none!important}#mboat .msail svg{width:100%;height:auto;display:block}@keyframes mbv{from{left:0}to{left:calc(100% - 112px)}}#mboat .mcap{position:absolute;top:4px;right:8px;font:700 12px/1 Georgia,serif;letter-spacing:.12em;color:#d9b45a;opacity:.85}@media (prefers-reduced-motion:reduce){#mboat .msail{animation:none;left:calc(50% - 56px)}}</style>
 <style id="kdov">#dov{position:fixed;inset:0;z-index:9500;background:#fbf7ef;display:none;flex-direction:column}#dov.show{display:flex}
 #dov .dbar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#0d1b36;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #dov .dback{font:700 16px Georgia,serif;color:#0d1b36;background:linear-gradient(#f6dc8e,#d9b45a);border:0;border-radius:999px;padding:10px 18px;cursor:pointer;box-shadow:0 2px 0 #8a6a20}
@@ -577,7 +580,7 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 <style id="kintro1112">#intro .kdp{display:flex;gap:14px;align-items:center;margin:14px 0;padding:12px 14px;border:3px solid #b8892a;border-left:8px solid #7a1f1f;border-radius:14px;background:linear-gradient(135deg,#fff6d6 0%,#f6dc8e 55%,#e8c15f 100%);color:#3b1508;box-shadow:0 0 0 3px rgba(255,215,94,.35),0 8px 22px rgba(122,31,31,.35)}#intro .kdp p{color:#3b1508!important;margin:0;font-weight:500}#intro .kdp b{color:#7a1f1f!important}#intro .kdp img{box-shadow:0 0 0 3px #b8892a,0 4px 12px rgba(0,0,0,.35)}#intro .kdp img{width:110px;height:auto;border-radius:8px;flex:none}#intro .kdp p{margin:0}#intro .kdc{font-size:.85em;opacity:.8}
 @media (max-width:560px){#intro .kdp{flex-direction:column;text-align:center}}
 #tray{align-items:flex-end!important;justify-content:flex-end!important;padding:0 12px 8px!important;background:none!important;pointer-events:none}#trayc{width:min(64vw,300px)!important;padding:3px!important;border-width:4px!important;pointer-events:auto}#trayc canvas{width:100%!important;height:auto!important;display:block}#trayc .tt{font-size:11px!important;margin:1px 0 3px!important}@media (max-width:700px){#tray{justify-content:center!important}}</style>
-<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261211194229";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261211200356";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -606,7 +609,7 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 </svg></div>
 <a class="kback" href="/didachi/" style="position:absolute;left:16px;top:14px;z-index:2;font:600 14px Georgia,serif;color:#7a1f1f;text-decoration:none;background:#fbf7ef;border:1px solid #e6dccb;border-radius:999px;padding:6px 12px">← Διδαχή</a>
 <header>
-  <div class="k">ΔΙΔΑΧΗ</div>
+  <div class="k">ΚΥΡΙΛΛΕΙΟΝ</div>
   <h1><span class="xmas" id="hboat" title="Καλά Χριστούγεννα!"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" role="img" aria-label="Χριστουγεννιάτικο καραβάκι"><defs><radialGradient id="kg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd75e" stop-opacity=".55"/><stop offset="1" stop-color="#ffd75e" stop-opacity="0"/></radialGradient><linearGradient id="kh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e6fb5"/><stop offset="1" stop-color="#173f73"/></linearGradient><linearGradient id="ks" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#efe4c8"/></linearGradient><filter id="kb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter><linearGradient id="kwf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="kwm"><rect x="0" y="0" width="320" height="300" fill="url(#kwf)"/></mask></defs><circle cx="150" cy="30" r="34" fill="url(#kg)"/><path d="M150 14l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3-9.3-4.9-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5z" fill="#ffd24a" stroke="#b8860b" stroke-width="1.5"/><rect x="147" y="42" width="6" height="170" rx="2" fill="#6b4423"/><path d="M154 50 C 205 78, 222 130, 214 190 L 156 190 Z" fill="url(#ks)" stroke="#c9b48a" stroke-width="1.5"/><path d="M146 60 C 108 92, 96 140, 102 190 L 144 190 Z" fill="url(#ks)" stroke="#c9b48a" stroke-width="1.5"/><path d="M163 84 l40 0 M163 112 l50 0 M163 140 l52 0 M163 168 l50 0" stroke="#d8c7a0" stroke-width="1"/><path d="M146 60 L 40 196" stroke="#6b4423" stroke-width="1.5"/><path d="M154 50 L 282 198" stroke="#6b4423" stroke-width="1.5"/><g stroke="#2a4a2a" stroke-width="1" fill="none"><path d="M150 46 Q 100 110 44 194"/><path d="M150 46 Q 214 112 278 196"/></g><g filter="url(#kb)" opacity=".85"><circle cx="139" cy="62" r="5" fill="#ff5a4a"/><circle cx="126" cy="80" r="5" fill="#ffd24a"/><circle cx="112" cy="100" r="5" fill="#4ac0ff"/><circle cx="98" cy="121" r="5" fill="#7dff6a"/><circle cx="84" cy="142" r="5" fill="#ff5a4a"/><circle cx="70" cy="162" r="5" fill="#ffd24a"/><circle cx="56" cy="180" r="5" fill="#4ac0ff"/><circle cx="162" cy="62" r="5" fill="#7dff6a"/><circle cx="176" cy="80" r="5" fill="#ff5a4a"/><circle cx="192" cy="100" r="5" fill="#ffd24a"/><circle cx="208" cy="121" r="5" fill="#4ac0ff"/><circle cx="226" cy="142" r="5" fill="#7dff6a"/><circle cx="244" cy="162" r="5" fill="#ff5a4a"/><circle cx="262" cy="180" r="5" fill="#ffd24a"/></g><g><circle cx="139" cy="62" r="2.6" fill="#fff"/><circle cx="126" cy="80" r="2.6" fill="#fff"/><circle cx="112" cy="100" r="2.6" fill="#fff"/><circle cx="98" cy="121" r="2.6" fill="#fff"/><circle cx="84" cy="142" r="2.6" fill="#fff"/><circle cx="70" cy="162" r="2.6" fill="#fff"/><circle cx="56" cy="180" r="2.6" fill="#fff"/><circle cx="162" cy="62" r="2.6" fill="#fff"/><circle cx="176" cy="80" r="2.6" fill="#fff"/><circle cx="192" cy="100" r="2.6" fill="#fff"/><circle cx="208" cy="121" r="2.6" fill="#fff"/><circle cx="226" cy="142" r="2.6" fill="#fff"/><circle cx="244" cy="162" r="2.6" fill="#fff"/><circle cx="262" cy="180" r="2.6" fill="#fff"/></g><path d="M28 196 C 70 206, 230 206, 296 192 C 286 222, 260 246, 222 250 L 92 250 C 58 246, 36 224, 28 196 Z" fill="url(#kh)" stroke="#0f2c52" stroke-width="2"/><path d="M36 210 C 90 220, 230 220, 288 206" stroke="#f4f1e6" stroke-width="5" fill="none"/><path d="M54 232 C 110 240, 214 240, 268 228" stroke="#c8352b" stroke-width="5" fill="none"/><path d="M28 196 C 20 184, 18 176, 22 168" stroke="#173f73" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="96" cy="223" r="4" fill="#ffd24a"/><circle cx="150" cy="226" r="4" fill="#ffd24a"/><circle cx="204" cy="223" r="4" fill="#ffd24a"/><g transform="translate(250 186)"><rect width="22" height="14" fill="#1f5fae"/><rect y="2" width="22" height="2" fill="#fff"/><rect y="6" width="22" height="2" fill="#fff"/><rect y="10" width="22" height="2" fill="#fff"/><rect width="9" height="8" fill="#1f5fae"/><rect x="3.6" width="1.8" height="8" fill="#fff"/><rect y="3.1" width="9" height="1.8" fill="#fff"/><rect x="21" y="-10" width="1.6" height="26" fill="#6b4423"/></g><g><g mask="url(#kwm)"><path d="M0 242 Q 20 232 40 242 T 80 242 T 120 242 T 160 242 T 200 242 T 240 242 T 280 242 T 320 242 V300 H0Z" fill="#2c7fb8"/><path d="M0 262 Q 20 252 40 262 T 80 262 T 120 262 T 160 262 T 200 262 T 240 262 T 280 262 T 320 262 V300 H0Z" fill="#1b5f91"/></g></g></svg></span>ΚΥΡΙΛΛΕΙΟΝ <span class="sub">· παιχνίδι γνώσεων ψαλτικής</span></h1>
 </header>
 <div class="wrap">
@@ -743,6 +746,7 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
  <div style="padding-top:10px"><div style="font-size:15px;margin-bottom:6px">Πεδία ερωτήσεων</div><div id="legslot"></div></div>
 </div></div></div>
 <div class="modal" id="modebox"><div class="qcard" style="max-width:520px"><div class="qhead" style="background:var(--acc)"><span>Πώς θα παίξεις;</span><button class="btn" id="modex" style="padding:2px 10px">✕</button></div><div class="qbody mode">
+<div id="mboat" class="xmas2" aria-hidden="true"><span class="mcap">ΚΑΛΑ ΧΡΙΣΤΟΥΓΕΝΝΑ</span><div class="msail"></div></div>
 <div id="mstep1" class="mstep on"><div class="mprog"><span class="on">1</span><i></i><span>2</span></div><div class="nl kstep" style="margin:2px 0 6px">① Πόσοι θα παίξουμε;</div> <label class="nl">Το όνομά σου <input id="modename" class="pname" placeholder="όνομα"></label>
 <button class="btn mbig" id="msolo">🎓 Μόνος μου<small>εξάσκηση και μελέτη, με τον δικό μου ρυθμό</small></button>
  <button class="btn mbig" id="mhost">👥 Με άλλους ψάλτες<small>παίρνω κωδικό και τον στέλνω σε έως τρεις ψάλτες</small></button>
@@ -1571,11 +1575,11 @@ window.renderAudio=function(){ const t=document.getElementById('audtab'); if(!t)
  t.querySelectorAll('[data-clr]').forEach(b=>b.onclick=()=>{ AUD.clear(b.dataset.clr); renderAudio(); }); };
 /* ---------- εἰσαγωγή: διαφάνειες καὶ καλωσόρισμα ---------- */
 const SLIDES=[
- `<h4>Διδαχή · παιχνίδι γνώσεων της ψαλτικής</h4><h2>Κυρίλλειον</h2><img class="icn" src="${ICON}" alt="">
+ `<h2>Κυρίλλειον</h2><h4>Παιχνίδι γνώσεων της ψαλτικής</h4><img class="icn" src="${ICON}" alt="">
   <p>Το παιχνίδι είναι αφιερωμένο στη μνήμη του <b>Αγίου Ιερομάρτυρος Κυρίλλου ΣΤ΄</b>, Πατριάρχου Κωνσταντινουπόλεως. Ο «αποφασιστικός και διορατικός» Πατριάρχης στήριξε την Επιτροπή των τριών Διδασκάλων Χρυσάνθου, Γρηγορίου και Χουρμουζίου και θεσμοθέτησε το έργο της, τη <b>Νέα Μέθοδο</b> (1814). Με πατριαρχική και συνοδική εγκύκλιο της 25ης Νοεμβρίου 1815 ιδρύθηκε η Γ΄ Πατριαρχική Μουσική Σχολή. Χάρη σε αυτή τη μεταρρύθμιση η ψαλτική τέχνη ανανεώθηκε και έφτασε ζωντανή ως τις μέρες μας.</p>
   <p>Μαρτύρησε στην Αδριανούπολη στις 18 Απριλίου 1821, όπως και ο Πατριάρχης Γρηγόριος Ε΄, επειδή θεωρήθηκε ότι μετείχε στη Φιλική Εταιρεία και ενίσχυε τους επαναστατημένους Έλληνες. Το παιχνίδι φέρει το όνομά του: κάθε σωστή απάντηση είναι ένας κόκκος θυμιάματος στη μνήμη του.</p>
   <div class="kdp"><img src="/kyrilleion/assets/patriarchis.webp" alt="Ο Οικουμενικός Πατριάρχης Βαρθολομαίος" onerror="this.style.display='none'"><p>Το Κυρίλλειον αφιερώνεται στη συμπλήρωση <b>35 χρόνων ευκλεούς Πατριαρχίας</b> της Α.Θ.Π. του Οικουμενικού Πατριάρχου κ.κ. <b>Βαρθολομαίου Α΄</b> (εκλογή 22 Οκτωβρίου 1991).</p></div>
-  <p class="kdc">Η εφαρμογή αναπτύχθηκε από τον πρωτοψάλτη Κωνσταντίνο Πολίτη, με τη μέριμνα του Ιεροψαλτικού Πολιτιστικού Συλλόγου Ορεστιάδος «Θρασύβουλος Στανίτσας» της Ιεράς Μητροπόλεως Διδυμοτείχου, Ορεστιάδος και Σουφλίου και του Προέδρου του, Πρωτοψάλτη Μαργαρίτη Αστεριάδη, και επιχορηγήθηκε από το Υπουργείο Πολιτισμού.</p>`,
+  <p class="kdc">Η εφαρμογή αναπτύχθηκε από τον πρωτοψάλτη Κωνσταντίνο Πολίτη, με τη μέριμνα του Ιεροψαλτικού Πολιτιστικού Συλλόγου Ορεστιάδος «Θρασύβουλος Στανίτσας» της Ιεράς Μητροπόλεως Διδυμοτείχου, Ορεστιάδος και Σουφλίου και του Προέδρου του, Πρωτοψάλτη Μαργαρίτη Αστεριάδη. Η αντίστοιχη επιτραπέζια έκδοση του παιχνιδιού επιχορηγήθηκε από το Υπουργείο Πολιτισμού.</p>`,
  `<h4>Ο στόχος</h4><h2>Να αριστεύσεις στην ψαλτική</h2>
   <p>Στο κέντρο του τροχού, στο <b>Ίσον</b>, ο Άγιος ευλογεί τους ψάλτες και τους νουθετεί να αριστεύσουν.</p>
   <p>Στόχος κάθε ψάλτη είναι να συμπληρώσει την <b>Οκτώηχο</b>: να γεμίσει το <b>θυμιατό</b> του με οκτώ κόκκους θυμιάματος, έναν για κάθε ήχο με τη σειρά, και να επιστρέψει στο Ίσον, για να προσφέρει το θυμίαμά του στη μνήμη και στο μαρτύριο του Αγίου.</p>`,
@@ -1603,14 +1607,16 @@ function introShow(i){ islide=Math.max(0,Math.min(SLIDES.length-1,i));
  document.getElementById('iprev').style.visibility=islide?'visible':'hidden';
  document.getElementById('inext').style.visibility=islide<SLIDES.length-1?'visible':'hidden';
  if(!imusic){ imusic=true; SND.unlock(); AUD.ready().then(()=>{ if(document.getElementById('intro').classList.contains('hide')) return; if(!AUD.play('ymnos',(matchMedia('(pointer:coarse)').matches?.38:.2))) SND.start(); }); }
- const t=slideText(islide); if(t) VOX.speak(t); }
+ try{ document.querySelector('#intro .ibox').scrollTop=0; }catch(e){}
+ const t=slideText(islide); if(t){ if(!VOX.on){ return; } const ps=VOX.pieces(VOX.clean(t)); const tot=ps.reduce((n,x)=>n+x.length,0)||1; let acc=[0]; ps.forEach((x,k)=>acc.push(acc[k]+x.length));
+   VOX.speakSeq(ps,{ onStart:(k)=>{ try{ const b=document.querySelector('#intro .ibox'); const mx=b.scrollHeight-b.clientHeight; if(mx>8){ const f=Math.max(0,(acc[k]/tot)-0.12); b.scrollTo({top:Math.round(mx*Math.min(1,f*1.15)),behavior:'smooth'}); } }catch(e){} } }); } }
 function slideText(i){ const sl=document.querySelectorAll('#islides .slide')[i]; if(!sl) return ''; const c=sl.cloneNode(true); c.querySelectorAll('button').forEach(b=>b.remove()); c.querySelectorAll('h2,h4,li,p').forEach(e=>e.append('. ')); return c.textContent.replace(/\s+/g,' ').replace(/(\.\s*){2,}/g,'. '); }
 function guideText(solo,name){ return `Πάτα «Ρίξε τα ζάρια». Το μπλε ζάρι σε ανεβάζει, το κόκκινο σε κατεβάζει. Ο τροχός μεγαλώνει και τα βελάκια δείχνουν πού μπορείς να πας. Διάλεξε θέση και απάντησε στην ερώτηση. ${solo?'Παίζεις μόνος, για εξάσκηση· με κάθε απάντηση μαθαίνεις κάτι.':'Σωστή απάντηση: ξαναρίχνεις. Λάθος: ο λόγος περνά στον άλλο χορό.'} Αρχίζει ο ${name}.`; }
 function guide(){ VOX.speak(guideText(P.length===1,nm(P[turn]))); }
 function guideNet(){ setTimeout(guide,400); }
 function modeOpen(){ const m=document.getElementById('modebox'); m.classList.add('show'); try{mStep(1)}catch(e){} try{autoLevel()}catch(e){} try{ document.getElementById('modename').value=localStorage.getItem('kyr-name')||''; }catch(e){}
   VOX.speak('Γράψε το όνομά σου. Μετά διάλεξε πόσοι θα παίξουμε: μόνος σου, για εξάσκηση, ή με άλλους ψάλτες, με κωδικό. Και πάτα Επόμενο.'); }
-function introClose(){ const was=!document.getElementById('intro').classList.contains('hide'); document.getElementById('intro').classList.add('hide'); YTP.stop(); AUD.stop('ymnos'); VOX.stop(); if(window._fromSplash){ window._fromSplash=false; try{ BGL.start(); }catch(e){} modeOpen(); try{ CONSENT.ask(); }catch(e){} return; } if(was) guide(); }
+function introClose(){ const was=!document.getElementById('intro').classList.contains('hide'); document.getElementById('intro').classList.add('hide'); YTP.stop(); AUD.stop('ymnos'); VOX.stop(); if(window._fromSplash){ window._fromSplash=false; modeOpen(); try{ CONSENT.ask(); }catch(e){} return; } if(was) guide(); }
 function introOpen(){ imusic=false; document.getElementById('intro').classList.remove('hide');
  document.querySelectorAll('#islides .slide').forEach((d,k)=>d.classList.toggle('on',k===0)); islide=0;
  document.getElementById('idots').innerHTML=SLIDES.map((_,k)=>`<i class="${k===0?'on':''}"></i>`).join('');
@@ -1738,7 +1744,7 @@ const SPLASH=(function(){ const el=document.getElementById('splash'); let starte
  try{ const si=document.getElementById('sicon'); if(si) si.src=ICON; }catch(e){}
  const tmp=document.createElement('div'); tmp.innerHTML=SLIDES[0]; const paras=[...tmp.querySelectorAll('p')].map(p=>p.textContent.trim());
  const text='Κυρίλλειον. Παιχνίδι γνώσεων ψαλτικής. '+paras.join(' ');
- const SENTS=[]; ['Κυρίλλειον.','Παιχνίδι γνώσεων ψαλτικής.',...paras,'Το Κυρίλλειον αφιερώνεται στη συμπλήρωση τριάντα πέντε χρόνων ευκλεούς Πατριαρχίας του Οικουμενικού Πατριάρχου Βαρθολομαίου του Πρώτου, από τις 22 Οκτωβρίου 1991.','Η εφαρμογή αναπτύχθηκε από τον πρωτοψάλτη Κωνσταντίνο Πολίτη, με τη μέριμνα του Ιεροψαλτικού Πολιτιστικού Συλλόγου Ορεστιάδος «Θρασύβουλος Στανίτσας» της Ιεράς Μητροπόλεως Διδυμοτείχου, Ορεστιάδος και Σουφλίου και του Προέδρου του, Πρωτοψάλτη Μαργαρίτη Αστεριάδη, και επιχορηγήθηκε από το Υπουργείο Πολιτισμού.'].forEach(p=>(p.match(/[^.;!]+[.;!»]+[»]?\s*|[^.;!]+$/g)||[p]).forEach(x=>{ x=x.trim(); if(x) SENTS.push(x); }));
+ const SENTS=[]; ['Κυρίλλειον.','Παιχνίδι γνώσεων ψαλτικής.',...paras,'Το Κυρίλλειον αφιερώνεται στη συμπλήρωση τριάντα πέντε χρόνων ευκλεούς Πατριαρχίας του Οικουμενικού Πατριάρχου Βαρθολομαίου του Πρώτου, από τις 22 Οκτωβρίου 1991.','Η εφαρμογή αναπτύχθηκε από τον πρωτοψάλτη Κωνσταντίνο Πολίτη, με τη μέριμνα του Ιεροψαλτικού Πολιτιστικού Συλλόγου Ορεστιάδος «Θρασύβουλος Στανίτσας» της Ιεράς Μητροπόλεως Διδυμοτείχου, Ορεστιάδος και Σουφλίου και του Προέδρου του, Πρωτοψάλτη Μαργαρίτη Αστεριάδη. Η αντίστοιχη επιτραπέζια έκδοση του παιχνιδιού επιχορηγήθηκε από το Υπουργείο Πολιτισμού.'].forEach(p=>(p.match(/[^.;!]+[.;!»]+[»]?\s*|[^.;!]+$/g)||[p]).forEach(x=>{ x=x.trim(); if(x) SENTS.push(x); }));
 
  function begin(){ if(started||ended) return; started=true; clearTimeout(tmo); SND.unlock(); try{ FING.hide(); }catch(e){}
    /* 11/12: το δάχτυλο δείχνει το ΟΝ· με το πάτημα ανάβει και μπαίνουμε στο παιχνίδι */
@@ -1746,7 +1752,8 @@ const SPLASH=(function(){ const el=document.getElementById('splash'); let starte
  function finish(){ if(ended) return; ended=true; clearTimeout(tmo); VOX.stop(); AUD.stop('ymnos'); el.classList.add('out');
    document.body.classList.add('entering'); try{ SND.start(); }catch(e){}
    setTimeout(()=>{ el.style.display='none'; }, 1000);
-   setTimeout(()=>{ document.body.classList.remove('entering'); window._fromSplash=true; introOpen(); document.getElementById('inext').textContent='Επόμενο ›'; introShow(0); }, 1300); }
+   window._fromSplash=true; introOpen(); document.getElementById('inext').textContent='Επόμενο ›'; introShow(0); /* 11/12: η εισαγωγή ανοίγει κάτω από το splash, χωρίς να φανεί ενδιάμεσα το ταμπλό */
+   setTimeout(()=>{ document.body.classList.remove('entering'); }, 1300); }
  function open(){ el.style.display='flex'; el.classList.remove('out');
    setTimeout(()=>{ if(started) return; try{ LOGO.play(()=>{ if(!started) FING.show(); }); }catch(e){ try{ FING.show(); }catch(_){} } },300); }
  el.addEventListener('pointerdown',e=>{ if(e.target.id==='sskip') return; begin(); });
@@ -2052,5 +2059,24 @@ document.getElementById('consb').onclick=()=>CONSENT.ask(true);
 <script id="kwake">/* 11/12: η οθόνη μένει ανοιχτή όσο παίζεται το παιχνίδι */
 (function(){if(!('wakeLock' in navigator))return;var lk=null;function req(){if(document.visibilityState!=='visible'||lk)return;navigator.wakeLock.request('screen').then(function(l){lk=l;l.addEventListener('release',function(){lk=null;});}).catch(function(){});}
 document.addEventListener('visibilitychange',req);['pointerdown','touchend','click'].forEach(function(e){document.addEventListener(e,req,{capture:true,passive:true});});req();})();</script>
+<script id="kkal">/* 11/12: καραβάκι και κάλαντα στην επιλογή παικτών/επιπέδου· μετά, το Μέγα Ίσον */
+(function(){
+ const mb=document.getElementById('modebox'), box=document.getElementById('mboat'); if(!mb||!box) return;
+ try{ const src=document.querySelector('#sboat .bob'); if(src) box.querySelector('.msail').innerHTML=src.outerHTML; }catch(e){}
+ const xm=document.body.classList.contains('xmas-on')||((()=>{const d=new Date(),m=d.getMonth()+1,dd=d.getDate();return (m===12&&dd>=1)||(m===1&&dd<=7);})());
+ if(!xm){ box.style.display='none'; }
+ const V=matchMedia('(pointer:coarse)').matches?.30:.18; let a=null, fadeT=0;
+ function el(){ if(!a){ a=new Audio('/kyrilleion/assets/kalanta-fanari.mp3'); a.loop=true; a.preload='auto'; a.volume=0; } return a; }
+ function fade(to,ms,cb){ clearInterval(fadeT); const x=el(); const st=x.volume, t0=Date.now(); fadeT=setInterval(()=>{ const p=Math.min(1,(Date.now()-t0)/ms); x.volume=Math.max(0,Math.min(1,st+(to-st)*p)); if(p>=1){ clearInterval(fadeT); cb&&cb(); } },60); }
+ const KAL={ start(){ if(!xm||(window.SND&&SND.on===false)) return; try{ const x=el(); x.volume=0; x.play().then(()=>fade(V,2500)).catch(()=>{}); }catch(e){} },
+   stop(){ if(!a) return; fade(0,900,()=>{ try{ a.pause(); }catch(e){} }); } };
+ document.addEventListener('visibilitychange',()=>{ if(!a) return; if(document.visibilityState!=='visible') a.pause(); else if(mb.classList.contains('show')) a.play().catch(()=>{}); });
+ window.KAL=KAL; let was=mb.classList.contains('show');
+ new MutationObserver(()=>{ const now=mb.classList.contains('show'); if(now&&!was){ KAL.start(); try{ BGL.stop&&BGL.stop(); }catch(e){} } if(!now&&was){ KAL.stop(); setTimeout(()=>{ try{ BGL.start(); }catch(e){} },900); } was=now; }).observe(mb,{attributes:true,attributeFilter:['class']});
+})();
+(function(){ const sp=document.getElementById('splash'); const off=()=>document.documentElement.classList.remove('kb');
+ if(!sp||getComputedStyle(sp).display==='none'){ off(); return; }
+ new MutationObserver(()=>{ if(sp.classList.contains('out')||sp.style.display==='none') off(); }).observe(sp,{attributes:true,attributeFilter:['class','style']}); })();
+</script>
 </body>
 </html>
