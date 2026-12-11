@@ -581,7 +581,7 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 <style id="kintro1112">#intro .kdp{display:flex;gap:14px;align-items:center;margin:14px 0;padding:12px 14px;border:3px solid #b8892a;border-left:8px solid #7a1f1f;border-radius:14px;background:linear-gradient(135deg,#fff6d6 0%,#f6dc8e 55%,#e8c15f 100%);color:#3b1508;box-shadow:0 0 0 3px rgba(255,215,94,.35),0 8px 22px rgba(122,31,31,.35)}#intro .kdp p{color:#3b1508!important;margin:0;font-weight:500}#intro .kdp b{color:#7a1f1f!important}#intro .kdp img{box-shadow:0 0 0 3px #b8892a,0 4px 12px rgba(0,0,0,.35)}#intro .kdp img{width:110px;height:auto;border-radius:8px;flex:none}#intro .kdp p{margin:0}#intro .kdc{font-size:.85em;opacity:.8}
 @media (max-width:560px){#intro .kdp{flex-direction:column;text-align:center}}
 #tray{align-items:flex-end!important;justify-content:flex-end!important;padding:0 12px 8px!important;background:none!important;pointer-events:none}#trayc{width:min(64vw,300px)!important;padding:3px!important;border-width:4px!important;pointer-events:auto}#trayc canvas{width:100%!important;height:auto!important;display:block}#trayc .tt{font-size:11px!important;margin:1px 0 3px!important}@media (max-width:700px){#tray{justify-content:center!important}}</style>
-<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261211204919";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261211205136";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1755,9 +1755,9 @@ const LOGO=(function(){ const el=document.getElementById('slogo'); if(!el) retur
 /* 11/12: δάχτυλο κινουμένων σχεδίων που δείχνει το ΟΝ */
 const FING=(function(){ const f=document.getElementById('sfinger'); let iv=0;
  function place(){ const on=document.getElementById('lgt2'), sp=document.getElementById('splash'); if(!on||!f||!sp) return; const r=on.getBoundingClientRect(), q=sp.getBoundingClientRect();
-   const w=Math.round(innerWidth<700?Math.min(Math.max(200,r.width*3),r.top-q.top+40,innerWidth*0.7):Math.min(Math.max(240,r.width*3.75),450,innerWidth*0.62)); /* 11/12: τριπλάσιο */ f.style.width=w+'px'; f.style.height=(w*150/230)+'px';
-   const tipX=r.left-q.left+r.width*.62, tipY=r.top-q.top+r.height*.12; // πάνω από την εικόνα, ο δείκτης προς τα κάτω, στο ΟΝ
-   f.style.transform=`translate(${tipX}px,${tipY}px) rotate(${innerWidth<700?102:155}deg) translate(${-w*0.965}px,${-w*0.387*150/230}px)`; }
+   const gap=r.top-q.top; const w=Math.round(Math.max(170,Math.min(450,innerWidth*0.75,(gap+25)/0.62))); /* 11/12: από πάνω αριστερά προς τα δεξιά, χωρίς να μικραίνει η εικόνα */ /* 11/12: τριπλάσιο */ f.style.width=w+'px'; f.style.height=(w*150/230)+'px';
+   const tipX=r.left-q.left+r.width*.30, tipY=r.top-q.top+r.height*.10; // πάνω από την εικόνα, ο δείκτης προς τα κάτω, στο ΟΝ
+   f.style.transform=`translate(${tipX}px,${tipY}px) rotate(45deg) translate(${-w*0.965}px,${-w*0.387*150/230}px)`; }
  return { show(){ if(!f) return; place(); f.classList.add('show'); clearInterval(iv); iv=setInterval(place,500); addEventListener('resize',place); },
           hide(){ if(!f) return; f.classList.remove('show'); clearInterval(iv); } };
 })();
