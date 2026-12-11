@@ -507,7 +507,7 @@ body.lens #board{cursor:none}
 #ekarta .eksrc{font-size:12px;color:var(--soft);margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
 #ekarta .eknav{display:flex;justify-content:space-between;margin-top:10px}
 </style>
-<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261209193746";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261211084922";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1087,7 +1087,7 @@ const VOX=(function(){ let on=true, v=null; const ss=window.speechSynthesis;
  .replace(/([Α-ΩΆ-Ώ][α-ωά-ώ]+ος) (Α|Β|Γ|Δ|Ε|ΣΤ|Ζ|Η|Θ)΄/g,(m,n,o)=>n+' ο '+{Α:'Πρώτος',Β:'Δεύτερος',Γ:'Τρίτος',Δ:'Τέταρτος',Ε:'Πέμπτος',ΣΤ:'Έκτος',Ζ:'Έβδομος',Η:'Όγδοος',Θ:'Ένατος'}[o]).replace(/Αρχή, μέση και τέλος, σύστημα πάντων των σημαδίων, των ανιόντων και κατιόντων, το ίσον εστί/g,'Αρχή μέση και τέλος σύστημα πάντων των σημαδίων των ανιόντων και κατιόντων το ίσον εστί').replace(/Κυρίλλου ΣΤ΄/g,'Κυρίλλου του Έκτου').replace(/Γρηγόριος Ε΄/g,'Γρηγόριος ο Πέμπτος').replace(/Γ΄ Πατριαρχική/g,'Τρίτη Πατριαρχική').replace(/[«»]/g,'').replace(/΄/g,'').replace(/\bπλ\. /g,'πλάγιος ').replace(/\s*\(([^)]*)\)/g,', $1,').replace(/,\s*([.;!?·:])/g,'$1').replace(/([.;!?·:])\s*\.+/g,'$1').replace(/\s{2,}/g,' ').replace(/\s+([,.;:!?·])/g,'$1').replace(/,(\s*,)+/g,',').trim(); }
  // φωνὴ τῆς Ἥρας (Azure AthinaNeural) μέσω τοῦ διακομιστῆ· ἀλλιῶς ἡ φωνὴ τῆς συσκευῆς
  const TTS=/politisk\.gr$/.test(location.hostname)?'https://hera-voice.politisk.workers.dev/k/tts?t=':null;
- let au=null, remoteOk=false; /* speed 9/12: Azure εκτός· χωρίς απομακρυσμένη φωνή, μόνο ηχογραφήσεις ή φωνή συσκευής. Για επαναφορά: true */
+ let au=null, remoteOk=true; /* 11/12: Azure ξανά ενεργό (pay-as-you-go, F0) */
  let gen=0, busy=false;
  // κομμάτια εκφώνησης (πρόταση προς πρόταση), ώστε να επαναχρησιμοποιούνται οι προηχογραφήσεις
  function pieces(c){ const raw=[]; (c.match(/[^.;!?·:]+[.;!?·:]+["»)]*\s*|[^.;!?·:]+$/g)||[c]).forEach(x=>{ x=x.trim(); if(!x) return;
