@@ -581,7 +581,7 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 <style id="kintro1112">#intro .kdp{display:flex;gap:14px;align-items:center;margin:14px 0;padding:12px 14px;border:3px solid #b8892a;border-left:8px solid #7a1f1f;border-radius:14px;background:linear-gradient(135deg,#fff6d6 0%,#f6dc8e 55%,#e8c15f 100%);color:#3b1508;box-shadow:0 0 0 3px rgba(255,215,94,.35),0 8px 22px rgba(122,31,31,.35)}#intro .kdp p{color:#3b1508!important;margin:0;font-weight:500}#intro .kdp b{color:#7a1f1f!important}#intro .kdp img{box-shadow:0 0 0 3px #b8892a,0 4px 12px rgba(0,0,0,.35)}#intro .kdp img{width:110px;height:auto;border-radius:8px;flex:none}#intro .kdp p{margin:0}#intro .kdc{font-size:.85em;opacity:.8}
 @media (max-width:560px){#intro .kdp{flex-direction:column;text-align:center}}
 #tray{align-items:flex-end!important;justify-content:flex-end!important;padding:0 12px 8px!important;background:none!important;pointer-events:none}#trayc{width:min(64vw,300px)!important;padding:3px!important;border-width:4px!important;pointer-events:auto}#trayc canvas{width:100%!important;height:auto!important;display:block}#trayc .tt{font-size:11px!important;margin:1px 0 3px!important}@media (max-width:700px){#tray{justify-content:center!important}}</style>
-<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261212001903";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style>@media (display-mode: standalone),(display-mode: window-controls-overlay){a.kback{display:none!important}}</style><script id="kyrver">(function(){var V="20261212062102";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1563,7 +1563,7 @@ const TROP=(function(){ let busy=false, endT=0, poll=0, fin=null;
 })();
 function resolve(ok,cat,kind){
  const p=P[turn];
- try{ const mine=!p.bot&&(NET.on?turn===NET.seat:true); if(mine){ try{ ACCT.ans(ok,cat); }catch(e){} if(ok){ if(NET.on||turn===0) ACCT.score(window._qd||1); } else { HG.hit(p); render(); } } }catch(e){}
+ try{ const mine=!p.bot&&(NET.on?turn===NET.seat:true); if(mine){ try{ ACCT.ans(ok,cat,(NET.on||turn===0)?(window._qd||1):0); }catch(e){} if(!ok){ HG.hit(p); render(); } } }catch(e){}
  if(kind==='final'&&ok){ SND.win(); sayQ(`«Άξιος!» Ο ${nm(p)} συμπλήρωσε την Οκτώηχο και το θυμίαμά του ανέβηκε στη μνήμη του Αγίου Κυρίλλου. Πρωτοψάλτης της παρτίδας!`); phase='over'; render(); return; }
  if(ok){ let got=null; if(kind==='wedge') got=addEcho(p,curEcho,cat); SND.okSoft();
    if(kind==='wedge'&&got){ const e0=curEcho; phase='music'; sayQ(`«Άξιος!» ${ECHOI[e0]}: ένας κόκκος θυμιάματος στο θυμιατό σου. Ακούμε το τροπάριο του ήχου.`); render();
@@ -2054,13 +2054,14 @@ const ACCT=(function(){ const W='https://kyrilleion.politisk.workers.dev', on=/p
      $('acout').onclick=()=>{ call('/acct/logout',{t}).catch(()=>{}); t=null; me=null; save(); paint(); form(); }; $('ac2hof').onclick=()=>{ $('acctbox').classList.remove('show'); HOF.open(); };
      $('acdel').onclick=async()=>{ try{ await call('/acct/delete',{t,p:$('acdp').value}); t=null; me=null; save(); paint(); form('Ο λογαριασμός διαγράφηκε.'); }catch(e){ form(e.message); } }; return; }
    B.innerHTML=`<p style="margin:2px 0 8px">Με λογαριασμό κρατάς την ταυτότητά σου κάθε φορά που μπαίνεις, μαζεύεις πόντους από τις σωστές απαντήσεις και μπαίνεις στον Πίνακα τιμής.</p><input class="acin" id="acu" placeholder="όνομα χρήστη" autocomplete="username" maxlength="24"><input class="acin" id="acp" type="password" placeholder="κωδικός (τουλάχιστον 6 χαρακτήρες)" autocomplete="current-password"><div class="acerr" id="acerr">${err||''}</div><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" id="acreg">Νέος λογαριασμός</button><button class="btn pri" id="aclog">Σύνδεση</button></div><p class="note" style="font-size:12.5px;margin-top:8px">Δεν ζητάμε email. Ο κωδικός φυλάσσεται κρυπτογραφημένος. <a href="/kyrilleion/aporrito/" target="_blank" rel="noopener">Πολιτική απορρήτου</a></p>`;
-   const go=async reg=>{ try{ const j=await call(reg?'/acct/register':'/acct/login',{u:$('acu').value,p:$('acp').value}); t=j.t; me=j; save(); paint(); form(); }catch(e){ $('acerr').textContent=e.message; } };
+   const pow=async()=>{ const ch=await call('/acct/pow',{}); const enc=new TextEncoder(); for(let n=0;n<4000000;n++){ const hb=new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(ch.c+':'+n))); if(hb[0]===0&&hb[1]===0) return {pc:ch.c,pn:String(n)}; if(n%2000===0) await new Promise(r=>setTimeout(r,0)); } throw new Error('Δοκίμασε ξανά.'); };
+   const go=async reg=>{ try{ let extra={}; if(reg){ $('acerr').textContent='Έλεγχος ασφαλείας…'; extra=await pow(); } const j=await call(reg?'/acct/register':'/acct/login',{u:$('acu').value,p:$('acp').value,...extra}); t=j.t; me=j; save(); paint(); form(); }catch(e){ $('acerr').textContent=e.message; } };
    try{ const qu=new URLSearchParams(location.search).get('u'); if(qu&&!$('acu').value) $('acu').value=qu.slice(0,24); }catch(e){}
    $('aclog').onclick=()=>go(false); $('acreg').onclick=()=>go(true); $('acp').onkeydown=e=>{ if(e.key==='Enter') go(false); }; }
  function open(){ form(); $('acctbox').classList.add('show'); try{ $('infbox').classList.remove('show'); }catch(e){} }
  $('acctb').onclick=open; $('acctx').onclick=()=>$('acctbox').classList.remove('show');
  refresh();
- return { open, ans:(ok,c)=>{ if(!on||!t) return; call('/acct/ans',{t,ok:!!ok,c:String(c||'')}).catch(()=>{}); }, score:async d=>{ if(!on||!t) return; try{ me=await call('/acct/score',{t,d}); paint(); }catch(e){} }, get me(){ return me; } };
+ return { open, ans:async(ok,c,d)=>{ if(!on||!t) return; try{ const r=await call('/acct/ans',{t,ok:!!ok,c:String(c||'')}); if(ok&&d){ me=await call('/acct/score',r&&r.sc?{t,d,sc:r.sc}:{t,d}); paint(); } }catch(e){} }, score:async d=>{}, get me(){ return me; } };
 })();
 const HOF=(function(){ const $=id=>document.getElementById(id);
  async function open(){ const B=$('hofbody'); B.innerHTML='<p>Φόρτωση…</p>'; $('hofbox').classList.add('show'); try{ $('infbox').classList.remove('show'); }catch(e){}
