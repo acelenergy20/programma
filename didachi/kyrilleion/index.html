@@ -603,7 +603,11 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 
 
 
-<script id="kyrver">(function(){var V="20261213121910";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+
+
+
+
+<script id="kyrver">(function(){var V="20261213124651";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -748,7 +752,7 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
  <label>Εισαγωγή<button class="btn" id="setintro">▶ Προβολή</button></label>
  <label id="instrow" style="display:none">Εφαρμογή<button class="btn" id="instb">📲 Εγκατάσταση</button></label>
 </div></div></div>
-<button class="btn" id="lensfab" title="Μεγεθυντικός φακός (πλήκτρο Μ)" aria-pressed="false">🔎</button><button class="btn" id="fsfab" title="Πλήρης οθόνη (πλήκτρο Φ)">⛶</button><button class="btn" id="setfab" title="Ρυθμίσεις">⚙</button><button class="btn" id="inffab" title="Πληροφορίες">ⓘ</button>
+<button class="btn" id="menufab" title="Μενού" aria-haspopup="true" aria-expanded="false">☰</button><div id="kmenu" role="menu"><button class="btn" data-k="start">↩ Έναρξη</button><button class="btn" data-k="set">⚙ Ρυθμίσεις</button><button class="btn" data-k="inf">ⓘ Πληροφορίες</button><button class="btn" data-k="fs">⛶ Πλήρης οθόνη</button><button class="btn" data-k="back">← Διδαχή</button></div><button class="btn" id="lensfab" title="Μεγεθυντικός φακός (πλήκτρο Μ)" aria-pressed="false">🔎</button><button class="btn" id="fsfab" title="Πλήρης οθόνη (πλήκτρο Φ)">⛶</button><button class="btn" id="setfab" title="Ρυθμίσεις">⚙</button><button class="btn" id="inffab" title="Πληροφορίες">ⓘ</button>
 <div id="qinfo"><div class="qb"><button class="x" id="qix" aria-label="Κλείσιμο">✕</button><h2>Οι χαρακτήρες ποσότητας</h2>
 <p>Οι χαρακτήρες ποσότητας δείχνουν <b>πόσες φωνές</b> ανεβαίνει ή κατεβαίνει η μελωδία από την προηγούμενη φωνή. Το <b>ίσον</b> μένει στην ίδια φωνή. Οι <b>ανιόντες</b> χαρακτήρες (μπλε ζάρι) ανεβαίνουν, οι <b>κατιόντες</b> (κόκκινο ζάρι) κατεβαίνουν.</p>
 <h3>Σώματα και πνεύματα</h3>
@@ -1002,7 +1006,7 @@ function miniWheel(p){ const S=slotsOf(p), pi=P.indexOf(p), act=pi===turn&&phase
    <ellipse cx="60" cy="199" rx="20" ry="6" fill="url(#${u}gd)" stroke="#5c420c" stroke-width=".7"/>
   </g></svg>`; }
 function render(){ if(phase!=='move'&&window.DCARD) window.DCARD.hide(); try{ const rb=document.getElementById('roll'); if(rb){ const t=P[turn]&&!P[turn].ord?'Ρίξε για τον ήχο εκκίνησης':'Ρίξε τα ζάρια'; if(rb.textContent!==t) rb.textContent=t; } }catch(e){}
- const box=(p,i)=>`<div class="player ${i===turn?'turn':''}" style="--pc:${p.col}"><h3 style="color:${p.col};font-weight:bold;margin:2px 0 4px">${p.label}</h3><input class="pname" value="${safe(p.name)}" placeholder="${p.bot?p.bot.e+' '+p.bot.t:'όνομα'}" ${(NET.on&&i!==NET.seat)||p.bot?'readonly':''} onchange="P[${i}].name=safe(this.value.trim());NET.send('name',{i:${i},v:P[${i}].name});render()" style="color:${p.col}"><div class="instr">${INSTR[i]}</div><div class="pz">${miniWheel(p)}</div><div style="font-size:13px;color:#6b5f55">θυμιατό · ${p.w.size}/8</div>${p.bot||typeof HG==='undefined'?'':HG.html(p)}<div class="ptgt" style="font-size:13px;font-weight:bold;color:#7a1f1f">${!p.ord?'Πρώτη ζαριά: ο ήχος εκκίνησης':nextEcho(p)<0?'Στόχος: το Ίσον':'Στόχος: '+ECHOI[nextEcho(p)]}</div></div>`;
+ const box=(p,i)=>`<div class="player ${i===turn?'turn':''}" style="--pc:${p.col}"><h3 style="color:${p.col};font-weight:bold;margin:2px 0 4px">${p.name||p.label}</h3><div class="pz">${miniWheel(p)}</div></div>`;
  for(let i=0;i<4;i++){ const el=document.getElementById('ps'+i); el.innerHTML=P[i]?box(P[i],i):''; el.style.display=P[i]?'block':'none'; }
  
  document.querySelectorAll('#board .cell').forEach(el=>{const id=+el.dataset.id; const nd=nodes[id]; el.classList.toggle('need',isTarget(P[turn],nd));el.classList.toggle('reach',reach.has(id));el.classList.toggle('rb',reachB.has(id));el.classList.toggle('rr',!reachB.has(id)&&reachR.has(id));});
@@ -1031,7 +1035,7 @@ function render(){ if(phase!=='move'&&window.DCARD) window.DCARD.hide(); try{ co
  if(P[turn]) nodes.forEach(nd=>{ if(isTarget(P[turn],nd)){ const dg=nd.a*180/Math.PI+90; t+=`<rect class="needo" x="${nd.x-CW/2-3}" y="${nd.y-CL/2-3}" width="${CW+6}" height="${CL+6}" rx="6" transform="rotate(${dg} ${nd.x} ${nd.y})"/>`; } });
  if(phase==='move'&&P[turn]&&reach.size){ const tn=targetNode(P[turn]); if(tn){ const d=distTo(tn.id); let best=null; reach.forEach(id=>{ if(best==null||d[id]<d[best]) best=id; }); if(best!=null){ const bn=nodes[best]; t+=`<g class="bestc" transform="translate(${bn.x.toFixed(1)},${bn.y.toFixed(1)})"><circle r="27" fill="none" stroke="#ffd75e" stroke-width="5"/><text y="9" text-anchor="middle" font-size="26" fill="#ffd75e" stroke="#5b3a00" stroke-width="1.2">★</text></g>`; } } }
  if(phase==='move') reach.forEach(id=>{ const b=reachB.has(id), r=reachR.has(id); if(b) t+=arrow(id,'#1f5fc4',b&&r?-1:0); if(r) t+=arrow(id,'#c42626',b&&r?1:0); });
- document.getElementById('tokens').innerHTML=t; try{ BOT.tick(); }catch(e){} try{ if(phase==='move'&&reach.size) setTimeout(()=>ZOOM.inn(),30); else ZOOM.out(); }catch(e){}
+ document.getElementById('tokens').innerHTML=t; try{ BOT.tick(); }catch(e){} try{ if(!ZOOM.on) ZOOM.crop(); if(phase==='move'&&reach.size&&!ZOOM.cropping) setTimeout(()=>ZOOM.inn(),30); else if(ZOOM.on&&phase!=='music') ZOOM.out(); }catch(e){}
  document.querySelectorAll('#tokens .arw').forEach(g=>g.onclick=ev=>{ ev.stopPropagation(); onCell(+g.dataset.c); });
  document.querySelectorAll('#tokens .pawn').forEach(g=>g.onclick=ev=>{ev.stopPropagation();const i=+g.dataset.p;lifted=(lifted===i?-1:i);const c=+g.dataset.c;render();if(phase==='move'&&reach.has(c))onCell(c);});
 }
@@ -1745,27 +1749,49 @@ const ZOOM=(function(){ let on=false, en=true; try{ en=localStorage.getItem('kyr
  const zb=document.getElementById('zoomb'); const lab=()=>zb.textContent=en?'🔍 Ναι':'🔍 Όχι'; lab();
  zb.onclick=()=>{ en=!en; try{localStorage.setItem('kyr-zoom',en?'1':'0')}catch(e){} lab(); if(!en) out(); };
 /* 13/12: μετά τον ήχο εκκίνησης ο τροχός πλησιάζει στο τεταρτοκύκλιο του ήχου-στόχου */
- let lastQ='';
- function quadVars(bd,e){ const n=nodes.find(x=>x.wedge&&x.echo===e); if(!n) return false;
+ let lastQ='', cropOn=false;
+ function qgeo(e){ const n=nodes.find(x=>x.wedge&&x.echo===e); if(!n) return null;
    const a=Math.atan2(n.y-CY,n.x-CX), Rq=R2+58; const OF=72, AX=CX-OF*Math.SQRT2*Math.cos(a), AY=CY-OF*Math.SQRT2*Math.sin(a);
    const edge=s=>{ const t=a+s*Math.PI/4, nx=-s*Math.sin(t), ny=s*Math.cos(t); return [CX+OF*nx+Rq*Math.cos(t), CY+OF*ny+Rq*Math.sin(t)]; };
-   const P1=edge(-1), P2=edge(1), RA=Math.hypot(P1[0]-CX,P1[1]-CY), SA=Math.atan2(P2[1]-CY,P2[0]-CX)-a;
+   const P1=edge(-1), P2=edge(1), RA=Math.hypot(P1[0]-CX,P1[1]-CY);
    const xs=[AX,P1[0],P2[0]],ys=[AY,P1[1],P2[1]]; for(let k=-4;k<=4;k++){ const t=a+k*Math.PI/16; xs.push(CX+RA*Math.cos(t)); ys.push(CY+RA*Math.sin(t)); }
-   const x0=Math.min(...xs)-14,x1=Math.max(...xs)+14,y0=Math.min(...ys)-14,y1=Math.max(...ys)+14, bw=x1-x0, bh=y1-y0, mx=(x0+x1)/2, my=(y0+y1)/2;
+   const x0=Math.min(...xs)-14,x1=Math.max(...xs)+14,y0=Math.min(...ys)-14,y1=Math.max(...ys)+14;
+   return {a,RA,bw:x1-x0,bh:y1-y0,mx:(x0+x1)/2,my:(y0+y1)/2}; }
+ /* το «παράθυρο» με τα απαλά άκρα· ο τροχός γυρίζει από κάτω όταν αλλάζει ο στόχος */
+ function qwin(bd,e,g){ try{ const a=g.a, SA2=Math.PI/4+0.17, RR=g.RA+50, Q1=[CX+RR*Math.cos(a-SA2),CY+RR*Math.sin(a-SA2)], Q2=[CX+RR*Math.cos(a+SA2),CY+RR*Math.sin(a+SA2)];
+     let win=bd.querySelector('#qwin'); if(!win){ win=document.createElementNS('http://www.w3.org/2000/svg','g'); win.setAttribute('id','qwin'); const sp=document.createElementNS('http://www.w3.org/2000/svg','g'); sp.setAttribute('id','qspin'); while(bd.firstChild) sp.appendChild(bd.firstChild); win.appendChild(sp); bd.appendChild(win); }
+     let df=bd.querySelector('#qdefs'); if(!df){ df=document.createElementNS('http://www.w3.org/2000/svg','defs'); df.setAttribute('id','qdefs'); bd.insertBefore(df,bd.firstChild); }
+     const html=`<filter id="qblur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="22"/></filter><mask id="qm" maskUnits="userSpaceOnUse" x="-600" y="-600" width="2100" height="2100"><g filter="url(#qblur)"><path d="M${CX} ${CY}L${Q1[0].toFixed(1)} ${Q1[1].toFixed(1)}A${RR.toFixed(1)} ${RR.toFixed(1)} 0 0 1 ${Q2[0].toFixed(1)} ${Q2[1].toFixed(1)}Z" fill="#fff"/><circle cx="${CX}" cy="${CY}" r="${HUB+14}" fill="#fff"/></g></mask>`;
+     if(df.dataset.e!==String(e)){ df.innerHTML=html; df.dataset.e=String(e); }
+     win.setAttribute('mask','url(#qm)');
+     const key=turn+':'+e; if(key!==lastQ){ lastQ=key; const sp=bd.querySelector('#qspin');
+       sp.style.animation='none'; void sp.getBoundingClientRect(); sp.style.animation='qspin 1.4s cubic-bezier(.12,.7,.2,1) both'; } }catch(x){} }
+ function unwin(){ try{ const bd=document.getElementById('board'); const w=bd&&bd.querySelector('#qwin'); if(w) w.removeAttribute('mask'); }catch(e){} lastQ=''; }
+ function bare(bd,f){ const B=document.body.classList, hq=B.contains('qcrop'), a0=bd.style.animation,t0=bd.style.transform,tr=bd.style.transition; B.remove('qcrop'); bd.style.transition='none'; bd.style.animation='none'; bd.style.transform='none'; try{ return f(); } finally{ bd.style.transform=t0; bd.style.animation=a0; void bd.getBoundingClientRect(); bd.style.transition=tr; if(hq) B.add('qcrop'); } }
+ function quadVars(bd,e){ const g=qgeo(e); if(!g) return false; const {bw,bh,mx,my}=g;
    const a0=bd.style.animation,t0=bd.style.transform; bd.style.animation='none'; bd.style.transform='none'; const r=bd.getBoundingClientRect(), u=r.width/900;
    const zs=Math.max(1,Math.min(innerWidth*.94/(bw*u),innerHeight*.86/(bh*u))); const mob=innerWidth<=700, gy=mob?Math.min(innerHeight/2,58+bh*u*zs/2):innerHeight/2;
    const mk=document.createElementNS('http://www.w3.org/2000/svg','circle'); mk.setAttribute('cx',mx); mk.setAttribute('cy',my); mk.setAttribute('r','1'); mk.setAttribute('fill','none'); bd.appendChild(mk);
    let zx=0,zy=0; for(let it=0;it<3;it++){ bd.style.transform=`translate(${zx}px,${zy}px) rotateX(0) rotate(0) scale(${zs})`; const q=mk.getBoundingClientRect(); zx+=innerWidth/2-(q.left+q.width/2); zy+=gy-(q.top+q.height/2); }
    mk.remove(); bd.style.transform=t0; bd.style.animation=a0;
-   try{ const SA2=Math.PI/4+0.17, RR=RA+50, Q1=[CX+RR*Math.cos(a-SA2),CY+RR*Math.sin(a-SA2)], Q2=[CX+RR*Math.cos(a+SA2),CY+RR*Math.sin(a+SA2)];
-     let win=bd.querySelector('#qwin'); if(!win){ win=document.createElementNS('http://www.w3.org/2000/svg','g'); win.setAttribute('id','qwin'); const sp=document.createElementNS('http://www.w3.org/2000/svg','g'); sp.setAttribute('id','qspin'); while(bd.firstChild) sp.appendChild(bd.firstChild); win.appendChild(sp); bd.appendChild(win); }
-     let df=bd.querySelector('#qdefs'); if(!df){ df=document.createElementNS('http://www.w3.org/2000/svg','defs'); df.setAttribute('id','qdefs'); bd.insertBefore(df,bd.firstChild); }
-     df.innerHTML=`<filter id="qblur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="22"/></filter><mask id="qm" maskUnits="userSpaceOnUse" x="-600" y="-600" width="2100" height="2100"><g filter="url(#qblur)"><path d="M${CX} ${CY}L${Q1[0].toFixed(1)} ${Q1[1].toFixed(1)}A${RR.toFixed(1)} ${RR.toFixed(1)} 0 0 1 ${Q2[0].toFixed(1)} ${Q2[1].toFixed(1)}Z" fill="#fff"/><circle cx="${CX}" cy="${CY}" r="${HUB+14}" fill="#fff"/></g></mask>`;
-     win.setAttribute('mask','url(#qm)');
-     const key=turn+':'+e; if(key!==lastQ){ lastQ=key; const g=bd.querySelector('#qspin');
-       g.style.animation='none'; void g.getBoundingClientRect(); g.style.animation='qspin 1.4s cubic-bezier(.12,.7,.2,1) both'; } }catch(x){}
+   qwin(bd,e,g);
    const R=document.documentElement.style; R.setProperty('--zx',zx.toFixed(1)+'px'); R.setProperty('--zy',zy.toFixed(1)+'px'); R.setProperty('--zs',zs.toFixed(3)); return true; }
- function inn(){ if(on||!en) return; const bd=document.getElementById('board'); if(!bd||bd.offsetParent===null) return; on=true;
+ /* 13/12: το τεταρτοκύκλιο μένει περικομμένο, στη θέση του τροχού, μέχρι να αλλάξει ο ήχος-στόχος */
+ function cropEcho(){ try{ const pp=P[turn]; if(!en||!pp||!pp.ord||phase==='over') return -1; return nextEcho(pp); }catch(e){ return -1; } }
+ function crop(){ const bd=document.getElementById('board'); const e=cropEcho(); if(!bd||bd.offsetParent===null||e<0){ uncrop(); return false; }
+   const g=qgeo(e); if(!g){ uncrop(); return false; }
+   const r=bare(bd,()=>bd.getBoundingClientRect()); if(!r.width) return false; const u=r.width/900, ox=r.width*.5, oy=r.height*.62;
+   /* χώρος: όλο το πλαίσιο του τροχού· στις μεγάλες οθόνες αφήνουμε τις κάρτες στα πλάγια */
+   const pb=(bd.parentElement||bd).getBoundingClientRect(), side=innerWidth>900, dt=document.querySelector('#v-game .dtop'), ms=document.getElementById('msg');
+   const top=dt&&dt.offsetParent?dt.getBoundingClientRect().bottom+4:r.top, bot=side&&ms&&ms.offsetParent?Math.max(r.bottom,ms.getBoundingClientRect().top-4):r.bottom;
+   const Tw=side?Math.min(pb.width,Math.max(r.width,pb.width-2*190)):pb.width, Th=Math.max(80,bot-top), Tcx=pb.left+pb.width/2, Tcy=top+Th/2;
+   const cs=Math.max(1,Math.min(Tw/(g.bw*u),Th/(g.bh*u))*.97);
+   const tx=Tcx-r.left-ox-(g.mx*u-ox)*cs, ty=Tcy-r.top-oy-(g.my*u-oy)*cs;
+   const R=document.documentElement.style; R.setProperty('--cx',tx.toFixed(1)+'px'); R.setProperty('--cy',ty.toFixed(1)+'px'); R.setProperty('--cs',cs.toFixed(3));
+   qwin(bd,e,g); cropOn=true; document.body.classList.add('qcrop'); return true; }
+ function uncrop(){ if(!cropOn&&!document.body.classList.contains('qcrop')) return; cropOn=false; document.body.classList.remove('qcrop'); if(!on) unwin(); }
+ let rzt=0; addEventListener('resize',()=>{ clearTimeout(rzt); rzt=setTimeout(()=>{ if(cropOn&&!on) crop(); },150); });
+ function inn(){ if(on||!en) return; const bd=document.getElementById('board'); if(!bd||bd.offsetParent===null) return; on=true; document.body.classList.remove('qcrop');
    const st0=bd.style.transform, an0=bd.style.animation; bd.style.animation='none'; bd.style.transform='none'; let r=bd.getBoundingClientRect(); try{ let big=null,bm=0; bd.querySelectorAll('circle').forEach(c=>{ const v=+c.getAttribute('r')||0; if(v>bm){bm=v;big=c;} }); if(big){ const q=big.getBoundingClientRect(); if(q.width>r.width*0.6) r={left:q.left-q.width*0.06,top:q.top-q.height*0.06,width:q.width*1.12,height:q.height*1.12}; } }catch(e){} bd.style.transform=st0; bd.style.animation=an0; const W=r.width, H=r.height, cx=r.left+W/2, cy=r.top+H/2, Z=Math.min(innerWidth*.92,innerHeight*.90)/Math.max(W,H); /* 11/12: κέντρο χωρίς την κλίση, περιθώριο για τα ονόματα των ήχων */
    const R=document.documentElement.style; R.setProperty('--zx',(innerWidth/2-cx).toFixed(1)+'px'); R.setProperty('--zy',(innerHeight/2-cy).toFixed(1)+'px'); R.setProperty('--zs',Math.max(1,Z).toFixed(3));
    try{ const zs=Math.max(1,Z); const mob=innerWidth<=700, ty=mob?Math.min(innerHeight/2,58+W*zs/2):innerHeight/2; let zx=innerWidth/2-cx, zy=ty-cy; const big=[...bd.querySelectorAll('circle')].sort((p,q)=>(+q.getAttribute('r'))-(+p.getAttribute('r')))[0];
@@ -1773,9 +1799,9 @@ const ZOOM=(function(){ let on=false, en=true; try{ en=localStorage.getItem('kyr
        R.setProperty('--zx',zx.toFixed(1)+'px'); R.setProperty('--zy',zy.toFixed(1)+'px'); } }catch(e){}
    try{ const pp=P[turn], ee=pp&&pp.ord?nextEcho(pp):-1; document.body.classList.toggle('quad',ee>=0&&quadVars(bd,ee)); }catch(x){}
    document.body.classList.remove('zoomout'); document.body.classList.add('zoom'); }
- function out(){ try{ const bd=document.getElementById('board'); const w=bd.querySelector('#qwin'); if(w) w.removeAttribute('mask'); document.body.classList.remove('quad'); }catch(e){} if(!on) return; on=false; document.body.classList.remove('zoom'); document.body.classList.add('zoomout'); setTimeout(()=>document.body.classList.remove('zoomout'),650); }
+ function out(){ try{ document.body.classList.remove('quad'); }catch(e){} if(!on) return; try{ if(!crop()) unwin(); }catch(e){} on=false; document.body.classList.remove('zoom'); document.body.classList.add('zoomout'); setTimeout(()=>document.body.classList.remove('zoomout'),650); }
  document.addEventListener('click',e=>{ if(on&&!e.target.closest('#board')&&!e.target.closest('.modal')) out(); });
- return {inn,out,get on(){return on}};
+ return {inn,out,crop,uncrop,get on(){return on},get cropping(){return cropOn}};
 })();
 
 /* τρόπος παιχνιδιού */
@@ -2239,5 +2265,42 @@ document.addEventListener('visibilitychange',req);['pointerdown','touchend','cli
    el.classList.toggle('on',show); if(h!==last){ el.innerHTML=h; last=h; } }
  setInterval(tick,400); tick(); })();</script>
 <style id="khgpillcss">.hgw .hgs{display:inline-grid;grid-template-columns:repeat(5,1fr);gap:2px;width:130px;height:10px;vertical-align:middle}.hgw .hgs i{display:block;border-radius:2px;background:rgba(0,0,0,.12);border:1px solid rgba(168,132,58,.5)}.hgw .hgs i.f{background:#c9a24a;border-color:#c9a24a}#hgpill{position:fixed;left:10px;top:10px;z-index:45;display:none;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(10,20,48,.88);border:1.5px solid #c9a24a;color:#f6ecd8;font:600 15px/1 Georgia,serif;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}#hgpill.on{display:flex}#hgpill .hgs{display:inline-grid;grid-template-columns:repeat(5,1fr);gap:3px;width:130px;height:12px}#hgpill .hgs i{display:block;border-radius:3px;background:rgba(255,255,255,.16);border:1px solid rgba(233,196,106,.45)}#hgpill .hgs i.f{background:#e9c46a;border-color:#e9c46a}#hgpill.low .hgs i.f{background:#e0573f;border-color:#e0573f}#hgpill.low{border-color:#e0573f;animation:hglow 1.2s ease-in-out infinite alternate}@keyframes hglow{to{box-shadow:0 0 14px rgba(224,87,63,.7)}}@media(max-width:700px){#hgpill{top:6px;left:6px;font-size:13px;padding:5px 10px}}</style>
+<style id="k1312ui">
+/* 13/12: ένα κουμπί για έναρξη και ρυθμίσεις */
+#lensfab,#fsfab,#setfab,#inffab,#newg,#modeb,a.kback{display:none!important}
+#menufab{position:fixed;top:12px;right:14px;z-index:46;font-size:22px!important;width:46px;height:46px;padding:0!important;border-radius:50%!important;background:rgba(10,20,48,.88)!important;color:#f6dc8e!important;border:1.5px solid #c9a24a!important;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#kmenu{position:fixed;top:66px;right:14px;z-index:47;display:none;flex-direction:column;gap:6px;padding:10px;border-radius:14px;background:rgba(10,20,48,.95);border:1.5px solid #c9a24a;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#kmenu.show{display:flex}
+#kmenu .btn{text-align:left;font-size:16px!important;padding:8px 14px!important;white-space:nowrap}
+body.zoom #menufab,body.zoom #kmenu{opacity:0;pointer-events:none}
+/* ο τίτλος κάτω από την κλεψύδρα */
+@media(max-width:1100px){body header{padding-top:52px!important}}
+/* καμία περιττή πληροφορία στις κάρτες */
+.pslot .player h3{margin:2px 0 0!important}
+/* το θυμιατό: μεγαλύτερο, πάντα σε κίνηση, με λίγο θυμίαμα */
+.pz{display:block!important;margin:0 auto}
+.pz svg.cens{width:150px!important;height:268px!important}
+.pz svg.cens .swing{animation:censw 3.4s ease-in-out infinite!important}
+.pz svg.cens.act .swing{animation-duration:2.4s!important}
+.pz svg.cens .smk{stroke-width:4.2!important;filter:blur(1.2px)}
+.pz svg.cens .smk.s0{animation-delay:0s}
+@media(max-width:900px){.pslot .pz{display:block!important}.pz svg.cens{width:74px!important;height:132px!important}.pslot h3{font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media (prefers-reduced-motion:reduce){.pz svg.cens .swing{animation:none!important}}
+/* η περικοπή του τροχού μένει σε όλη τη διαδρομή προς τον ήχο */
+body.qcrop:not(.zoom):not(.zoomout):not(.entering) #board{transform:translate(var(--cx),var(--cy)) scale(var(--cs))!important;transition:transform .9s cubic-bezier(.2,.8,.25,1)}
+body.qcrop.zoomout #board{animation:zcrop .7s ease-in-out both!important}
+@keyframes zcrop{from{transform:translate(var(--zx),var(--zy)) scale(var(--zs))}to{transform:translate(var(--cx),var(--cy)) scale(var(--cs))}}
+</style>
+<script id="k1312menu">(function(){ const b=document.getElementById('menufab'), m=document.getElementById('kmenu'); if(!b||!m) return;
+ const fs=m.querySelector('[data-k=fs]'), bk=m.querySelector('[data-k=back]');
+ const sync=()=>{ try{ fs.style.display=document.getElementById('fsfab')?'':'none'; }catch(e){}
+   try{ bk.style.display=matchMedia('(display-mode: standalone)').matches?'none':''; }catch(e){} };
+ const close=()=>{ m.classList.remove('show'); b.setAttribute('aria-expanded','false'); };
+ b.onclick=e=>{ e.stopPropagation(); sync(); const o=!m.classList.contains('show'); m.classList.toggle('show',o); b.setAttribute('aria-expanded',String(o)); };
+ document.addEventListener('click',e=>{ if(!e.target.closest('#kmenu')&&!e.target.closest('#menufab')) close(); });
+ m.onclick=e=>{ const k=e.target.closest('[data-k]'); if(!k) return; close(); const c=id=>{ const x=document.getElementById(id); if(x) x.click(); };
+   switch(k.dataset.k){ case 'start': try{ VOX.stop(); }catch(x){} try{ modeOpen(); }catch(x){} break; case 'set': c('setfab'); break; case 'inf': c('inffab'); break;
+     case 'fs': try{ FSV.toggle(); }catch(x){ c('fsfab'); } break; case 'back': { const a=document.querySelector('a.kback'); if(a) a.click(); } break; } };
+})();</script>
 </body>
 </html>
