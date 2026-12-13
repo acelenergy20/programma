@@ -632,7 +632,7 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 
 
 
-<script id="kyrver">(function(){var V="20261213222048";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<script id="kyrver">(function(){var V="20261213223633";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -2561,10 +2561,19 @@ const TILT=(function(){ const X=56*Math.PI/180; let act=false, lastRz=null;
   <rect x="18" y="96" width="10" height="9" rx="3.5" fill="#241a14"/><rect x="32" y="96" width="10" height="9" rx="3.5" fill="#241a14"/>
   <path d="M17,50 Q30,44 43,50 L48,97 Q30,103 12,97 Z" fill="url(#${g}r)" stroke="${d}" stroke-width="1.2"/>
   <path d="M30,50 L30,98" stroke="${d}" stroke-width="1" opacity=".45"/>
-  <rect x="8" y="53" width="10" height="30" rx="5" fill="url(#${g}r)" stroke="${d}" stroke-width="1" transform="rotate(10 13 53)"/>
-  <rect x="42" y="53" width="10" height="30" rx="5" fill="url(#${g}r)" stroke="${d}" stroke-width="1" transform="rotate(-10 47 53)"/>
-  <rect x="19" y="70" width="22" height="15" rx="2" fill="#7a1f1f" stroke="#3b0d0d" stroke-width="1"/><path d="M30,71 L30,84" stroke="#f6dc8e" stroke-width="1.2"/><path d="M22,77.5 L38,77.5" stroke="#f6dc8e" stroke-width=".8" opacity=".7"/>
-  <circle cx="17" cy="80" r="4.2" fill="url(#${g}s)"/><circle cx="43" cy="80" r="4.2" fill="url(#${g}s)"/>
+  <path d="M17,53 L11,70 L20,63" fill="none" stroke="${d}" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17,53 L11,70 L20,63" fill="none" stroke="${c}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M43,53 L49,70 L40,63" fill="none" stroke="${d}" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M43,53 L49,70 L40,63" fill="none" stroke="${l}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+  <g transform="rotate(-8 30 61)">
+   <path d="M30,58 L17.5,53.5 L17.5,67 L30,71.5 Z" fill="#7a1f1f" stroke="#3b0d0d" stroke-width="1" stroke-linejoin="round"/>
+   <path d="M30,58 L42.5,53.5 L42.5,67 L30,71.5 Z" fill="#5e1616" stroke="#3b0d0d" stroke-width="1" stroke-linejoin="round"/>
+   <path d="M30,58.6 L19.5,54.8 L19.5,66 L30,70" fill="#fbf3df" stroke="#c9b48a" stroke-width=".6"/>
+   <path d="M30,58.6 L40.5,54.8 L40.5,66 L30,70" fill="#efe3c6" stroke="#c9b48a" stroke-width=".6"/>
+   <path d="M21.5,58.5 L28,60.8 M21.5,61.5 L28,63.8 M32,60.8 L38.5,58.5 M32,63.8 L38.5,61.5" stroke="#8a6a3a" stroke-width=".7" opacity=".7"/>
+   <path d="M30,58 L30,71.5" stroke="#3b0d0d" stroke-width="1.4"/>
+   <path d="M17.5,53.5 L17.5,67 M42.5,53.5 L42.5,67" stroke="#f6dc8e" stroke-width=".9" opacity=".8"/></g>
+  <circle cx="19.5" cy="63" r="4.2" fill="url(#${g}s)"/><circle cx="40.5" cy="63" r="4.2" fill="url(#${g}s)"/>
   <rect x="26" y="42" width="8" height="8" rx="2" fill="url(#${g}s)"/>
   <circle cx="30" cy="27" r="16" fill="url(#${g}s)" stroke="#b07a55" stroke-width=".8"/>
   <path d="M14,26 Q14,9 30,9 Q46,9 46,26 Q44,18 38,16 Q30,21 20,17 Q15,20 14,26 Z" fill="url(#${g}h)"/>
