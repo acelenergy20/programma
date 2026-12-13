@@ -613,7 +613,8 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 
 
 
-<script id="kyrver">(function(){var V="20261213131806";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+
+<script id="kyrver">(function(){var V="20261213135909";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -968,7 +969,7 @@ function newGame(remoteN){
  const n=remoteN||(NET.on?Math.max(1,...NET.seats.map(x=>x.seat+1)):(window.SOLO?1+BOT.sel.length:+document.getElementById('np').value));
  if(NET.on&&remoteN==null) NET.send('new',{n});
  P=[...Array(n)].map((_,i)=>({label:'Ψάλτης '+(i+1),name:'',hg:25,pos:HUBID,w:new Set(),col:PCOL[i]})); if(window.SOLO&&!NET.on&&remoteN==null) BOT.seat(P);
- turn=0;phase='roll';reach.clear();render();try{ if(!window._boot) SND.start(); }catch(e){} { const m=`Αρχίζει ο ${nm(P[0])}. Η πρώτη ζαριά καθορίζει τον ήχο εκκίνησης.`; if(window._boot) document.getElementById('msg').textContent=m; else say(m); }; NET.applyNames();
+ turn=0;phase='roll';reach.clear();render();try{ if(!window._boot) SND.start(); }catch(e){} { const m=`Αρχίζει ${art(P[0])} ${nm(P[0])}. Η πρώτη ζαριά καθορίζει τον ήχο εκκίνησης.`; if(window._boot) document.getElementById('msg').textContent=m; else say(m); }; NET.applyNames();
 }
 // θυμιατό: 8 θέσεις = 8 ήχοι, με τη σειρά του τροχού: α΄ β΄ γ΄ δ΄ βαρύς πλ.β΄ πλ.α΄ πλ.δ΄ (11/12)
 const ORD=[0,1,2,3,7,6,5,4], ESH=['Α΄','Β΄','Γ΄','Δ΄','Πλ.Δ΄','Πλ.Α΄','Πλ.Β΄','Βαρύς'];
@@ -1013,7 +1014,9 @@ function miniWheel(p){ const S=slotsOf(p), pi=P.indexOf(p), act=pi===turn&&phase
   </g></svg>`; }
 function render(){ if(phase!=='move'&&window.DCARD) window.DCARD.hide(); try{ const rb=document.getElementById('roll'); if(rb){ const t=P[turn]&&!P[turn].ord?'Ρίξε για τον ήχο εκκίνησης':'Ρίξε τα ζάρια'; if(rb.textContent!==t) rb.textContent=t; } }catch(e){}
  const me=(()=>{ try{ return NET.on?NET.seat:P.findIndex(q=>q&&!q.bot); }catch(e){ return 0; } })();
- const box=(p,i)=>i===me?`<div class="player mine ${i===turn?'turn':''}" style="--pc:${p.col}" title="${safe(p.name||p.label)}"><div class="pz">${miniWheel(p)}</div></div>`:`<div class="player ${i===turn?'turn':''}" style="--pc:${p.col}"><h3 style="color:${p.col};font-weight:bold;margin:2px 0 4px">${p.name||p.label}</h3><div class="pz">${miniWheel(p)}</div></div>`;
+ const RK=(()=>{ const sc=q=>(q.w?q.w.size:0)*1000+(q.sc||0); if(P.length<2||!P.some(q=>sc(q)>0)) return []; return P.map(q=>1+P.filter(o=>sc(o)>sc(q)).length); })(), RW=['','Πρώτη θέση','Δεύτερη θέση','Τρίτη θέση','Τέταρτη θέση'];
+ const rk=i=>RK.length?`<div class="krank r${RK[i]}">${RW[RK[i]]}</div>`:'';
+ const box=(p,i)=>i===me?`<div class="player mine ${i===turn?'turn':''}" style="--pc:${p.col}" title="${safe(p.name||p.label)}">${rk(i)}<div class="pz">${miniWheel(p)}</div></div>`:`<div class="player ${i===turn?'turn':''}" style="--pc:${p.col}">${rk(i)}<h3 style="color:${p.col};font-weight:bold;margin:2px 0 4px">${p.name||p.label}</h3><div class="pz">${miniWheel(p)}</div></div>`;
  for(let i=0;i<4;i++){ const el=document.getElementById('ps'+i); el.innerHTML=P[i]?box(P[i],i):''; el.style.display=P[i]?'block':'none'; el.classList.toggle('mineslot',i===me); }
  
  document.querySelectorAll('#board .cell').forEach(el=>{const id=+el.dataset.id; const nd=nodes[id]; el.classList.toggle('need',isTarget(P[turn],nd));el.classList.toggle('reach',reach.has(id));el.classList.toggle('rb',reachB.has(id));el.classList.toggle('rr',!reachB.has(id)&&reachR.has(id));});
@@ -1220,14 +1223,19 @@ const ADAPT=(function(){
 })();
 function safe(v){ return String(v==null?'':v).replace(/[<>"'&`\\]/g,'').slice(0,40); }
 function nm(p){ return p.name? safe(p.name) : p.label; }
+/* 13/12: άρθρο κατά το γένος του ονόματος (ο Κωνσταντίνος, ο Μανώλης, η Ελένη) */
+function fem(p){ const w=String(nm(p)).trim().split(/\s+/)[0].toLowerCase(); return /[αάηήωώ]$/.test(w)||/(ού|ώ|ί|ι)$/.test(w)&&!/ς$/.test(w); }
+function art(p){ return fem(p)?'η':'ο'; } function Art(p){ return fem(p)?'Η':'Ο'; } function tou(p){ return fem(p)?'της':'του'; }
 /* 11/12: κλητική όταν το παιχνίδι απευθύνεται στον παίκτη (Κωνσταντίνε, Ψάλτη 1, Βαστακτή, Κανονάρχη) */
 function vocW(w){ if(!/[α-ωάέήίόύώϊϋΐΰ]$/i.test(w.replace(/ς$/,'σ'))&&!/ς$/.test(w)) return w;
  const low=w.toLowerCase(); const acc=/[άέήίόύώ]/;
  const syl=x=>{ const t=x.toLowerCase().replace(/(αι|ει|οι|ου|αυ|ευ|υι)(?![̈ϊϋ])/g,'A').replace(/[ιυ](?=[αεηιουωάέήίόύώ])/g,''); return (t.match(/[αεηιουωάέήίόύώϊϋΐΰA]/g)||[]).length; };
+ if(/^(πρώτ|τρίτ|έκτ|όγδο)ος$/.test(low)) return w.slice(0,-2)+'ε';
  if(/ος$/.test(low)||/ός$/.test(low)){ if(/ός$/.test(low)) return w.slice(0,-2)+'έ'; return syl(w)<=2? w.slice(0,-1).replace(/ο$/,'ο') : w.slice(0,-2)+'ε'; }
  if(/(ης|ής|ας|άς|ες|ές|ους|ούς)$/.test(low)) return w.slice(0,-1);
  return w; }
-function voc(p){ const base=p.name? safe(p.name) : p.label; return base.split(/(\s+)/).map(x=>/^[Ͱ-Ͽἀ-῿]+$/.test(x)?vocW(x):x).join(''); }
+const ORDV={'Α΄':'Πρώτε','Β΄':'Δεύτερε','Γ΄':'Τρίτε','Δ΄':'Τέταρτε'};
+function voc(p){ const base=(p.name? safe(p.name) : p.label).replace(/^([ΑΒΓΔ]΄)(?=\s)/,m=>ORDV[m]||m); return base.split(/(\s+)/).map(x=>/^[Ͱ-Ͽἀ-῿]+$/.test(x)?vocW(x):x).join(''); }
 /* ---------- φωνὴ τῆς Διδαχῆς: ἀνάγνωση καὶ καθοδήγηση (Web Speech) ---------- */
 const VOX=(function(){ let on=true, v=null; const ss=window.speechSynthesis;
  function pick(){ if(!ss) return; const vs=ss.getVoices(); v=vs.find(x=>/^el/i.test(x.lang)&&/female|Athina|Melina|Google/i.test(x.name))||vs.find(x=>/^el/i.test(x.lang))||null; }
@@ -1452,7 +1460,7 @@ const NET=(function(){
  let ws=null, pingT=0; const st={on:false,seat:-1,code:'',seats:[],applying:false,myName:''};
  function snap(){ return {n:P.length,turn,P:P.map(p=>({pos:p.pos,w:[...p.w],name:p.name,ord:p.ord||null}))}; }
  function send(e,d){ if(!st.on||st.applying||!ws||ws.readyState!==1) return; try{ ws.send(JSON.stringify({t:'ev',e,d,snap:snap()})); }catch(x){} }
- function applySnap(sn){ if(!sn||!sn.P) return; st.applying=true; try{ newGame(sn.n); sn.P.forEach((q,i)=>{ if(P[i]){ P[i].pos=q.pos; P[i].w=new Set(q.w); P[i].name=safe(q.name); if(q.ord) P[i].ord=q.ord; } }); turn=sn.turn||0; phase='roll'; reach.clear(); render(); say(`Συνδέθηκες. Σειρά έχει ο ${nm(P[turn])}.`); } finally{ st.applying=false; } }
+ function applySnap(sn){ if(!sn||!sn.P) return; st.applying=true; try{ newGame(sn.n); sn.P.forEach((q,i)=>{ if(P[i]){ P[i].pos=q.pos; P[i].w=new Set(q.w); P[i].name=safe(q.name); if(q.ord) P[i].ord=q.ord; } }); turn=sn.turn||0; phase='roll'; reach.clear(); render(); say(`Συνδέθηκες. Σειρά έχει ${art(P[turn])} ${nm(P[turn])}.`); } finally{ st.applying=false; } }
  function onEv(m){ st.applying=true; try{ const d=m.d||{};
    if(m.e==='new') newGame(d.n);
    else if(m.e==='roll') remoteRoll(d.b,d.r);
@@ -1640,8 +1648,8 @@ const TROP=(function(){ let busy=false, endT=0, poll=0, fin=null;
 function resolve(ok,cat,kind){
  const p=P[turn];
  try{ const mine=!p.bot&&(NET.on?turn===NET.seat:true); if(mine){ try{ ACCT.ans(ok,cat,(NET.on||turn===0)?(window._qd||1):0); }catch(e){} if(!ok){ HG.hit(p); render(); } } }catch(e){}
- if(kind==='final'&&ok){ SND.win(); sayQ(`«Άξιος!» Ο ${nm(p)} συμπλήρωσε την Οκτώηχο και το θυμίαμά του ανέβηκε στη μνήμη του Αγίου Κυρίλλου. Πρωτοψάλτης της παρτίδας!`); phase='over'; render(); return; }
- if(ok){ let got=null; if(kind==='wedge') got=addEcho(p,curEcho,cat); SND.okSoft();
+ if(kind==='final'&&ok){ SND.win(); sayQ(`«Άξιος!» ${Art(p)} ${nm(p)} συμπλήρωσε την Οκτώηχο και το θυμίαμά ${tou(p)} ανέβηκε στη μνήμη του Αγίου Κυρίλλου. Πρωτοψάλτης της παρτίδας!`); phase='over'; render(); return; }
+ if(ok){ p.sc=(p.sc||0)+1; let got=null; if(kind==='wedge') got=addEcho(p,curEcho,cat); SND.okSoft();
    if(kind==='wedge'&&got){ const e0=curEcho; phase='music'; sayQ(`«Άξιος!» ${ECHOI[e0]}: ένας κόκκος θυμιάματος στο θυμιατό σου. Ακούμε το τροπάριο του ήχου.`);
      const pz=document.querySelector('#ps'+turn+' .pz'); const trop=()=>VOX.whenIdle(()=>TROP.play(e0,()=>{ if(phase!=='music') return; phase='roll'; render(); sayQ(`${nextEcho(p)<0?'Η Οκτώηχος συμπληρώθηκε· πήγαινε στο Ίσον. ':'Επόμενος στόχος: '+ECHOI[nextEcho(p)]+'. '}${ad(p,'ξαναρίχνεις.')}`); }),250,20000);
      const card=document.getElementById('ps'+turn), vis=el=>{ if(!el) return null; const r=el.getBoundingClientRect(); return r.width>8&&r.height>8?r:null; };
@@ -1652,7 +1660,7 @@ function resolve(ok,cat,kind){
        FX.zoom(null,{node:nd,rect,hold:2400,label:ECHOI[e0],mid:c=>{ c.innerHTML=fxIds(miniWheel(p)); fitSv(c); }}).then(()=>{ render(); trop(); }); } else { render(); trop(); } return; }
    sayQ(`«Άξιος!» ${ad(p,'ξαναρίχνεις.')}`); phase='roll'; }
  else if(P.length===1){ SND.no(); phase='roll'; sayQ('Δεν πειράζει· έμαθες κάτι καινούργιο. Ρίξε ξανά τα ζάρια.'); }
- else { SND.no(); turn=nextTurn(); phase='roll'; setTimeout(()=>SND.sig(turn,.8),700); sayQ(`Ο λόγος περνά στον άλλο χορό· σειρά έχει ο ${nm(P[turn])}.${P[turn].ord?'':' Με την πρώτη του ζαριά βρίσκει τον ήχο εκκίνησης.'}`); }
+ else { SND.no(); turn=nextTurn(); phase='roll'; setTimeout(()=>SND.sig(turn,.8),700); sayQ(`Ο λόγος περνά στον άλλο χορό· σειρά έχει ${art(P[turn])} ${nm(P[turn])}.${P[turn].ord?'':' Με την πρώτη '+tou(P[turn])+' ζαριά βρίσκει τον ήχο εκκίνησης.'}`); }
  render();
 }
 document.getElementById('newg').onclick=()=>newGame();
@@ -2355,6 +2363,14 @@ body.dmove.dauto .dtop{visibility:visible}
 body.dmove.dauto .dtop #roll{visibility:hidden;pointer-events:none}
 body.dmove.dauto .dtop .dicebox{animation:sfade .4s both}
 body.dmove.dauto .dtop .scene{cursor:default}
+</style>
+<style id="k1312f">
+.krank{display:inline-block;margin:0 auto 4px;padding:2px 10px;border-radius:999px;font:700 12px Georgia,serif;letter-spacing:.02em;white-space:nowrap;background:#5b6474;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.krank.r1{background:linear-gradient(180deg,#f6dc8e,#c9a24a);color:#3b2a08}
+.krank.r2{background:linear-gradient(180deg,#eef0f4,#aab1bc);color:#2a2f38}
+.krank.r3{background:linear-gradient(180deg,#e7b48a,#a86a3a);color:#2e1a08}
+.player.mine .krank{font-size:14px;padding:3px 14px}
+@media(max-width:900px){.krank{font-size:10px;padding:1px 6px}.player.mine .krank{font-size:12px}}
 </style>
 </body>
 </html>
