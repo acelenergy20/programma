@@ -587,7 +587,19 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 
 
 
-<script id="kyrver">(function(){var V="20261213084211";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+
+
+
+
+
+
+
+
+
+
+
+
+<script id="kyrver">(function(){var V="20261213090507";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -942,7 +954,7 @@ function newGame(remoteN){
  const n=remoteN||(NET.on?Math.max(1,...NET.seats.map(x=>x.seat+1)):(window.SOLO?1+BOT.sel.length:+document.getElementById('np').value));
  if(NET.on&&remoteN==null) NET.send('new',{n});
  P=[...Array(n)].map((_,i)=>({label:'Ψάλτης '+(i+1),name:'',hg:25,pos:HUBID,w:new Set(),col:PCOL[i]})); if(window.SOLO&&!NET.on&&remoteN==null) BOT.seat(P);
- turn=0;phase='roll';reach.clear();render();try{ if(!window._boot) SND.start(); }catch(e){} { const m=`Αρχίζει ο ${nm(P[0])}.`; if(window._boot) document.getElementById('msg').textContent=m; else say(m); }; NET.applyNames();
+ turn=0;phase='roll';reach.clear();render();try{ if(!window._boot) SND.start(); }catch(e){} { const m=`Αρχίζει ο ${nm(P[0])}. Η πρώτη ζαριά καθορίζει τον ήχο εκκίνησης.`; if(window._boot) document.getElementById('msg').textContent=m; else say(m); }; NET.applyNames();
 }
 // θυμιατό: 8 θέσεις = 8 ήχοι, με τη σειρά του τροχού: α΄ β΄ γ΄ δ΄ βαρύς πλ.β΄ πλ.α΄ πλ.δ΄ (11/12)
 const ORD=[0,1,2,3,7,6,5,4], ESH=['Α΄','Β΄','Γ΄','Δ΄','Πλ.Δ΄','Πλ.Α΄','Πλ.Β΄','Βαρύς'];
@@ -985,7 +997,7 @@ function miniWheel(p){ const S=slotsOf(p), pi=P.indexOf(p), act=pi===turn&&phase
    <path d="M52,183 L54,194 L66,194 L68,183Z" fill="url(#${u}gd)" stroke="#5c420c" stroke-width=".6"/>
    <ellipse cx="60" cy="199" rx="20" ry="6" fill="url(#${u}gd)" stroke="#5c420c" stroke-width=".7"/>
   </g></svg>`; }
-function render(){ if(phase!=='move'&&window.DCARD) window.DCARD.hide();
+function render(){ if(phase!=='move'&&window.DCARD) window.DCARD.hide(); try{ const rb=document.getElementById('roll'); if(rb){ const t=P[turn]&&!P[turn].ord?'Ρίξε για τον ήχο εκκίνησης':'Ρίξε τα ζάρια'; if(rb.textContent!==t) rb.textContent=t; } }catch(e){}
  const box=(p,i)=>`<div class="player ${i===turn?'turn':''}" style="--pc:${p.col}"><h3 style="color:${p.col};font-weight:bold;margin:2px 0 4px">${p.label}</h3><input class="pname" value="${safe(p.name)}" placeholder="${p.bot?p.bot.e+' '+p.bot.t:'όνομα'}" ${(NET.on&&i!==NET.seat)||p.bot?'readonly':''} onchange="P[${i}].name=safe(this.value.trim());NET.send('name',{i:${i},v:P[${i}].name});render()" style="color:${p.col}"><div class="instr">${INSTR[i]}</div><div class="pz">${miniWheel(p)}</div><div style="font-size:13px;color:#6b5f55">θυμιατό · ${p.w.size}/8</div>${p.bot||typeof HG==='undefined'?'':HG.html(p)}<div class="ptgt" style="font-size:13px;font-weight:bold;color:#7a1f1f">${!p.ord?'Πρώτη ζαριά: ο ήχος εκκίνησης':nextEcho(p)<0?'Στόχος: το Ίσον':'Στόχος: '+ECHOI[nextEcho(p)]}</div></div>`;
  for(let i=0;i<4;i++){ const el=document.getElementById('ps'+i); el.innerHTML=P[i]?box(P[i],i):''; el.style.display=P[i]?'block':'none'; }
  
@@ -1511,7 +1523,7 @@ document.getElementById('qix').onclick=()=>document.getElementById('qinfo').clas
 document.getElementById('qinfo').onclick=e=>{ e.stopPropagation(); if(e.target.id==='qinfo') e.currentTarget.classList.remove('show'); };
 (function(){ const d=new Date(), m=d.getMonth()+1, dd=d.getDate(); if((m===11&&dd>=26)||m===12||(m===1&&dd<=7)) document.body.classList.add('xmas-on'); })();
 /* 13/12: η πρώτη ζαριά διαλέγει τον ήχο εκκίνησης· ό,τι συμβαίνει μεγαλώνει σε όλη τη σελίδα και επιστρέφει στη θέση του */
-const ECHACC=['τον πρώτο ήχο','τον δεύτερο ήχο','τον τρίτο ήχο','τον τέταρτο ήχο','τον πλάγιο του τετάρτου ήχου','τον πλάγιο του πρώτου ήχου','τον πλάγιο του δευτέρου ήχου','τον βαρύ ήχο'];
+const ECHACC=['τον πρώτο ήχο','τον δεύτερο ήχο','τον τρίτο ήχο','τον τέταρτο ήχο','τον πλάγιο του τετάρτου ήχο','τον πλάγιο του πρώτου ήχο','τον πλάγιο του δευτέρου ήχο','τον βαρύ ήχο'];
 /* 13/12: η προσφώνηση με το όνομα μόνο όταν αλλάζει ο ψάλτης ή έχει περάσει ώρα· όχι σε κάθε φράση */
 let _adr={i:-1,t:0};
 function ad(p,rest){ const i=P.indexOf(p), now=Date.now(); const same=i===_adr.i&&now-_adr.t<180000; _adr={i,t:now}; return same?rest.charAt(0).toUpperCase()+rest.slice(1):voc(p)+', '+rest; }
@@ -1541,11 +1553,12 @@ const FX=(function(){
 })();
 window.FX=FX;
 function startPick(b,r){ const p=P[turn]; if(!p||p.ord) return false;
- if(b===r){ phase='roll'; render(); say(ad(p,'ίδια ζαριά. Ξαναρίξε για να βρεις τον ήχο εκκίνησης.')); return true; }
+ if(b===r){ phase='roll'; render(); say(ad(p,'το μπλε και το κόκκινο έφεραν τον ίδιο αριθμό. Η πρώτη ζαριά καθορίζει τον ήχο από τον οποίο ξεκινάς: αν μεγαλύτερο φέρει το μπλε, κύριο ήχο· αν το κόκκινο, πλάγιο. Ξαναρίξε.')); return true; }
  const e=b>r?[0,1,2,3][(b-1)%4]:[5,6,7,4][(r-1)%4], i=ORD.indexOf(e); p.ord=ORD.slice(i).concat(ORD.slice(0,i));
  phase='music'; render();
  say(`${b>r?'Μεγαλύτερο το μπλε: κύριος ήχος.':'Μεγαλύτερο το κόκκινο: πλάγιος ήχος.'} ${ad(p,'ξεκινάς από '+ECHACC[e]+'.')}`);
- const fin=()=>{ if(phase!=='music') return; phase='roll'; render(); sayQ('Ρίξε τα ζάρια για να κινηθείς προς '+ECHACC[e]+'.'); };
+ const fin=()=>{ if(phase!=='music') return; let ok=false; const go=()=>{ if(ok) return; ok=true; try{ ZOOM.out(); }catch(x){} if(phase!=='music') return; phase='roll'; render(); sayQ('Ρίξε τα ζάρια για να κινηθείς προς '+ECHACC[e]+'.'); };
+   try{ ZOOM.inn(); }catch(x){} setTimeout(go,ZOOM.on?3000:0); };
  try{ FX.echo(e).then(fin); }catch(x){ fin(); }
  return true; }
 function doRoll(){
@@ -1621,7 +1634,7 @@ function resolve(ok,cat,kind){
        FX.zoom(null,{node:nd,rect,hold:2400,label:ECHOI[e0],mid:c=>{ c.innerHTML=fxIds(miniWheel(p)); fitSv(c); }}).then(()=>{ render(); trop(); }); } else { render(); trop(); } return; }
    sayQ(`«Άξιος!» ${ad(p,'ξαναρίχνεις.')}`); phase='roll'; }
  else if(P.length===1){ SND.no(); phase='roll'; sayQ('Δεν πειράζει· έμαθες κάτι καινούργιο. Ρίξε ξανά τα ζάρια.'); }
- else { SND.no(); turn=nextTurn(); phase='roll'; setTimeout(()=>SND.sig(turn,.8),700); sayQ(`Ο λόγος περνά στον άλλο χορό· σειρά έχει ο ${nm(P[turn])}.`); }
+ else { SND.no(); turn=nextTurn(); phase='roll'; setTimeout(()=>SND.sig(turn,.8),700); sayQ(`Ο λόγος περνά στον άλλο χορό· σειρά έχει ο ${nm(P[turn])}.${P[turn].ord?'':' Με την πρώτη του ζαριά βρίσκει τον ήχο εκκίνησης.'}`); }
  render();
 }
 document.getElementById('newg').onclick=()=>newGame();
@@ -1697,11 +1710,11 @@ function introShow(i){ islide=Math.max(0,Math.min(SLIDES.length-1,i));
  const t=slideText(islide); if(t){ if(!VOX.on){ return; } const ps=VOX.pieces(VOX.clean(t)); const tot=ps.reduce((n,x)=>n+x.length,0)||1; let acc=[0]; ps.forEach((x,k)=>acc.push(acc[k]+x.length));
    VOX.speakSeq(ps,{ onStart:(k)=>{ try{ const b=document.querySelector('#intro .ibox'); const mx=b.scrollHeight-b.clientHeight; if(mx>8){ const f=Math.max(0,(acc[k]/tot)-0.12); b.scrollTo({top:Math.round(mx*Math.min(1,f*1.15)),behavior:'smooth'}); } }catch(e){} } }); } }
 function slideText(i){ const sl=document.querySelectorAll('#islides .slide')[i]; if(!sl) return ''; const c=sl.cloneNode(true); c.querySelectorAll('button').forEach(b=>b.remove()); c.querySelectorAll('h2,h4,li,p').forEach(e=>e.append('. ')); return c.textContent.replace(/\s+/g,' ').replace(/(\.\s*){2,}/g,'. '); }
-function guideText(solo,name){ return `Πάτα «Ρίξε τα ζάρια». Το μπλε ζάρι σε ανεβάζει, το κόκκινο σε κατεβάζει. Ο τροχός μεγαλώνει και τα βελάκια δείχνουν πού μπορείς να πας. Διάλεξε θέση και απάντησε στην ερώτηση. ${solo?'Παίζεις μόνος, για εξάσκηση· με κάθε απάντηση μαθαίνεις κάτι.':'Σωστή απάντηση: ξαναρίχνεις. Λάθος: ο λόγος περνά στον άλλο χορό.'} Αρχίζει ο ${name}.`; }
+function guideText(solo,name){ return `Η πρώτη ζαριά καθορίζει τον ήχο από τον οποίο ξεκινάς: αν το μπλε φέρει μεγαλύτερο αριθμό, ξεκινάς από κύριο ήχο· αν το κόκκινο, από πλάγιο. Μετά, το μπλε ζάρι σε ανεβάζει και το κόκκινο σε κατεβάζει· τα βελάκια δείχνουν πού μπορείς να πας. Διάλεξε θέση και απάντησε στην ερώτηση. ${solo?'Παίζεις μόνος, για εξάσκηση, και με κάθε απάντηση μαθαίνεις κάτι.':'Αν απαντήσεις σωστά, ξαναρίχνεις· αν κάνεις λάθος, ο λόγος περνά στον άλλο χορό.'} Αρχίζει ο ${name}. Πάτα «Ρίξε τα ζάρια» για να βρεις τον ήχο εκκίνησης.`; }
 function guide(){ VOX.speak(guideText(P.length===1,nm(P[turn]))); }
 function guideNet(){ setTimeout(guide,400); }
 function modeOpen(){ const m=document.getElementById('modebox'); m.classList.add('show'); try{mStep(0)}catch(e){} try{autoLevel()}catch(e){} try{ document.getElementById('modename').value=localStorage.getItem('kyr-name')||''; }catch(e){}
-  VOX.speak('Καλώς ήρθες! Γράψε το όνομά σου. Αν έχεις λογαριασμό, συνδέσου· αλλιώς φτιάξε νέο, για να μαζεύεις πόντους και να μπεις στον Πίνακα τιμής. Μπορείς να παίξεις και χωρίς λογαριασμό. Πάτα Επόμενο.'); }
+  VOX.speak('Καλωσόρισες! Γράψε το όνομά σου. Αν έχεις λογαριασμό, συνδέσου· αλλιώς φτιάξε νέο, για να μαζεύεις πόντους και να μπεις στον Πίνακα τιμής. Μπορείς να παίξεις και χωρίς λογαριασμό. Πάτα Επόμενο.'); }
 function introClose(){ const was=!document.getElementById('intro').classList.contains('hide'); document.getElementById('intro').classList.add('hide'); YTP.stop(); AUD.stop('ymnos'); VOX.stop(); if(window._fromSplash){ window._fromSplash=false; modeOpen(); try{ CONSENT.ask(); }catch(e){} return; } if(was) guide(); }
 function introOpen(){ imusic=false; document.getElementById('intro').classList.remove('hide');
  document.querySelectorAll('#islides .slide').forEach((d,k)=>d.classList.toggle('on',k===0)); islide=0;
@@ -1727,14 +1740,31 @@ drawBoard(); window._boot=1; window.SOLO=!NET.hasLink(); newGame(); window._boot
 const ZOOM=(function(){ let on=false, en=true; try{ en=localStorage.getItem('kyr-zoom')!=='0'; }catch(e){}
  const zb=document.getElementById('zoomb'); const lab=()=>zb.textContent=en?'🔍 Ναι':'🔍 Όχι'; lab();
  zb.onclick=()=>{ en=!en; try{localStorage.setItem('kyr-zoom',en?'1':'0')}catch(e){} lab(); if(!en) out(); };
+/* 13/12: μετά τον ήχο εκκίνησης ο τροχός πλησιάζει στο τεταρτοκύκλιο του ήχου-στόχου */
+ function quadVars(bd,e){ const n=nodes.find(x=>x.wedge&&x.echo===e); if(!n) return false;
+   const a=Math.atan2(n.y-CY,n.x-CX), Rq=R2+58; const OF=72, AX=CX-OF*Math.SQRT2*Math.cos(a), AY=CY-OF*Math.SQRT2*Math.sin(a);
+   const edge=s=>{ const t=a+s*Math.PI/4, nx=-s*Math.sin(t), ny=s*Math.cos(t); return [CX+OF*nx+Rq*Math.cos(t), CY+OF*ny+Rq*Math.sin(t)]; };
+   const P1=edge(-1), P2=edge(1), RA=Math.hypot(P1[0]-CX,P1[1]-CY), SA=Math.atan2(P2[1]-CY,P2[0]-CX)-a;
+   const xs=[AX,P1[0],P2[0]],ys=[AY,P1[1],P2[1]]; for(let k=-4;k<=4;k++){ const t=a+k*Math.PI/16; xs.push(CX+RA*Math.cos(t)); ys.push(CY+RA*Math.sin(t)); }
+   const x0=Math.min(...xs)-14,x1=Math.max(...xs)+14,y0=Math.min(...ys)-14,y1=Math.max(...ys)+14, bw=x1-x0, bh=y1-y0, mx=(x0+x1)/2, my=(y0+y1)/2;
+   const a0=bd.style.animation,t0=bd.style.transform; bd.style.animation='none'; bd.style.transform='none'; const r=bd.getBoundingClientRect(), u=r.width/900;
+   const zs=Math.max(1,Math.min(innerWidth*.94/(bw*u),innerHeight*.86/(bh*u))); const mob=innerWidth<=700, gy=mob?Math.min(innerHeight/2,58+bh*u*zs/2):innerHeight/2;
+   const mk=document.createElementNS('http://www.w3.org/2000/svg','circle'); mk.setAttribute('cx',mx); mk.setAttribute('cy',my); mk.setAttribute('r','1'); mk.setAttribute('fill','none'); bd.appendChild(mk);
+   let zx=0,zy=0; for(let it=0;it<3;it++){ bd.style.transform=`translate(${zx}px,${zy}px) rotateX(0) rotate(0) scale(${zs})`; const q=mk.getBoundingClientRect(); zx+=innerWidth/2-(q.left+q.width/2); zy+=gy-(q.top+q.height/2); }
+   mk.remove(); bd.style.transform=t0; bd.style.animation=a0;
+   try{ const old=bd.querySelector('#qmask'); if(old) old.remove(); const sec=`M${AX.toFixed(1)} ${AY.toFixed(1)}L${P1[0].toFixed(1)} ${P1[1].toFixed(1)}A${RA.toFixed(1)} ${RA.toFixed(1)} 0 0 1 ${P2[0].toFixed(1)} ${P2[1].toFixed(1)}Z`;
+     const g=document.createElementNS('http://www.w3.org/2000/svg','g'); g.setAttribute('id','qmask'); g.setAttribute('pointer-events','none');
+     g.innerHTML=`<path d="M-3000 -3000H3900V3900H-3000Z ${sec}" fill="#050a18" fill-opacity=".97" fill-rule="evenodd"/><path d="${sec}" fill="none" stroke="#d9b45a" stroke-width="2.5" stroke-opacity=".75"/>`; bd.appendChild(g); }catch(x){}
+   const R=document.documentElement.style; R.setProperty('--zx',zx.toFixed(1)+'px'); R.setProperty('--zy',zy.toFixed(1)+'px'); R.setProperty('--zs',zs.toFixed(3)); return true; }
  function inn(){ if(on||!en) return; const bd=document.getElementById('board'); if(!bd||bd.offsetParent===null) return; on=true;
    const st0=bd.style.transform, an0=bd.style.animation; bd.style.animation='none'; bd.style.transform='none'; let r=bd.getBoundingClientRect(); try{ let big=null,bm=0; bd.querySelectorAll('circle').forEach(c=>{ const v=+c.getAttribute('r')||0; if(v>bm){bm=v;big=c;} }); if(big){ const q=big.getBoundingClientRect(); if(q.width>r.width*0.6) r={left:q.left-q.width*0.06,top:q.top-q.height*0.06,width:q.width*1.12,height:q.height*1.12}; } }catch(e){} bd.style.transform=st0; bd.style.animation=an0; const W=r.width, H=r.height, cx=r.left+W/2, cy=r.top+H/2, Z=Math.min(innerWidth*.92,innerHeight*.90)/Math.max(W,H); /* 11/12: κέντρο χωρίς την κλίση, περιθώριο για τα ονόματα των ήχων */
    const R=document.documentElement.style; R.setProperty('--zx',(innerWidth/2-cx).toFixed(1)+'px'); R.setProperty('--zy',(innerHeight/2-cy).toFixed(1)+'px'); R.setProperty('--zs',Math.max(1,Z).toFixed(3));
    try{ const zs=Math.max(1,Z); const mob=innerWidth<=700, ty=mob?Math.min(innerHeight/2,58+W*zs/2):innerHeight/2; let zx=innerWidth/2-cx, zy=ty-cy; const big=[...bd.querySelectorAll('circle')].sort((p,q)=>(+q.getAttribute('r'))-(+p.getAttribute('r')))[0];
      if(big){ const a0=bd.style.animation, t0=bd.style.transform; bd.style.animation='none'; for(let it=0;it<2;it++){ bd.style.transform=`translate(${zx}px,${zy}px) rotateX(0) rotate(0) scale(${zs})`; const q=big.getBoundingClientRect(); zx+=innerWidth/2-(q.left+q.width/2); zy+=ty-(q.top+q.height/2); } bd.style.transform=t0; bd.style.animation=a0;
        R.setProperty('--zx',zx.toFixed(1)+'px'); R.setProperty('--zy',zy.toFixed(1)+'px'); } }catch(e){}
+   try{ const pp=P[turn], ee=pp&&pp.ord?nextEcho(pp):-1; if(ee>=0) quadVars(bd,ee); }catch(x){}
    document.body.classList.remove('zoomout'); document.body.classList.add('zoom'); }
- function out(){ if(!on) return; on=false; document.body.classList.remove('zoom'); document.body.classList.add('zoomout'); setTimeout(()=>document.body.classList.remove('zoomout'),650); }
+ function out(){ try{ const m=document.querySelector('#board #qmask'); if(m) m.remove(); }catch(e){} if(!on) return; on=false; document.body.classList.remove('zoom'); document.body.classList.add('zoomout'); setTimeout(()=>document.body.classList.remove('zoomout'),650); }
  document.addEventListener('click',e=>{ if(on&&!e.target.closest('#board')&&!e.target.closest('.modal')) out(); });
  return {inn,out,get on(){return on}};
 })();
@@ -1907,9 +1937,9 @@ const Tray=(function(){
      world.step(1/60); world.step(1/60);
      dice.forEach(d=>{d.m.position.copy(d.b.position); d.m.quaternion.copy(d.b.quaternion);});
      ren.render(scene,cam);
-     const calm=dice.every(d=>d.b.velocity.norm()<.08&&d.b.angularVelocity.norm()<.08&&d.b.position.y<.95);
+     const calm=dice.every(d=>d.b.velocity.norm()<.08&&d.b.angularVelocity.norm()<.08); /* 13/12: ζάρι ακουμπισμένο λοξά στον τοίχο: ισιώνει αμέσως, χωρίς αναμονή */
      still=calm?still+1:0;
-     if(still>12||performance.now()-t0>7000){ const r=[top(dice[0].b),top(dice[1].b)];
+     if(still>10||performance.now()-t0>4500){ const r=[top(dice[0].b),top(dice[1].b)];
         settle(()=>setTimeout(()=>{ box.classList.remove('big'); setTimeout(()=>{ box.classList.remove('show'); res(r); },650); },1000)); return; }
      raf=requestAnimationFrame(loop);
    })();
