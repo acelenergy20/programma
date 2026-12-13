@@ -624,7 +624,8 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 
 
 
-<script id="kyrver">(function(){var V="20261213204107";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+
+<script id="kyrver">(function(){var V="20261213204504";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -2420,6 +2421,7 @@ body.dmove.dauto .dtop .scene{cursor:default}
 @keyframes qfnudge{0%,100%{transform:translate(0,0)}50%{transform:translate(-7px,-7px)}}
 @keyframes qftap{0%{transform:scale(1)}40%{transform:scale(.86) translate(-2px,-3px)}100%{transform:scale(1)}}
 #opts button.aim{outline:3px solid #c9a24a;outline-offset:2px;box-shadow:0 0 0 6px rgba(201,162,74,.25),0 6px 16px rgba(0,0,0,.18)!important;transform:scale(1.02)}
+#opts button.pick{background:#f2c230!important;border-color:#b8892e!important;color:#2a1f05!important;-webkit-text-fill-color:#2a1f05;font-weight:bold;box-shadow:0 0 0 4px rgba(242,194,48,.4)!important;transition:background .2s}
 #opts.done .qfinger{display:none}
 @media (prefers-reduced-motion:reduce){#opts .qfinger.idle svg{animation:none}}
 </style>
@@ -2436,9 +2438,9 @@ const QF=(function(){
    const aimAt=i=>{ bs.forEach((b,k)=>b.classList.toggle('aim',k===i)); };
    const snap=i=>{ const r=rel(bs[i]); put(r.l+r.w-Math.min(46,r.w*.18), r.t+r.h*.55); };
    const select=i=>{ sel=i; aimAt(i); snap(i); f.classList.remove('idle'); };
-   let gone=false; const fire=()=>{ if(sel<0||gone) return; gone=true; f.classList.remove('tap'); void f.offsetWidth; f.classList.add('tap'); const b=bs[sel]; b.classList.add('kwait'); setTimeout(()=>{ const go=()=>{ b.classList.remove('kwait'); if(b._qf) b._qf.call(b,{isTrusted:false},false); }; try{ VOX.stop(); }catch(e){} go(); },140); };
+   let gone=false; const fire=()=>{ if(sel<0||gone) return; gone=true; f.classList.remove('tap'); void f.offsetWidth; f.classList.add('tap'); const b=bs[sel]; b.classList.remove('aim'); b.classList.add('pick'); try{ VOX.stop(); }catch(e){} setTimeout(()=>{ b.classList.remove('pick'); if(b._qf) b._qf.call(b,{isTrusted:false},false); },850); };
    const tapAt=i=>{ if(i===sel){ fire(); return; } select(i); };
-   bs.forEach((b,i)=>{ b._qf=b.onclick; b.onclick=function(ev,remote){ if(remote||!ev||(ev.isTrusted===false&&!window._kpass)) return b._qf&&b._qf.call(b,ev,remote); tapAt(i); }; });
+   bs.forEach((b,i)=>{ b._qf=b.onclick; b.onclick=function(ev,remote){ if(remote||!ev) return b._qf&&b._qf.call(b,ev,remote); if(ev.isTrusted===false&&!window._kpass){ select(i); fire(); return; } tapAt(i); }; });
    // αρχική θέση: δίπλα στις απαντήσεις, να «νεύει»
    requestAnimationFrame(()=>{ const r=rel(bs[bs.length-1]); put(r.l+r.w-30, r.t+r.h+8); });
    let drag=null, moved=false, ft={t:0};
