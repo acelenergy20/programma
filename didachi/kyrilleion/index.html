@@ -610,7 +610,8 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 
 
 
-<script id="kyrver">(function(){var V="20261213130308";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+
+<script id="kyrver">(function(){var V="20261213130919";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1788,8 +1789,8 @@ const ZOOM=(function(){ let on=false, en=true; try{ en=localStorage.getItem('kyr
    const r=bare(bd,()=>bd.getBoundingClientRect()); if(!r.width) return false; const u=r.width/900, ox=r.width*.5, oy=r.height*.62;
    /* χώρος: όλο το πλαίσιο του τροχού· στις μεγάλες οθόνες αφήνουμε τις κάρτες στα πλάγια */
    const pb=(bd.parentElement||bd).getBoundingClientRect(), side=innerWidth>900, dt=document.querySelector('#v-game .dtop'), ms=document.getElementById('msg');
-   const top=dt&&dt.offsetParent?dt.getBoundingClientRect().bottom+4:r.top, bot=side&&ms&&ms.offsetParent?Math.max(r.bottom,ms.getBoundingClientRect().top-4):r.bottom;
-   const Tw=side?Math.min(pb.width,Math.max(r.width,pb.width-2*190)):pb.width, Th=Math.max(80,bot-top), Tcx=pb.left+pb.width/2, Tcy=top+Th/2;
+   const top=dt&&dt.offsetParent?dt.getBoundingClientRect().bottom+4:r.top, bot=side?Math.max(r.bottom,pb.bottom-6):r.bottom+r.height*.16;
+   const Tw=side?Math.min(pb.width,Math.max(r.width,pb.width-2*120)):pb.width*1.04, Th=Math.max(80,bot-top), Tcx=pb.left+pb.width/2, Tcy=top+Th/2;
    const cs=Math.max(1,Math.min(Tw/(g.bw*u),Th/(g.bh*u))*.97);
    const tx=Tcx-r.left-ox-(g.mx*u-ox)*cs, ty=Tcy-r.top-oy-(g.my*u-oy)*cs;
    const R=document.documentElement.style; R.setProperty('--cx',tx.toFixed(1)+'px'); R.setProperty('--cy',ty.toFixed(1)+'px'); R.setProperty('--cs',cs.toFixed(3));
@@ -2316,6 +2317,18 @@ body header{padding-top:52px!important}
 .player.mine.turn .pz svg.cens{filter:drop-shadow(0 0 14px rgba(246,220,142,.85)) drop-shadow(0 14px 14px rgba(0,0,0,.5))!important}
 .player.mine .pz svg.cens .smk{stroke-width:5!important}
 @media(max-width:900px){.pslot.mineslot{width:30%!important}.player.mine .pz svg.cens{width:104px!important;height:186px!important}}
+</style>
+<style id="k1312c">
+/* 13/12γ: χωρίς τη γραμμή οδηγίας κάτω· θυμιατά χαμηλότερα· μεγαλύτερο το δικό μου */
+#v-game .msg{display:none!important}
+@media(min-width:901px){#ps0,#ps1{top:56px!important}
+ .pslot:not(.mineslot) .pz svg.cens{width:118px!important;height:210px!important}
+ .player.mine .pz svg.cens{width:204px!important;height:364px!important}
+ .pslot.mineslot{z-index:1}}
+@media(max-width:900px){body.qcrop #board{margin-bottom:16%}
+ .pslot{margin-top:14px!important}
+ .pslot:not(.mineslot) .pz svg.cens{width:62px!important;height:110px!important}
+ .pslot.mineslot{width:38%!important}.player.mine .pz svg.cens{width:136px!important;height:243px!important}}
 </style>
 </body>
 </html>
