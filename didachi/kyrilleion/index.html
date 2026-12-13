@@ -616,7 +616,15 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 
 
 
-<script id="kyrver">(function(){var V="20261213172814";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+
+
+
+
+
+
+
+
+<script id="kyrver">(function(){var V="20261213204107";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1646,7 +1654,8 @@ function ask(cat,kind,given){
    else { b.classList.add('no','flash'); b.textContent='✗ '+b.textContent; VOX.speak(SPK.no(),()=>VOX.speak(SPK.right(q))); setTimeout(()=>{ showGood(); },1400); }
    foot.innerHTML=''; if(live){ const nb=document.createElement('button');nb.className='btn pri';nb.textContent='Συνέχεια';nb.onclick=()=>finish(t===q.a);foot.appendChild(nb); } else foot.innerHTML='<span style="font-size:14px;opacity:.8">Συνεχίζει ο ψάλτης που παίζει…</span>'; };o.appendChild(b)});
    window._pick=v=>{ const b=[...o.querySelectorAll('button')].find(x=>x.dataset.v===v); if(b) b.onclick(null,true); };
-   foot.innerHTML=live?'<span style="color:#6b5f55;font-size:14px;margin-right:auto">Διάλεξε απάντηση<span class="kbh"> · ⌨ 1–4 ή Α–Δ</span></span>':'<span style="font-size:14px;opacity:.8">Απαντά ο '+nm(P[turn])+'…</span>'; }
+   try{ QF.attach(o,live&&!(P[turn]&&P[turn].bot)); }catch(e){}
+   foot.innerHTML=live?'<span style="color:#6b5f55;font-size:14px;margin-right:auto">Σύρε το βελάκι στην απάντησή σου και πάτα πάνω της<span class="kbh"> · ⌨ 1–4 ή Α–Δ</span></span>':'<span style="font-size:14px;opacity:.8">Απαντά ο '+nm(P[turn])+'…</span>'; }
  else { foot.innerHTML=''; const r=document.createElement('button');r.className='btn pri jbig';r.textContent='👁 Δείξε τη σωστή απάντηση';r.onclick=(ev,remote)=>{ if(!remote&&P[turn]&&P[turn].bot) return; if(!remote) NET.send('reveal',{}); ans.style.display='block';foot.innerHTML=''; if(!live){ foot.innerHTML='<span style="font-size:14px;opacity:.8">Κρίνει ο '+nm(P[turn])+'…</span>'; return; } VOX.speak(SPK.open(q));
    const lb=document.createElement('div');lb.className='jq';lb.textContent='Συμφωνεί η δική σου απάντηση με τη σωστή;';
    const y=document.createElement('button');y.className='btn jbtn jyes';y.innerHTML='✓ Ναι<small>απάντησα σωστά</small>';y.onclick=()=>finish(true);
@@ -2286,7 +2295,7 @@ document.addEventListener('visibilitychange',req);['pointerdown','touchend','cli
 (function(){ let waiting=false;
  const SEL='button,a,[role=button],.mbig,.opt,label,#board,#idots i,.kdots i,[data-echo]';
  window.addEventListener('click',e=>{ if(window._kpass||!e.isTrusted) return; if(typeof VOX==='undefined'||VOX.idle()||!VOX.on) return;
-   const t=e.target; if(!t||!t.closest) return; if(t.closest('#voxb,#sndb,input,textarea,select,#kcons,#acctbox,#kbreak')) return;
+   const t=e.target; if(!t||!t.closest) return; if(t.closest('#voxb,#sndb,input,textarea,select,#kcons,#acctbox,#kbreak,#opts')) return;
    const hit=t.closest(SEL); if(!hit) return;
    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); if(waiting) return; waiting=true;
    const cx=e.clientX, cy=e.clientY; hit.classList.add('kwait');
@@ -2400,5 +2409,49 @@ body.dmove.dauto .dtop .scene{cursor:default}
 .player.mine .krank{font-size:14px;padding:3px 14px}
 @media(max-width:900px){.krank{font-size:10px;padding:1px 6px}.player.mine .krank{font-size:12px}}
 </style>
+<style id="k1312qf">
+/* 13/12: το δαχτυλάκι των απαντήσεων */
+#opts{position:relative}
+#opts .qfinger{position:absolute;left:0;top:0;width:32px;height:48px;z-index:5;touch-action:none;cursor:grab;transition:transform .32s cubic-bezier(.2,.8,.25,1);filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));-webkit-user-select:none;user-select:none}
+#opts .qfinger.drag{transition:none;cursor:grabbing}
+#opts .qfinger svg{width:100%;height:100%;display:block;pointer-events:none}
+#opts .qfinger.idle svg{animation:qfnudge 1.4s ease-in-out infinite}
+#opts .qfinger.tap svg{animation:qftap .38s ease-out}
+@keyframes qfnudge{0%,100%{transform:translate(0,0)}50%{transform:translate(-7px,-7px)}}
+@keyframes qftap{0%{transform:scale(1)}40%{transform:scale(.86) translate(-2px,-3px)}100%{transform:scale(1)}}
+#opts button.aim{outline:3px solid #c9a24a;outline-offset:2px;box-shadow:0 0 0 6px rgba(201,162,74,.25),0 6px 16px rgba(0,0,0,.18)!important;transform:scale(1.02)}
+#opts.done .qfinger{display:none}
+@media (prefers-reduced-motion:reduce){#opts .qfinger.idle svg{animation:none}}
+</style>
+<script id="k1312qfjs">
+const QF=(function(){
+ const SVG=`<svg viewBox="0 0 32 48" aria-hidden="true"><path d="M3,3 L3,38.5 L11.6,30.4 L17.6,44.4 L23.4,41.9 L17.4,28.1 L28.6,28.1 Z" fill="#fff" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
+ const TIPX=3, TIPY=3; // η άκρη του δείκτη
+ function attach(o,on){ const old=o.querySelector('.qfinger'); if(old) old.remove(); if(!on) return;
+   const bs=[...o.querySelectorAll('button')]; if(!bs.length) return;
+   const f=document.createElement('div'); f.className='qfinger idle'; f.innerHTML=SVG; o.appendChild(f);
+   let sel=-1, last={i:-1,t:0}, fx=0, fy=0;
+   const put=(x,y)=>{ fx=x; fy=y; f.style.transform=`translate(${(x-TIPX).toFixed(1)}px,${(y-TIPY).toFixed(1)}px)`; };
+   const rel=b=>{ const r=b.getBoundingClientRect(), q=o.getBoundingClientRect(); return {l:r.left-q.left,t:r.top-q.top,w:r.width,h:r.height}; };
+   const aimAt=i=>{ bs.forEach((b,k)=>b.classList.toggle('aim',k===i)); };
+   const snap=i=>{ const r=rel(bs[i]); put(r.l+r.w-Math.min(46,r.w*.18), r.t+r.h*.55); };
+   const select=i=>{ sel=i; aimAt(i); snap(i); f.classList.remove('idle'); };
+   let gone=false; const fire=()=>{ if(sel<0||gone) return; gone=true; f.classList.remove('tap'); void f.offsetWidth; f.classList.add('tap'); const b=bs[sel]; b.classList.add('kwait'); setTimeout(()=>{ const go=()=>{ b.classList.remove('kwait'); if(b._qf) b._qf.call(b,{isTrusted:false},false); }; try{ VOX.stop(); }catch(e){} go(); },140); };
+   const tapAt=i=>{ if(i===sel){ fire(); return; } select(i); };
+   bs.forEach((b,i)=>{ b._qf=b.onclick; b.onclick=function(ev,remote){ if(remote||!ev||(ev.isTrusted===false&&!window._kpass)) return b._qf&&b._qf.call(b,ev,remote); tapAt(i); }; });
+   // αρχική θέση: δίπλα στις απαντήσεις, να «νεύει»
+   requestAnimationFrame(()=>{ const r=rel(bs[bs.length-1]); put(r.l+r.w-30, r.t+r.h+8); });
+   let drag=null, moved=false, ft={t:0};
+   f.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); drag={id:e.pointerId,dx:e.clientX,dy:e.clientY,x0:fx,y0:fy}; moved=false; try{ f.setPointerCapture(e.pointerId); }catch(x){} f.classList.add('drag'); f.classList.remove('idle'); });
+   f.addEventListener('pointermove',e=>{ if(!drag||e.pointerId!==drag.id) return; const dx=e.clientX-drag.dx, dy=e.clientY-drag.dy; if(Math.abs(dx)+Math.abs(dy)>4) moved=true; put(drag.x0+dx,drag.y0+dy);
+     let hit=-1; bs.forEach((b,k)=>{ const r=rel(b); if(fx>=r.l&&fx<=r.l+r.w&&fy>=r.t-4&&fy<=r.t+r.h+4) hit=k; }); aimAt(hit>=0?hit:sel); if(hit>=0) sel=hit; });
+   const up=e=>{ if(!drag||e.pointerId!==drag.id) return; drag=null; f.classList.remove('drag');
+     if(moved){ if(sel>=0) snap(sel); return; }
+     if(sel>=0) fire(); };
+   f.addEventListener('pointerup',up); f.addEventListener('pointercancel',up);
+ }
+ return {attach};
+})();
+</script>
 </body>
 </html>
