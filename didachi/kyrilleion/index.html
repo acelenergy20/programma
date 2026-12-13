@@ -625,7 +625,9 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 
 
 
-<script id="kyrver">(function(){var V="20261213204504";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+
+
+<script id="kyrver">(function(){var V="20261213211716";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1027,9 +1029,10 @@ function miniWheel(p){ const S=slotsOf(p), pi=P.indexOf(p), act=pi===turn&&phase
   </g></svg>`; }
 function render(){ if(phase!=='move'&&window.DCARD) window.DCARD.hide(); try{ const rb=document.getElementById('roll'); if(rb){ const t=P[turn]&&!P[turn].ord?'Ρίξε για τον ήχο εκκίνησης':'Ρίξε τα ζάρια'; if(rb.textContent!==t) rb.textContent=t; } }catch(e){}
  const me=(()=>{ try{ return NET.on?NET.seat:P.findIndex(q=>q&&!q.bot); }catch(e){ return 0; } })();
- const RK=(()=>{ const sc=q=>(q.w?q.w.size:0)*1000+(q.sc||0); if(P.length<2||!P.some(q=>sc(q)>0)) return []; return P.map(q=>1+P.filter(o=>sc(o)>sc(q)).length); })(), RW=['','Πρώτη θέση','Δεύτερη θέση','Τρίτη θέση','Τέταρτη θέση'];
+ const ini=p=>{ const w=String(nm(p)).replace(/<[^>]*>/g,'').trim().split(/\s+/).filter(x=>/^[\p{L}]/u.test(x)); return ((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase(); };
+ const RK=(()=>{ const sc=q=>(q.pts||0)*100+(q.w?q.w.size:0)*10+Math.min(9,q.sc||0); if(P.length<2||!P.some(q=>sc(q)>0)) return []; return P.map(q=>1+P.filter(o=>sc(o)>sc(q)).length); })(), RW=['','Πρώτη θέση','Δεύτερη θέση','Τρίτη θέση','Τέταρτη θέση'];
  const rk=i=>RK.length?`<div class="krank r${RK[i]}">${RW[RK[i]]}</div>`:'';
- const box=(p,i)=>i===me?`<div class="player mine ${i===turn?'turn':''}" style="--pc:${p.col}" title="${safe(p.name||p.label)}">${rk(i)}<div class="pz">${miniWheel(p)}</div></div>`:`<div class="player ${i===turn?'turn':''}" style="--pc:${p.col}">${rk(i)}<h3 style="color:${p.col};font-weight:bold;margin:2px 0 4px">${p.name||p.label}</h3><div class="pz">${miniWheel(p)}</div></div>`;
+ const box=(p,i)=>i===me?`<div class="player mine ${i===turn?'turn':''}" style="--pc:${p.col}" title="${safe(p.name||p.label)}">${rk(i)}<div class="kav"><div class="kavc" style="background:${p.col}">${ini(p)}</div><div class="kavn">${nm(p)}</div><div class="kavs">${p.pts||0} <small>πόντοι</small></div></div><div class="pz">${miniWheel(p)}</div></div>`:`<div class="player ${i===turn?'turn':''}" style="--pc:${p.col}">${rk(i)}<h3 style="color:${p.col};font-weight:bold;margin:2px 0 4px">${p.name||p.label}</h3><div class="kpts">${p.pts||0} πόντοι</div><div class="pz">${miniWheel(p)}</div></div>`;
  for(let i=0;i<4;i++){ const el=document.getElementById('ps'+i); el.innerHTML=P[i]?box(P[i],i):''; el.style.display=P[i]?'block':'none'; el.classList.toggle('mineslot',i===me); }
  
  document.querySelectorAll('#board .cell').forEach(el=>{const id=+el.dataset.id; const nd=nodes[id]; el.classList.toggle('need',isTarget(P[turn],nd));el.classList.toggle('reach',reach.has(id));el.classList.toggle('rb',reachB.has(id));el.classList.toggle('rr',!reachB.has(id)&&reachR.has(id));});
@@ -1678,6 +1681,8 @@ const TROP=(function(){ let busy=false, endT=0, poll=0, fin=null;
 function resolve(ok,cat,kind){
  const p=P[turn];
  try{ const mine=!p.bot&&(NET.on?turn===NET.seat:true); if(mine){ try{ ACCT.ans(ok,cat,(NET.on||turn===0)?(window._qd||1):0); }catch(e){} if(!ok){ HG.hit(p); render(); } } }catch(e){}
+ /* 13/12: σκορ — 10×δυσκολία, +50 ο κόκκος, σερί +5 (έως +25), +100 η προσφορά στο Ίσον· το λάθος δεν αφαιρεί */
+ try{ if(ok){ p.str=(p.str||0)+1; p.pts=(p.pts||0)+10*Math.max(1,Math.min(3,window._qd||1))+Math.min(25,5*(p.str-1))+(kind==='final'?100:0)+(kind==='wedge'&&canGrain(p,nodes[p.pos])?50:0); } else p.str=0; }catch(e){}
  if(kind==='final'&&ok){ SND.win(); sayQ(`«Άξιος!» ${Art(p)} ${nm(p)} συμπλήρωσε την Οκτώηχο και το θυμίαμά ${tou(p)} ανέβηκε στη μνήμη του Αγίου Κυρίλλου. Πρωτοψάλτης της παρτίδας!`); phase='over'; render(); return; }
  if(ok){ p.sc=(p.sc||0)+1; let got=null; if(kind==='wedge') got=addEcho(p,curEcho,cat); SND.okSoft();
    if(kind==='wedge'&&got){ const e0=curEcho; phase='music'; sayQ(`«Άξιος!» ${ECHOI[e0]}: ένας κόκκος θυμιάματος στο θυμιατό σου. Ακούμε το τροπάριο του ήχου.`);
@@ -2413,7 +2418,7 @@ body.dmove.dauto .dtop .scene{cursor:default}
 <style id="k1312qf">
 /* 13/12: το δαχτυλάκι των απαντήσεων */
 #opts{position:relative}
-#opts .qfinger{position:absolute;left:0;top:0;width:32px;height:48px;z-index:5;touch-action:none;cursor:grab;transition:transform .32s cubic-bezier(.2,.8,.25,1);filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));-webkit-user-select:none;user-select:none}
+#opts .qfinger{position:absolute;left:0;top:0;width:40px;height:60px;z-index:5;touch-action:none;cursor:grab;transition:transform .32s cubic-bezier(.2,.8,.25,1);filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));-webkit-user-select:none;user-select:none}
 #opts .qfinger.drag{transition:none;cursor:grabbing}
 #opts .qfinger svg{width:100%;height:100%;display:block;pointer-events:none}
 #opts .qfinger.idle svg{animation:qfnudge 1.4s ease-in-out infinite}
@@ -2422,13 +2427,15 @@ body.dmove.dauto .dtop .scene{cursor:default}
 @keyframes qftap{0%{transform:scale(1)}40%{transform:scale(.86) translate(-2px,-3px)}100%{transform:scale(1)}}
 #opts button.aim{outline:3px solid #c9a24a;outline-offset:2px;box-shadow:0 0 0 6px rgba(201,162,74,.25),0 6px 16px rgba(0,0,0,.18)!important;transform:scale(1.02)}
 #opts button.pick{background:#f2c230!important;border-color:#b8892e!important;color:#2a1f05!important;-webkit-text-fill-color:#2a1f05;font-weight:bold;box-shadow:0 0 0 4px rgba(242,194,48,.4)!important;transition:background .2s}
+body.qfm #opts,body.qfm #opts *{cursor:none!important}
+.bestc{pointer-events:none}
 #opts.done .qfinger{display:none}
 @media (prefers-reduced-motion:reduce){#opts .qfinger.idle svg{animation:none}}
 </style>
 <script id="k1312qfjs">
 const QF=(function(){
  const SVG=`<svg viewBox="0 0 32 48" aria-hidden="true"><path d="M3,3 L3,38.5 L11.6,30.4 L17.6,44.4 L23.4,41.9 L17.4,28.1 L28.6,28.1 Z" fill="#fff" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
- const TIPX=3, TIPY=3; // η άκρη του δείκτη
+ const TIPX=4, TIPY=4; // η άκρη του δείκτη
  function attach(o,on){ const old=o.querySelector('.qfinger'); if(old) old.remove(); if(!on) return;
    const bs=[...o.querySelectorAll('button')]; if(!bs.length) return;
    const f=document.createElement('div'); f.className='qfinger idle'; f.innerHTML=SVG; o.appendChild(f);
@@ -2438,7 +2445,7 @@ const QF=(function(){
    const aimAt=i=>{ bs.forEach((b,k)=>b.classList.toggle('aim',k===i)); };
    const snap=i=>{ const r=rel(bs[i]); put(r.l+r.w-Math.min(46,r.w*.18), r.t+r.h*.55); };
    const select=i=>{ sel=i; aimAt(i); snap(i); f.classList.remove('idle'); };
-   let gone=false; const fire=()=>{ if(sel<0||gone) return; gone=true; f.classList.remove('tap'); void f.offsetWidth; f.classList.add('tap'); const b=bs[sel]; b.classList.remove('aim'); b.classList.add('pick'); try{ VOX.stop(); }catch(e){} setTimeout(()=>{ b.classList.remove('pick'); if(b._qf) b._qf.call(b,{isTrusted:false},false); },850); };
+   let gone=false; const fire=()=>{ if(sel<0||gone) return; gone=true; document.body.classList.remove('qfm'); f.classList.remove('tap'); void f.offsetWidth; f.classList.add('tap'); const b=bs[sel]; b.classList.remove('aim'); b.classList.add('pick'); try{ VOX.stop(); }catch(e){} setTimeout(()=>{ b.classList.remove('pick'); if(b._qf) b._qf.call(b,{isTrusted:false},false); },850); };
    const tapAt=i=>{ if(i===sel){ fire(); return; } select(i); };
    bs.forEach((b,i)=>{ b._qf=b.onclick; b.onclick=function(ev,remote){ if(remote||!ev) return b._qf&&b._qf.call(b,ev,remote); if(ev.isTrusted===false&&!window._kpass){ select(i); fire(); return; } tapAt(i); }; });
    // αρχική θέση: δίπλα στις απαντήσεις, να «νεύει»
@@ -2451,9 +2458,30 @@ const QF=(function(){
      if(moved){ if(sel>=0) snap(sel); return; }
      if(sel>=0) fire(); };
    f.addEventListener('pointerup',up); f.addEventListener('pointercancel',up);
+   /* ποντίκι: το βελάκι του παιχνιδιού γίνεται ο κέρσορας μέσα στις απαντήσεις */
+   o.onpointermove=e=>{ if(e.pointerType!=='mouse'||drag||gone) return; document.body.classList.add('qfm'); f.classList.remove('idle'); f.classList.add('drag');
+     const q=o.getBoundingClientRect(); put(e.clientX-q.left,e.clientY-q.top);
+     let hit=-1; bs.forEach((b,k)=>{ const r=rel(b); if(fx>=r.l&&fx<=r.l+r.w&&fy>=r.t&&fy<=r.t+r.h) hit=k; }); if(hit>=0){ sel=hit; aimAt(hit); } };
+   o.onpointerleave=e=>{ if(e.pointerType!=='mouse') return; document.body.classList.remove('qfm'); f.classList.remove('drag'); if(sel>=0&&!gone) snap(sel); };
  }
  return {attach};
 })();
 </script>
+<style id="k1312g">
+/* σήμα θέσης πιο ευκρινές */
+.krank{font:800 14px Georgia,serif!important;padding:4px 14px!important;border:2px solid rgba(0,0,0,.55);text-shadow:0 1px 0 rgba(255,255,255,.45);box-shadow:0 3px 10px rgba(0,0,0,.55)!important;letter-spacing:.03em}
+.krank.r1{background:linear-gradient(180deg,#ffe9a6,#d9a93a)!important;color:#2b1d00!important;border-color:#7a5510}
+.krank.r2{background:linear-gradient(180deg,#ffffff,#b9c0cb)!important;color:#1d222b!important;border-color:#5c6470}
+.krank.r3{background:linear-gradient(180deg,#f2c39b,#b5743f)!important;color:#2a1606!important;border-color:#6e3e17}
+.krank.r4{background:linear-gradient(180deg,#8a93a3,#545c6b)!important;color:#fff!important;text-shadow:none}
+.player.mine .krank{font-size:16px!important}
+/* avatar και σκορ του χειριστή */
+.kav{display:flex;flex-direction:column;align-items:center;gap:2px;margin:4px auto 2px}
+.kavc{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:700 22px Georgia,serif;color:#fff;border:3px solid #f6dc8e;box-shadow:0 4px 12px rgba(0,0,0,.5);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.kavn{font:700 15px Georgia,serif;color:#f6dc8e;text-shadow:0 1px 3px rgba(0,0,0,.8);max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kavs{font:800 18px Georgia,serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}.kavs small{font-size:12px;font-weight:600;opacity:.85}
+.kpts{font:700 12px Georgia,serif;color:#3b2a08;margin:-2px 0 2px}
+@media(max-width:900px){.krank{font-size:11px!important;padding:2px 8px!important}.player.mine .krank{font-size:12px!important}.kavc{width:40px;height:40px;font-size:16px}.kavn{font-size:12px;max-width:130px}.kavs{font-size:14px}.kpts{font-size:10px}}
+</style>
 </body>
 </html>
