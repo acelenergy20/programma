@@ -611,7 +611,9 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 
 
 
-<script id="kyrver">(function(){var V="20261213130919";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+
+
+<script id="kyrver">(function(){var V="20261213131806";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1519,8 +1521,11 @@ const DCARD={ b:0,r:0,
    document.getElementById('dcB').style.backgroundImage=faceImg('B',b); document.getElementById('dcR').style.backgroundImage=faceImg('R',r);
    document.getElementById('dnB').textContent=QN.B[b]; document.getElementById('dnR').textContent=QN.R[r];
    document.getElementById('dvB').textContent='↑ ανάβαση '+b+(b===1?' φωνή':' φωνές'); document.getElementById('dvR').textContent='↓ κατάβαση '+r+(r===1?' φωνή':' φωνές');
-   c.classList.add('show'); document.body.classList.add('dmove'); },
- hide(){ const c=document.getElementById('dcard'); if(c) c.classList.remove('show'); document.body.classList.remove('dmove'); },
+   c.classList.add('show'); document.body.classList.add('dmove'); document.body.classList.remove('dauto'); clearTimeout(this.tm);
+   /* 13/12: αν δεν ανοιχτεί σε 5″, κλείνει και μένουν τα δύο ζάρια επάνω, στραμμένα στη ζαριά */
+   this.tm=setTimeout(()=>{ if(!c.classList.contains('show')||document.getElementById('qinfo').classList.contains('show')) return; c.classList.remove('show'); try{ spin('B',b); spin('R',r); }catch(e){} document.body.classList.add('dauto'); },5000); },
+ hold(){ clearTimeout(this.tm); },
+ hide(){ clearTimeout(this.tm); const c=document.getElementById('dcard'); if(c) c.classList.remove('show'); document.body.classList.remove('dmove','dauto'); },
  play(){ playMor(notesUp(this.b)); setTimeout(()=>playMor(notesDn(this.r)),(this.b+1)*420+350); },
  info(sel){ const g=document.getElementById('qgrid'); if(g&&!g.dataset.ok){ g.dataset.ok=1; let h='';
      [['B',1],['B',2],['B',3],['B',4],['B',5],['B',6],['R',1],['R',2],['R',3],['R',4],['R',5],['R',6]].forEach(([k,v])=>{ h+=`<div class="cell" data-k="${k}" data-v="${v}"><div class="fc" style="background-image:${faceImg(k,v).replace(/"/g,"'")}"></div>${QN[k][v]}<br><b>${k==='B'?'+':'−'}${v}</b></div>`; });
@@ -1529,8 +1534,8 @@ const DCARD={ b:0,r:0,
    ladder('lup',sel?this.b:0,1); ladder('ldn',sel?this.r:0,-1); document.getElementById('qinfo').classList.add('show'); }
 };
 window.DCARD=DCARD;
-document.getElementById('dplay').onclick=e=>{ e.stopPropagation(); try{ SND.unlock(); }catch(x){} DCARD.play(); };
-document.getElementById('dinfo').onclick=e=>{ e.stopPropagation(); DCARD.info(true); };
+document.getElementById('dplay').onclick=e=>{ e.stopPropagation(); DCARD.hold(); try{ SND.unlock(); }catch(x){} DCARD.play(); };
+document.getElementById('dinfo').onclick=e=>{ e.stopPropagation(); DCARD.hold(); DCARD.info(true); };
 document.getElementById('dcard').onclick=e=>e.stopPropagation();
 document.getElementById('qix').onclick=()=>document.getElementById('qinfo').classList.remove('show');
 document.getElementById('qinfo').onclick=e=>{ e.stopPropagation(); if(e.target.id==='qinfo') e.currentTarget.classList.remove('show'); };
@@ -2329,6 +2334,27 @@ body header{padding-top:52px!important}
  .pslot{margin-top:14px!important}
  .pslot:not(.mineslot) .pz svg.cens{width:62px!important;height:110px!important}
  .pslot.mineslot{width:38%!important}.player.mine .pz svg.cens{width:136px!important;height:243px!important}}
+</style>
+<style id="k1312d">
+/* 13/12δ: οι πληροφορίες των ζαριών κλείνουν πάντα και επιστρέφουν στο παιχνίδι */
+#qinfo .qb{position:relative}
+#qinfo .x{position:sticky;top:0;float:right;z-index:2;background:#fbf7ef!important;border-radius:50%;width:40px;height:40px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+#qinfo .qback{display:block;margin:16px auto 2px;font-size:17px!important;padding:10px 22px!important;background:#7a1f1f!important;color:#fff!important;border-color:#7a1f1f!important}
+</style>
+<script id="k1312back">(function(){
+ const qb=document.querySelector('#qinfo .qb'); if(qb&&!qb.querySelector('.qback')){ const b=document.createElement('button'); b.className='btn qback'; b.textContent='← Επιστροφή στο παιχνίδι'; b.onclick=e=>{ e.stopPropagation(); document.getElementById('qinfo').classList.remove('show'); }; qb.appendChild(b); }
+ /* το «πίσω» του κινητού κλείνει το ανοιχτό παράθυρο και δεν βγάζει από το παιχνίδι */
+ const open=()=>[document.getElementById('qinfo'),...document.querySelectorAll('.modal')].filter(x=>x&&x.classList.contains('show'));
+ const guard=()=>{ try{ if(!history.state||!history.state.kyr) history.pushState({kyr:1},''); }catch(e){} };
+ addEventListener('popstate',()=>{ const o=open(); if(o.length){ const t=o[o.length-1]; const x=t.querySelector('#qix,[id$="x"].btn,.qhead .btn'); if(x) x.click(); else t.classList.remove('show'); }
+   else { const m=document.getElementById('menufab'); if(m) m.click(); } guard(); });
+ const arm=()=>{ guard(); removeEventListener('pointerdown',arm,true); }; addEventListener('pointerdown',arm,true);
+})();</script>
+<style id="k1312e">
+body.dmove.dauto .dtop{visibility:visible}
+body.dmove.dauto .dtop #roll{visibility:hidden;pointer-events:none}
+body.dmove.dauto .dtop .dicebox{animation:sfade .4s both}
+body.dmove.dauto .dtop .scene{cursor:default}
 </style>
 </body>
 </html>
