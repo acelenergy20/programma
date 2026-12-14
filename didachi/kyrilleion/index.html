@@ -632,7 +632,7 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 
 
 
-<script id="kyrver">(function(){var V="20261213223633";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<script id="kyrver">(function(){var V="20261214151358";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1419,7 +1419,7 @@ const SLOTS=[
  ['kampana','Καμπάνα (Ψάλτης 1)'],['simantro','Σήμαντρο (Ψάλτης 2)'],['thymiato','Θυμιατό (Ψάλτης 3)'],['katzion','Κατζίον (Ψάλτης 4)'],
  ['ymnos','Ύμνος εισαγωγής (σε επανάληψη)'],['niki','Ύμνος νίκης']];
 /* ---------- YouTube (μόνο στὸν δικό μας ἱστότοπο, μὲ ὁρατὸ player) ---------- */
-const YT_SLOTS={ echos_a:{id:'8cje8fDwfu8'}, echos_b:{id:'Y-N0TUPHr_U'}, echos_g:{id:'HHDME8ObxJw'} };
+const YT_SLOTS={ echos_a:{id:'8cje8fDwfu8'}, echos_b:{id:'Y-N0TUPHr_U'} }; /* 14/12: ο γ΄ από αρχείο (Μέγαν εύρατο, Χρ. Θεοδοσόπουλος) */
 const YTP=(function(){ const ok=/politisk\.gr$/.test(location.hostname); let api=null, pl=null, timer=0, pend=null, curK=null;
  function box(){ let b=document.getElementById('ytbox'); if(b) return b;
    b=document.createElement('div'); b.id='ytbox'; b.innerHTML='<div class="yth"><span id="ytt">Ακρόαση</span><button id="ytx" title="Κλείσιμο">✕</button></div><div id="ytp"></div>'; document.body.appendChild(b);
