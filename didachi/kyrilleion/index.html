@@ -632,7 +632,7 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 
 
 
-<script id="kyrver">(function(){var V="20261231112837";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<script id="kyrver">(function(){var V="20261231114347";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -2599,23 +2599,49 @@ const TILT=(function(){ const X=56*Math.PI/180; let act=false, lastRz=null;
 </script>
 <style id="kdesk3112">/* 31/12: σε υπολογιστή, το δικό μου θυμιατό μεγάλο αριστερά· όλοι οι άλλοι δεξιά, ο ένας κάτω από τον άλλο */
 @media(min-width:901px){
- .bwrap{padding-left:300px!important;padding-right:170px!important;max-width:calc(var(--bs,900px) + 490px + 20px)!important}
+ .bwrap{padding-left:190px!important;padding-right:270px!important;max-width:calc(var(--bs,900px) + 460px + 20px)!important}
  .pslot{left:auto!important;right:auto!important;bottom:auto!important}
- .pslot.mineslot{left:0!important;top:70px!important;width:300px!important;transform-origin:0 0!important}
- .pslot:not(.mineslot){right:0!important;width:160px!important;transform-origin:100% 0!important}
- .pslot:not(.mineslot)[data-k=r0]{top:40px!important}
- .pslot:not(.mineslot)[data-k=r1]{top:calc(40px + 31%)!important}
- .pslot:not(.mineslot)[data-k=r2]{top:calc(40px + 62%)!important}
- .player.mine .pz svg.cens{width:296px!important;height:528px!important}
- .pslot:not(.mineslot) .pz svg.cens{width:92px!important;height:164px!important}
+ .pslot.mineslot{left:0!important;top:70px!important;width:250px!important;transform-origin:0 0!important}
+ .pslot:not(.mineslot){right:6px!important;width:200px!important;transform-origin:100% 0!important;perspective:700px}
+ .player.mine .pz svg.cens{width:246px!important;height:439px!important}
+ .pslot:not(.mineslot) .pz svg.cens{width:84px!important;height:150px!important}
  body.entering .pslot.mineslot{animation-name:sideL!important}
  body.entering .pslot:not(.mineslot){animation-name:sideR!important}
+ /* κάρτες αντιπάλων: λάμψη και ελαφρύ βάθος */
+ .pslot:not(.mineslot) .player{position:relative;overflow:hidden;border-radius:18px!important;transform:rotateY(-10deg) translateZ(0)!important;transform-style:preserve-3d;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--pc) 22%,#ffffff) 0%,color-mix(in srgb,var(--pc) 58%,#f3ead6) 48%,color-mix(in srgb,var(--pc) 82%,#2a1e10) 100%)!important;
+  box-shadow:0 0 0 2px rgba(255,236,170,.85),0 0 22px 4px color-mix(in srgb,var(--pc) 55%,transparent),inset 0 2px 0 rgba(255,255,255,.75),inset 0 -10px 18px rgba(0,0,0,.22),8px 18px 26px rgba(0,0,0,.45)!important}
+ .pslot:not(.mineslot) .player::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 28%,rgba(255,255,255,0) 45%)}
+ .pslot:not(.mineslot) .player::after{content:"";position:absolute;top:-40%;left:-60%;width:40%;height:180%;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));transform:rotate(18deg);animation:kshine 6s ease-in-out infinite}
+ .pslot:not(.mineslot) .player.turn{transform:rotateY(-4deg) scale(1.05)!important;box-shadow:0 0 0 3px #fff6d0,0 0 34px 10px color-mix(in srgb,var(--pc) 75%,#fff2b0),inset 0 2px 0 rgba(255,255,255,.8),inset 0 -10px 18px rgba(0,0,0,.2),10px 22px 30px rgba(0,0,0,.5)!important}
+ .pslot:not(.mineslot) .player h3,.pslot:not(.mineslot) .player .pname{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+ /* το δικό μου θυμιατό: χρυσή αύρα */
+ .player.mine .pz{filter:drop-shadow(0 0 18px rgba(246,220,142,.45))}
+}
+@keyframes kshine{0%,70%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.pslot .player::after{animation:none!important;display:none}}
+@media(min-width:901px){
+ .pslot:not(.mineslot) .player h3{font-size:19px!important;font-weight:700}
+ .pslot:not(.mineslot) .player>div:last-child,.pslot:not(.mineslot) .player .kavs{font-size:14px!important}
 }
 </style>
-<script id="kdesk3112js">/* 31/12: σειρά των άλλων παικτών στη δεξιά στήλη (υπολογιστής) */
+<script id="kdesk3112js">/* 31/12: οι άλλοι παίκτες στη δεξιά στήλη, στοιβαγμένοι με βάση το πραγματικό ύψος τους (υπολογιστής) */
 (function(){
- function order(){ var k=0; for(var i=0;i<4;i++){ var el=document.getElementById('ps'+i); if(!el) continue; var key=(el.classList.contains('mineslot')||el.style.display==='none')?null:'r'+(k++); if(key===null){ if(el.hasAttribute('data-k')) el.removeAttribute('data-k'); } else if(el.getAttribute('data-k')!==key){ el.setAttribute('data-k',key); } } }
- function init(){ var mo=new MutationObserver(order); for(var i=0;i<4;i++){ var el=document.getElementById('ps'+i); if(el) mo.observe(el,{attributes:true,attributeFilter:['class','style']}); } order(); }
+ var busy=false;
+ function order(){ if(busy) return; busy=true; try{
+  var desk=window.innerWidth>900, y=null, gap=14, k=0;
+  for(var i=0;i<4;i++){ var el=document.getElementById('ps'+i); if(!el) continue;
+   var other=!el.classList.contains('mineslot')&&el.style.display!=='none';
+   if(!other){ if(el.hasAttribute('data-k')) el.removeAttribute('data-k'); if(el.style.getPropertyValue('top')&&el.dataset.kt){ el.style.removeProperty('top'); delete el.dataset.kt; } continue; }
+   var key='r'+(k++); if(el.getAttribute('data-k')!==key) el.setAttribute('data-k',key);
+   if(!desk){ if(el.dataset.kt){ el.style.removeProperty('top'); delete el.dataset.kt; } continue; }
+   var par=el.offsetParent||el.parentElement, ph=par?par.getBoundingClientRect():{top:0,height:0};
+   if(y===null) y=Math.max(30,Math.round(ph.height*0.06));
+   var t=y+'px'; if(el.dataset.kt!==t){ el.style.setProperty('top',t,'important'); el.dataset.kt=t; }
+   y+=Math.round(el.getBoundingClientRect().height)+gap;
+  }
+ }finally{ busy=false; } }
+ function init(){ var mo=new MutationObserver(function(){ requestAnimationFrame(order); }); for(var i=0;i<4;i++){ var el=document.getElementById('ps'+i); if(el) mo.observe(el,{attributes:true,attributeFilter:['class','style'],childList:true,subtree:true}); } window.addEventListener('resize',function(){ requestAnimationFrame(order); }); order(); setTimeout(order,600); }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
