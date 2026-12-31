@@ -17,13 +17,19 @@
     '#dmn button{margin-top:10px;font:700 15px Comfortaa,system-ui,sans-serif;min-height:44px;padding:8px 26px;border-radius:999px;border:2px solid #3b2413;background:transparent;color:#3b2413;cursor:pointer}' +
     '#dmn button:focus-visible{outline:3px solid #7a1f1f;outline-offset:2px}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  var d = document.createElement('div'); d.id = 'dmn'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Στη μνήμη του Ιωάννη Τσούνη');
-  d.innerHTML = '<div class="b"><p class="k">Στη μνήμη</p>' +
-    '<img src="' + BASE + 'scholi/assets/tsounis.webp" alt="Ο Ιωάννης Τσούνης">' +
-    '<h2>Ιωάννης Τσούνης</h2><div class="y">1972 – 2026</div><div class="rl"></div>' +
-    '<p>Το πρόγραμμα <b>ΔΙΔΑΧΗ</b> αφιερώνεται στη μνήμη του αγαπητού μας συναδέλφου Ιωάννη Τσούνη.</p>' +
-    '<p class="ai">Αἰωνία αὐτοῦ ἡ μνήμη.</p>' +
-    '<button type="button">Είσοδος</button></div>';
+  var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  try { if (new URLSearchParams(location.search).get('lang') === 'en') EN = true; } catch (e) {}
+  var T = EN ? { aria: 'In memory of Ioannis Tsounis', k: 'In memoriam', alt: 'Ioannis Tsounis', n: 'Ioannis Tsounis',
+      p: 'The <b>DIDACHE</b> programme is dedicated to the memory of our dear colleague Ioannis Tsounis.', go: 'Enter' }
+    : { aria: 'Στη μνήμη του Ιωάννη Τσούνη', k: 'Στη μνήμη', alt: 'Ο Ιωάννης Τσούνης', n: 'Ιωάννης Τσούνης',
+      p: 'Το πρόγραμμα <b>ΔΙΔΑΧΗ</b> αφιερώνεται στη μνήμη του αγαπητού μας συναδέλφου Ιωάννη Τσούνη.', go: 'Είσοδος' };
+  var d = document.createElement('div'); d.id = 'dmn'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', T.aria);
+  d.innerHTML = '<div class="b"><p class="k">' + T.k + '</p>' +
+    '<img src="' + BASE + 'scholi/assets/tsounis.webp" alt="' + T.alt + '">' +
+    '<h2>' + T.n + '</h2><div class="y">1972 – 2026</div><div class="rl"></div>' +
+    '<p>' + T.p + '</p>' +
+    '<p class="ai"' + (EN ? ' lang="el" title="Memory eternal"' : '') + '>Αἰωνία αὐτοῦ ἡ μνήμη.</p>' +
+    '<button type="button">' + T.go + '</button></div>';
   function close() {
     d.classList.remove('vis'); try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
     setTimeout(function () { d.classList.remove('on'); document.documentElement.style.overflow = ''; document.dispatchEvent(new CustomEvent('didachi-mnimi-closed')); }, 500);

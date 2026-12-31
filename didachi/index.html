@@ -10,6 +10,9 @@
 <link rel="icon" href="scholi/assets/didachi-192.png">
 <meta name="theme-color" content="#f6deb0">
 <link rel="canonical" href="https://didachi.com/">
+<link rel="alternate" hreflang="el" href="https://didachi.com/">
+<link rel="alternate" hreflang="en" href="https://didachi.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://didachi.com/">
 <meta property="og:url" content="https://didachi.com/">
 <meta property="og:image" content="https://didachi.com/scholi/assets/didachi-logo.webp">
 <meta property="og:locale" content="el_GR">
@@ -58,6 +61,11 @@ section{padding:70px 0 20px;position:relative;z-index:1}
 .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 .num{font-size:34px;line-height:1;color:var(--gold2);font-style:italic;margin-bottom:8px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+nav.top .lng{font-size:13px;letter-spacing:.12em;border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--red);text-decoration:none;white-space:nowrap}nav.top .lng:hover{background:#fff6}@media(max-width:860px){nav.top .lng{margin-left:auto}}
+.has-ph{padding-top:14px!important;overflow:hidden}
+.has-ph .ph{display:block;width:calc(100% + 0px);aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin:0 0 14px;border:1px solid var(--line);filter:sepia(.18) saturate(.92)}
+.has-ph .ph.dg{object-fit:contain;background:#fbf1d8;mix-blend-mode:multiply;filter:sepia(.35)}
+.grid.g3 .has-ph .num{margin-top:0}
 </style>
 <style id="palette-cheirografo">
 /* Διδαχή: παλέτα από τη μικρογραφία του λογοτύπου (περγαμηνή · κιννάβαρι · καστανό μελάνι · ώχρα · πράσινο · κυανό) */
@@ -90,7 +98,7 @@ tr.end td{background:rgba(201,138,30,.14)!important}
 
 <nav class="top" aria-label="Κύρια πλοήγηση"><div class="wrap">
 <a class="brand" href="#arxi"><img src="scholi/assets/didachi-192.png" alt="">ΔΙΔΑΧΗ</a>
-<div class="links"><a href="#scholi">Το Εργαστήρι</a><a href="#spoudes">Σπουδές</a><a href="#ergaleia">Εργαλεία</a><a href="#methodos">Πώς μαθαίνετε</a><a href="#diefthyntis">Ο Διευθυντής</a><a href="#kanonismos">Κανονισμός</a><a href="#eggrafes">Εγγραφές</a></div>
+<div class="links"><a href="#scholi">Το Εργαστήρι</a><a href="#spoudes">Σπουδές</a><a href="#ergaleia">Εργαλεία</a><a href="#methodos">Πώς μαθαίνετε</a><a href="#diefthyntis">Ο Διευθυντής</a><a href="#kanonismos">Κανονισμός</a><a href="#eggrafes">Εγγραφές</a></div><a class="lng" href="/en/" hreflang="en" lang="en" aria-label="English">EN</a>
 </div></nav>
 
 <style>
@@ -135,9 +143,9 @@ tr.end td{background:rgba(201,138,30,.14)!important}
 </div>
 <h3 style="text-align:center;margin:44px 0 18px;font-weight:400;font-size:28px" class="gold">Τρία σκέλη σε κάθε μάθημα</h3>
 <div class="grid g3">
-<div class="card"><div class="num">α΄</div><h3>Επιστήμη</h3><p>Η πηγή διαβάζεται σε απόδοση, με παραπομπή: η Κρηπίς του Θεοδώρου Φωκαέως, το Θεωρητικόν μέγα του Χρυσάνθου, οι αρχαίοι αρμονικοί. Δεν διδάσκουμε τίποτα που δεν μπορούμε να δείξουμε πού γράφεται.</p></div>
-<div class="card"><div class="num">β΄</div><h3>Τεχνολογία</h3><p>Η ψηφιακή βοηθός Ευτέρπη απαντά σε ερωτήσεις θεωρίας τη νύχτα πριν από το μάθημα. Το ψηφιακό μονόχορδο κάνει ακουστούς τους λόγους των διαστημάτων. Το Κυρίλλειον κάνει την επανάληψη παιχνίδι.</p></div>
-<div class="card"><div class="num">γ΄</div><h3>Προφορικότητα</h3><p>Ο δάσκαλος ψάλλει και ο μαθητής μαθαίνει πρώτα με το αυτί και μετά με το μάτι. Ακούω πριν μετρήσω: έτσι παραδόθηκε το μέλος από γενιά σε γενιά, και έτσι το παραδίδουμε κι εμείς.</p></div>
+<div class="card has-ph"><img class="ph dg" src="scholi/assets/foto-epistimi.webp" alt="Το θείο μονόχορδο: χαρακτικό του 17ου αιώνα με τους λόγους των διαστημάτων" loading="lazy" decoding="async"><div class="num">α΄</div><h3>Επιστήμη</h3><p>Η πηγή διαβάζεται σε απόδοση, με παραπομπή: η Κρηπίς του Θεοδώρου Φωκαέως, το Θεωρητικόν μέγα του Χρυσάνθου, οι αρχαίοι αρμονικοί. Δεν διδάσκουμε τίποτα που δεν μπορούμε να δείξουμε πού γράφεται.</p></div>
+<div class="card has-ph"><img class="ph" src="scholi/assets/foto-texnologia.webp" alt="Θέση εργασίας ψηφιακού μουσικού εργαστηρίου με ακουστικά, κάρτα ήχου και πληκτρολόγιο" loading="lazy" decoding="async"><div class="num">β΄</div><h3>Τεχνολογία</h3><p>Η ψηφιακή βοηθός Ευτέρπη απαντά σε ερωτήσεις θεωρίας τη νύχτα πριν από το μάθημα. Το ψηφιακό μονόχορδο κάνει ακουστούς τους λόγους των διαστημάτων. Το Κυρίλλειον κάνει την επανάληψη παιχνίδι.</p></div>
+<div class="card has-ph"><img class="ph" src="scholi/assets/foto-proforikotita.webp" alt="Μοναχοί ψάλλουν γύρω από το αναλόγιο, παλαιά φωτογραφία" loading="lazy" decoding="async"><div class="num">γ΄</div><h3>Προφορικότητα</h3><p>Ο δάσκαλος ψάλλει και ο μαθητής μαθαίνει πρώτα με το αυτί και μετά με το μάτι. Ακούω πριν μετρήσω: έτσι παραδόθηκε το μέλος από γενιά σε γενιά, και έτσι το παραδίδουμε κι εμείς.</p></div>
 </div>
 <div class="mark"><img src="scholi/assets/didachi-di.webp" alt="Το «δι» της Διδαχής: το σημάδι του τετάρτου ήχου">
 <p><strong style="color:var(--gold)">Το σημάδι.</strong> Το πρώτο «δι» της λέξης διδαχή είναι το ψαλτικό σημάδι του τετάρτου ήχου, όπως γράφεται κάτω από τη μαρτυρία του φθόγγου Δι. Ο Δι είναι η βάση του τετάρτου ήχου άγια· από εκεί ξεκινά και το όνομά μας.</p></div>
@@ -162,12 +170,12 @@ tr.end td{background:rgba(217,180,90,.08)}
 <h2 class="gold">Σπουδές</h2><div class="rule"></div>
 <p class="sub">Έξι τμήματα. Στην εκκλησιαστική μουσική, δύο κατευθύνσεις: μία για το αναλόγιο της ενορίας και μία για όσους θέλουν να φτάσουν ως τη διδασκαλία.</p>
 <div class="tm">
-<div class="card"><h3>Εκκλησιαστική μουσική</h3><p>Ο κορμός του Εργαστηρίου. Θεωρία, πράξη αναλογίου, τυπικό, ιστορία. Δια ζώσης ή υβριδικά.</p></div>
-<div class="card"><h3>Δημοτικό τραγούδι</h3><p>Φωνή, ύφος και τοπικές παραδόσεις. Το δημοτικό και το ψαλτικό μέλος μοιράζονται την ίδια γλώσσα.</p></div>
-<div class="card"><h3>Μουσική προπαίδεια</h3><p>Για παιδιά από 8 ετών, με τραγούδι, ρυθμό και παιχνίδι. Το Κυρίλλειον είναι ο σύντροφός τους στο σπίτι.</p></div>
+<div class="card has-ph"><img class="ph" src="scholi/assets/foto-ekklisiastiki.webp" alt="Ψάλτες σε χορό, στο αναλόγιο ναού" loading="lazy" decoding="async"><h3>Εκκλησιαστική μουσική</h3><p>Ο κορμός του Εργαστηρίου. Θεωρία, πράξη αναλογίου, τυπικό, ιστορία. Δια ζώσης ή υβριδικά.</p></div>
+<div class="card has-ph"><img class="ph" src="scholi/assets/foto-dimotiko.webp" alt="Παλιό πανηγύρι: τραγουδίστρια, κομπανία και χορευτές κάτω από τα δέντρα" loading="lazy" decoding="async"><h3>Δημοτικό τραγούδι</h3><p>Φωνή, ύφος και τοπικές παραδόσεις. Το δημοτικό και το ψαλτικό μέλος μοιράζονται την ίδια γλώσσα.</p></div>
+<div class="card has-ph"><img class="ph" src="scholi/assets/foto-paidia.webp" alt="Παιδική χορωδία ψάλλει σε ναό, με τον χοράρχη μπροστά" loading="lazy" decoding="async"><h3>Μουσική προπαίδεια</h3><p>Για παιδιά από 8 ετών, με τραγούδι, ρυθμό και παιχνίδι. Το Κυρίλλειον είναι ο σύντροφός τους στο σπίτι.</p></div>
 <div class="card"><h3>Διαδικτυακό τμήμα</h3><p>Για μαθητές μακριά από την Αθήνα. Ζωντανά μαθήματα και ηχογραφημένο υλικό· οι εξετάσεις αναλογίου γίνονται δια ζώσης.</p></div>
 <div class="card"><h3>Χορωδίες</h3><p>Η χορωδία του Εργαστηρίου και οι Θωμάδες του Αγίου Θωμά Αμπελοκήπων. Το ψάλλειν μαθαίνεται και μέσα στον χορό.</p></div>
-<div class="card"><h3>Έρευνα</h3><p>Οι ρίζες της θεωρίας, από τον Αριστόξενο ως τον Χρύσανθο. Πηγές, αρχείο, εισαγωγή στην παλαιογραφία.</p></div>
+<div class="card has-ph"><img class="ph dg" src="scholi/assets/foto-erevna.webp" alt="Παλαιό διάγραμμα της αρμονίας των σφαιρών, με τους λόγους των διαστημάτων από τη Γη ως τον ουρανό" loading="lazy" decoding="async"><h3>Έρευνα</h3><p>Οι ρίζες της θεωρίας, από τον Αριστόξενο ως τον Χρύσανθο. Πηγές, αρχείο, εισαγωγή στην παλαιογραφία.</p></div>
 </div>
 <div class="path">
 <div class="card"><span class="dur">Α΄ κατεύθυνση · 4 έτη</span><h3>Για το αναλόγιο</h3><p>Για όσους έχουν περιορισμένο χρόνο και θέλουν να ψάλλουν με ασφάλεια στην ενορία τους: οι οκτώ ήχοι στην πράξη, οι ακολουθίες του έτους, τα βασικά του τυπικού και της ιστορίας. Στο τέλος δίνεται <strong>Βεβαίωση Ιεροψάλτη</strong>.</p></div>
@@ -338,6 +346,6 @@ document.getElementById('openall').addEventListener('click', () => all().forEach
 document.getElementById('closeall').addEventListener('click', () => all().forEach(d => d.open = false));
 }
 </script>
-<script src="mnimi.js?v=1"></script>
+<script src="mnimi.js?v=2"></script>
 </body>
 </html>
