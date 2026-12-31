@@ -632,7 +632,7 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 
 
 
-<script id="kyrver">(function(){var V="20261231120237";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<script id="kyrver">(function(){var V="20261231120321";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1791,8 +1791,8 @@ function introShow(i){ islide=Math.max(0,Math.min(SLIDES.length-1,i));
  document.getElementById('inext').style.visibility=islide<SLIDES.length-1?'visible':'hidden';
  if(!imusic){ imusic=true; SND.unlock(); AUD.ready().then(()=>{ if(document.getElementById('intro').classList.contains('hide')) return; if(!AUD.play('ymnos',(matchMedia('(pointer:coarse)').matches?.38:.2))) SND.start(); }); }
  try{ document.querySelector('#intro .ibox').scrollTop=0; }catch(e){}
- const t=slideText(islide); if(t){ if(!VOX.on){ return; } const ps=VOX.pieces(VOX.clean(t)); const tot=ps.reduce((n,x)=>n+x.length,0)||1; let acc=[0]; ps.forEach((x,k)=>acc.push(acc[k]+x.length));
-   VOX.speakSeq(ps,{ onStart:(k)=>{ try{ const b=document.querySelector('#intro .ibox'); const mx=b.scrollHeight-b.clientHeight; if(mx>8){ const f=Math.max(0,(acc[k]/tot)-0.12); b.scrollTo({top:Math.round(mx*Math.min(1,f*1.15)),behavior:'smooth'}); } }catch(e){} } }); } }
+ const t=slideText(islide); const me=islide; window.__isTok=(window.__isTok||0)+1; const tok=window.__isTok; /* 31/12: αυτόματη μετάβαση στην επόμενη σελίδα όταν τελειώσει το κείμενο */ const auto=()=>{ setTimeout(()=>{ if(tok!==window.__isTok||islide!==me) return; const ib=document.getElementById('intro'); if(!ib||ib.classList.contains('hide')) return; if(islide<SLIDES.length-1) introShow(islide+1); },900); }; if(t){ if(!VOX.on){ setTimeout(()=>{ if(tok===window.__isTok) auto(); }, Math.min(40000,Math.max(6000,t.split(/\s+/).length*330))); return; } const ps=VOX.pieces(VOX.clean(t)); const tot=ps.reduce((n,x)=>n+x.length,0)||1; let acc=[0]; ps.forEach((x,k)=>acc.push(acc[k]+x.length));
+   VOX.speakSeq(ps,{ done:auto, onStart:(k)=>{ try{ const b=document.querySelector('#intro .ibox'); const mx=b.scrollHeight-b.clientHeight; if(mx>8){ const f=Math.max(0,(acc[k]/tot)-0.12); b.scrollTo({top:Math.round(mx*Math.min(1,f*1.15)),behavior:'smooth'}); } }catch(e){} } }); } }
 function slideText(i){ const sl=document.querySelectorAll('#islides .slide')[i]; if(!sl) return ''; const c=sl.cloneNode(true); c.querySelectorAll('button').forEach(b=>b.remove()); c.querySelectorAll('h2,h4,li,p').forEach(e=>e.append('. ')); return c.textContent.replace(/\s+/g,' ').replace(/(\.\s*){2,}/g,'. '); }
 function guideText(solo,name){ return `Η πρώτη ζαριά καθορίζει τον ήχο από τον οποίο ξεκινάς: αν το μπλε φέρει μεγαλύτερο αριθμό, ξεκινάς από κύριο ήχο· αν το κόκκινο, από πλάγιο. Μετά, το μπλε ζάρι σε ανεβάζει και το κόκκινο σε κατεβάζει· τα βελάκια δείχνουν πού μπορείς να πας. Διάλεξε θέση και απάντησε στην ερώτηση. ${solo?'Παίζεις μόνος, για εξάσκηση, και με κάθε απάντηση μαθαίνεις κάτι.':'Αν απαντήσεις σωστά, ξαναρίχνεις· αν κάνεις λάθος, ο λόγος περνά στον άλλο χορό.'} Αρχίζει ο ${name}. Πάτα «Ρίξε τα ζάρια» για να βρεις τον ήχο εκκίνησης.`; }
 function guide(){ VOX.speak(guideText(P.length===1,nm(P[turn]))); }
