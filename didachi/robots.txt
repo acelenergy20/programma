@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /ichografiseis/
+Disallow: /scholi/
+
+Sitemap: https://didachi.com/sitemap.xml
