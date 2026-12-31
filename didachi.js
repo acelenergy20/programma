@@ -1,4 +1,4 @@
-/* Διδαχή · ψηφιακή βοηθός (σύστημα ΤΝ) — παράθυρο συνομιλίας
+/* Ευτέρπη · ψηφιακή βοηθός (σύστημα ΤΝ) της Διδαχής — παράθυρο συνομιλίας
    Ενσωμάτωση:
    <script src="https://programma.politisk.gr/didachi.js" defer
            data-endpoint="https://bot.politisk.gr"
@@ -11,29 +11,29 @@
 
   const T = {
     el: {
-      open: 'Ρωτήστε τη Διδαχή', close: 'Κλείσιμο', title: 'Διδαχή', sub: 'ψηφιακή βοηθός · σύστημα ΤΝ',
-      hello: 'Καλώς ορίσατε. Είμαι η Διδαχή, ψηφιακή βοηθός (σύστημα ΤΝ) του Προγράμματος εκμάθησης ψαλτικής. Πώς μπορώ να σας βοηθήσω;',
-      ph: 'Γράψτε την ερώτησή σας…', send: 'Αποστολή', wait: 'Η Διδαχή γράφει…', clear: 'Νέα συνομιλία',
+      open: 'Ρωτήστε την Ευτέρπη', close: 'Κλείσιμο', title: 'Ευτέρπη', sub: 'ψηφιακή βοηθός · σύστημα ΤΝ',
+      hello: 'Καλώς ορίσατε. Είμαι η Ευτέρπη, ψηφιακή βοηθός (σύστημα ΤΝ) του Προγράμματος εκμάθησης ψαλτικής. Πώς μπορώ να σας βοηθήσω;',
+      ph: 'Γράψτε την ερώτησή σας…', send: 'Αποστολή', wait: 'Η Ευτέρπη γράφει…', clear: 'Νέα συνομιλία',
       chips: ['Ποια μαθήματα έχει αυτή την εβδομάδα;', 'Πώς γράφομαι στο Λαϊκό Πανεπιστήμιο;', 'Τι είναι ο πρώτος ήχος;'],
       note: 'Απαντά σύστημα τεχνητής νοημοσύνης και μπορεί να κάνει λάθη. Μη γράφετε ευαίσθητα προσωπικά στοιχεία.',
       privacy: 'Προσωπικά δεδομένα', privacyUrl: 'https://politisk.gr/prosopika-dedomena/',
       wTitle: 'Καλώς ορίσατε',
-      wText: 'Είμαι η Διδαχή, ψηφιακή βοηθός (σύστημα ΤΝ). Ρωτήστε με ό,τι θέλετε για τον ιστότοπο: θα σας οδηγήσω στη σωστή σελίδα και θα σας πω τι προσφέρεται, από τα μαθήματα και τις εγγραφές του Λαϊκού Πανεπιστημίου ως τη Μουσική στην Κοινότητα και την ψαλτική τέχνη.',
-      wAsk: 'Ρωτήστε τη Διδαχή', wLater: 'Συνέχεια στον ιστότοπο', wNote: 'Απαντά σύστημα τεχνητής νοημοσύνης και μπορεί να κάνει λάθη.',
+      wText: 'Είμαι η Ευτέρπη, ψηφιακή βοηθός (σύστημα ΤΝ). Ρωτήστε με ό,τι θέλετε για τον ιστότοπο: θα σας οδηγήσω στη σωστή σελίδα και θα σας πω τι προσφέρεται, από τα μαθήματα και τις εγγραφές του Λαϊκού Πανεπιστημίου ως τη Μουσική στην Κοινότητα και την ψαλτική τέχνη.',
+      wAsk: 'Ρωτήστε την Ευτέρπη', wLater: 'Συνέχεια στον ιστότοπο', wNote: 'Απαντά σύστημα τεχνητής νοημοσύνης και μπορεί να κάνει λάθη.',
       listen: 'Ακρόαση', stop: 'Διακοπή ακρόασης', mic: 'Υπαγόρευση με τη φωνή', micStop: 'Τέλος υπαγόρευσης', listening: 'Σας ακούω…',
       micNote: 'Η υπαγόρευση χρησιμοποιεί την υπηρεσία φωνής του προγράμματος περιήγησής σας (π.χ. της Google στον Chrome).',
       offline: 'Δεν υπάρχει σύνδεση. Δοκιμάστε ξανά σε λίγο, ή καλέστε τη Γραμματεία στο 210 3216626 (καθημερινές 17:00–20:00).'
     },
     en: {
-      open: 'Ask Didache', close: 'Close', title: 'Didache', sub: 'AI assistant',
-      hello: 'Welcome. I am Didache, the AI assistant of the programme for learning the psaltic art. How may I help you?',
-      ph: 'Type your question…', send: 'Send', wait: 'Didache is writing…', clear: 'New conversation',
+      open: 'Ask Euterpe', close: 'Close', title: 'Euterpe', sub: 'AI assistant',
+      hello: 'Welcome. I am Euterpe, the AI assistant of the programme for learning the psaltic art. How may I help you?',
+      ph: 'Type your question…', send: 'Send', wait: 'Euterpe is writing…', clear: 'New conversation',
       chips: ['Which lectures are on this week?', 'How do I register at the People’s University?', 'What is the first mode?'],
       note: 'Answers come from an AI system and may contain mistakes. Please do not share sensitive personal data.',
       privacy: 'Privacy', privacyUrl: 'https://politisk.gr/en/privacy/',
       wTitle: 'Welcome',
-      wText: 'I am Didache, an AI assistant. Ask me anything about this website: I will take you to the right page and tell you what is on offer, from the People\u2019s University courses and registration to Music in the Community and the psaltic art.',
-      wAsk: 'Ask Didache', wLater: 'Continue to the website', wNote: 'Answers come from an AI system and may contain mistakes.',
+      wText: 'I am Euterpe, an AI assistant. Ask me anything about this website: I will take you to the right page and tell you what is on offer, from the People\u2019s University courses and registration to Music in the Community and the psaltic art.',
+      wAsk: 'Ask Euterpe', wLater: 'Continue to the website', wNote: 'Answers come from an AI system and may contain mistakes.',
       listen: 'Listen', stop: 'Stop reading', mic: 'Speak your question', micStop: 'Stop dictation', listening: 'Listening…',
       micNote: 'Dictation uses your browser\u2019s speech service (e.g. Google in Chrome).',
       offline: 'No connection. Please try again shortly, or call the Secretariat on +30 210 3216626 (weekdays 17:00–20:00).'
@@ -272,7 +272,7 @@
       if (same) return;                                   // δεύτερο πάτημα: διακοπή
       btn.setAttribute('aria-pressed', 'true'); btn.lastChild.textContent = ' ' + this.t.stop; this.speaking = btn;
       const done = () => { if (this.speaking === btn) { btn.setAttribute('aria-pressed', 'false'); btn.lastChild.textContent = ' ' + this.t.listen; this.speaking = null; this.audio = null; } };
-      if (this.serverTts) {                               // γυναικεία φωνή της Διδαχής, ίδια παντού
+      if (this.serverTts) {                               // γυναικεία φωνή της Ευτέρπης, ίδια παντού
         try {
           const r = await fetch(this.endpoint + '/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, sig, lang: this.lang }) });
           if (!r.ok) throw new Error('tts ' + r.status);
