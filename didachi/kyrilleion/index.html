@@ -631,8 +631,7 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 
 
 
-
-<script id="kyrver">(function(){var V="20261231112106";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<script id="kyrver">(function(){var V="20261213214157";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -2014,15 +2013,15 @@ const Tray=(function(){
   L.shadow.mapSize.set(1024,1024); Object.assign(L.shadow.camera,{left:-9,right:9,top:9,bottom:-9}); scene.add(L);
   const fl=new THREE.Mesh(new THREE.PlaneGeometry(60,40),new THREE.MeshStandardMaterial({color:0x3e5a46,roughness:.97}));
   fl.rotation.x=-Math.PI/2; fl.receiveShadow=true; scene.add(fl);
-  world=new CANNON.World(); world.gravity.set(0,-40,0); world.broadphase=new CANNON.NaiveBroadphase(); world.solver.iterations=14;
-  world.defaultContactMaterial.restitution=.32; world.defaultContactMaterial.friction=.25;
+  world=new CANNON.World(); world.gravity.set(0,-110,0); world.broadphase=new CANNON.NaiveBroadphase(); world.solver.iterations=14;
+  world.defaultContactMaterial.restitution=.26; world.defaultContactMaterial.friction=.55; /* 31/12: πραγματικό ζάρι: γρήγορο κύλισμα, άμεσο «κάθισμα» */
   const add=(x,y,z,rx,ry)=>{const b=new CANNON.Body({mass:0,shape:new CANNON.Plane()}); b.position.set(x,y,z); b.quaternion.setFromEuler(rx,ry,0); world.addBody(b);};
   add(0,0,0,-Math.PI/2,0); add(0,0,-4.6,0,0); add(0,0,4.6,0,Math.PI); add(-6.6,0,0,0,Math.PI/2); add(6.6,0,0,0,-Math.PI/2);
   const ld=new THREE.TextureLoader();
   [[UPF,0x1f4f8a],[DNF,0xaa2626]].forEach(([F,c],k)=>{
    const mats=VAL.map(v=>{const t=ld.load(F[v-1]); t.anisotropy=4; return new THREE.MeshStandardMaterial({map:t,roughness:.45,metalness:.05});});
    const m=new THREE.Mesh(new THREE.BoxGeometry(1.6,1.6,1.6),mats); m.castShadow=true; scene.add(m);
-   const b=new CANNON.Body({mass:1,shape:new CANNON.Box(new CANNON.Vec3(.8,.8,.8))}); b.linearDamping=.1; b.angularDamping=.14; world.addBody(b); let _lk=0; b.addEventListener('collide',e=>{ try{ const v=Math.abs(e.contact.getImpactVelocityAlongNormal()), n=performance.now(); if(v>1.2&&n-_lk>45&&typeof SND!=='undefined'&&SND.knock){ _lk=n; SND.knock(v/16); } }catch(x){} });
+   const b=new CANNON.Body({mass:1,shape:new CANNON.Box(new CANNON.Vec3(.8,.8,.8))}); b.linearDamping=.22; b.angularDamping=.32; world.addBody(b); let _lk=0; b.addEventListener('collide',e=>{ try{ const v=Math.abs(e.contact.getImpactVelocityAlongNormal()), n=performance.now(); if(v>1.2&&n-_lk>45&&typeof SND!=='undefined'&&SND.knock){ _lk=n; SND.knock(v/16); } }catch(x){} });
    dice.push({m,b});
   });
   ready=true;
@@ -2038,7 +2037,7 @@ const Tray=(function(){
   // δύο ζάρια στο ίδιο σημείο: το δεύτερο παραμερίζει
   if(T.length){ const a=dice[0].m.position, b2=dice[1].m.position; T.forEach(t=>{ const o=t.d===dice[0]?b2:a; const dx=t.p1.x-o.x, dz=t.p1.z-o.z, dd=Math.hypot(dx,dz); if(dd<1.75){ const k=(1.75-dd)/(dd||1); t.p1.x+=dx*k||1.75; t.p1.z+=dz*k; } }); }
   if(!T.length){ done(); return; }
-  const t0=performance.now(), D=380;
+  const t0=performance.now(), D=200;
   (function anim(){ const u=Math.min(1,(performance.now()-t0)/D), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
     T.forEach(t=>{ t.d.m.quaternion.copy(t.q0).slerp(t.q1,e); t.d.m.position.lerpVectors(t.p0,t.p1,e); });
     ren.render(scene,cam);
@@ -2049,18 +2048,18 @@ const Tray=(function(){
   return new Promise(res=>{
    box.classList.add('show','big'); if(!ready) init();
    dice.forEach((d,i)=>{ const b=d.b; b.position.set(-5.4+Math.random()*.6, 3+i*1.6, (i?1.6:-1.6)+Math.random()-.5);
-     b.velocity.set(16+Math.random()*7, 2+Math.random()*3, (Math.random()-.5)*8);
-     b.angularVelocity.set((Math.random()-.5)*30,(Math.random()-.5)*30,(Math.random()-.5)*30);
+     b.velocity.set(21+Math.random()*8, 1+Math.random()*2, (Math.random()-.5)*9);
+     b.angularVelocity.set((Math.random()-.5)*38,(Math.random()-.5)*38,(Math.random()-.5)*38);
      b.quaternion.setFromEuler(Math.random()*6.28,Math.random()*6.28,Math.random()*6.28); });
    let still=0,t0=performance.now(); cancelAnimationFrame(raf);
    (function loop(){
      world.step(1/60); world.step(1/60);
      dice.forEach(d=>{d.m.position.copy(d.b.position); d.m.quaternion.copy(d.b.quaternion);});
      ren.render(scene,cam);
-     const calm=dice.every(d=>d.b.velocity.norm()<.08&&d.b.angularVelocity.norm()<.08); /* 13/12: ζάρι ακουμπισμένο λοξά στον τοίχο: ισιώνει αμέσως, χωρίς αναμονή */
+     const calm=dice.every(d=>d.b.velocity.norm()<.35&&d.b.angularVelocity.norm()<.6); /* 13/12: ζάρι ακουμπισμένο λοξά στον τοίχο: ισιώνει αμέσως, χωρίς αναμονή */
      still=calm?still+1:0;
-     if(still>10||performance.now()-t0>4500){ const r=[top(dice[0].b),top(dice[1].b)];
-        settle(()=>setTimeout(()=>{ box.classList.remove('big'); setTimeout(()=>{ box.classList.remove('show'); res(r); },650); },1000)); return; }
+     if(still>4||performance.now()-t0>2600){ window.__kphys=performance.now()-t0; const r=[top(dice[0].b),top(dice[1].b)];
+        settle(()=>setTimeout(()=>{ box.classList.remove('big'); setTimeout(()=>{ box.classList.remove('show'); res(r); },500); },750)); return; }
      raf=requestAnimationFrame(loop);
    })();
   });
