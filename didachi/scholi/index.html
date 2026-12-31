@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Διδαχή · Σχολή Ψαλτικής Τέχνης</title>
-<meta name="claude:search" content="Ιστοσελίδα της Σχολής Ψαλτικής Τέχνης Διδαχή, σε σκούρο μπλε και χρυσό με λογότυπο σε ύφος μεσαιωνικού χειρογράφου. Παρουσιάζει σκοπό, τμήματα, κατευθύνσεις σπουδών, εργαλεία, μέθοδο μελέτης, βιογραφικό του Διευθυντή Σπουδών, κανονισμό λειτουργίας και εγγραφές.">
+<meta name="claude:search" content="Ιστοσελίδα της Σχολής Ψαλτικής Τέχνης Διδαχή, σε χρώματα περγαμηνής, κιννάβαρι και καστανό μελάνι, με λογότυπο βυζαντινής μικρογραφίας. Παρουσιάζει σκοπό, τμήματα, κατευθύνσεις σπουδών, εργαλεία, μέθοδο μελέτης, βιογραφικό του Διευθυντή Σπουδών, κανονισμό λειτουργίας και εγγραφές.">
 <meta name="description" content="Η Διδαχή είναι Σχολή Ψαλτικής Τέχνης της ΕΥΤΕΡΠΗΣ. Εκκλησιαστική μουσική, δημοτικό τραγούδι, μουσική προπαίδεια, διαδικτυακό τμήμα, χορωδίες και έρευνα, με επιστήμη, τεχνολογία και προφορικότητα.">
 <link rel="icon" href="assets/didachi-192.png">
-<meta name="theme-color" content="#0b1630">
+<meta name="theme-color" content="#f6deb0">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Διδαχή">
 <meta property="og:title" content="Διδαχή · Σχολή Ψαλτικής Τέχνης">
@@ -53,6 +53,31 @@ section{padding:70px 0 20px;position:relative;z-index:1}
 .num{font-size:34px;line-height:1;color:var(--gold2);font-style:italic;margin-bottom:8px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
+<style id="palette-cheirografo">
+/* Διδαχή: παλέτα από τη μικρογραφία του λογοτύπου (περγαμηνή · κιννάβαρι · καστανό μελάνι · ώχρα · πράσινο · κυανό) */
+:root{--ink:#3b2413;--muted:#6f5034;--gold:#b3261e;--gold2:#c98a1e;--line:rgba(140,80,30,.30);--card:rgba(255,247,226,.78);--red:#b3261e;--parch:#f6deb0;--green:#2f5b34;--blue:#5a7db6;--ochre:#d99a2b}
+body{color:var(--ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .28 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 0%,#fdeec9 0%,#f6deb0 45%,#ecca8c 100%) #f6deb0;background-attachment:fixed}
+a{color:#9e2218}a:hover{color:#5e140e}
+.gold{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--red);-webkit-text-fill-color:var(--red)}
+nav.top{background:rgba(246,222,176,.92);border-bottom:0;box-shadow:0 1px 0 #b3261e,0 4px 0 #f6deb0,0 5px 0 #c98a1e}
+nav.top .brand{color:var(--red)}
+nav.top .brand img{border-radius:8px;box-shadow:0 0 0 1px var(--line)}
+nav.top .links a{color:var(--ink)}nav.top .links a:hover{color:var(--red)}
+.btn.p{background:linear-gradient(180deg,#c83020,#9c1f17);color:#fff4dc;box-shadow:0 6px 16px rgba(120,30,15,.25)}
+.btn.s{border-color:var(--ink);color:var(--ink)}
+.btn:focus-visible,summary:focus-visible,a:focus-visible{outline-color:#2f5b34}
+.rule{height:6px;width:120px;background:linear-gradient(#b3261e 0 2px,transparent 2px 4px,#c98a1e 4px 6px)}
+.card{background:var(--card);border:1px solid var(--line);box-shadow:inset 0 0 0 4px rgba(255,247,226,.6),inset 0 0 0 5px rgba(201,138,30,.35)}
+.card h3{color:var(--red)}
+.num{color:var(--green)}
+.leaf{background:#fff3d6!important;box-shadow:0 18px 40px rgba(90,45,10,.28),0 0 0 1px rgba(140,80,30,.4)!important}
+.hero .tag{color:var(--green)!important}
+.path .card{border-color:rgba(179,38,30,.45)!important}
+.path .dur,.steps li:before{background:var(--green)!important;color:#fff4dc!important}
+tr.end td{background:rgba(201,138,30,.14)!important}
+.fab{background:linear-gradient(180deg,#c83020,#9c1f17)!important;color:#fff4dc!important}
+::selection{background:#b3261e;color:#fff4dc}
+</style>
 </head>
 <body>
 
@@ -81,12 +106,12 @@ section{padding:70px 0 20px;position:relative;z-index:1}
 <div class="ctas"><a class="btn p" href="#eggrafes">Εγγραφές 2027</a><a class="btn s" href="https://didachi.com/">Ρωτήστε τη Διδαχή</a></div>
 <p class="note">Επιστήμη · Τεχνολογία · Προφορικότητα · με φορέα την ΕΥΤΕΡΠΗ</p>
 </div>
-<figure class="leaf" style="margin:0"><img src="assets/didachi-cheirografo.webp" alt="διδαχή · σχολὴ ψαλτικῆς τέχνης, με το σημάδι του τετάρτου ήχου στη θέση του «δι»"></figure>
+<figure class="leaf" style="margin:0"><img src="assets/didachi-logo.webp" alt="διδαχή · σχολὴ ψαλτικῆς τέχνης, με το σημάδι του τετάρτου ήχου στη θέση του «δι»"></figure>
 </div></header>
 
 <style>
 .mark{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;max-width:900px;margin:10px auto 0}
-.mark img{width:120px;height:120px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.mark img{width:120px;height:120px;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
 .mark p{margin:0;color:var(--muted)}
 @media(max-width:560px){.mark{grid-template-columns:1fr;text-align:center}.mark img{margin:0 auto}}
 </style>
@@ -107,7 +132,7 @@ section{padding:70px 0 20px;position:relative;z-index:1}
 <div class="card"><div class="num">β΄</div><h3>Τεχνολογία</h3><p>Η ψηφιακή βοηθός Διδαχή απαντά σε ερωτήσεις θεωρίας τη νύχτα πριν από το μάθημα. Το ψηφιακό μονόχορδο κάνει ακουστούς τους λόγους των διαστημάτων. Το Κυρίλλειον κάνει την επανάληψη παιχνίδι.</p></div>
 <div class="card"><div class="num">γ΄</div><h3>Προφορικότητα</h3><p>Ο δάσκαλος ψάλλει και ο μαθητής μαθαίνει πρώτα με το αυτί και μετά με το μάτι. Ακούω πριν μετρήσω: έτσι παραδόθηκε το μέλος από γενιά σε γενιά, και έτσι το παραδίδουμε κι εμείς.</p></div>
 </div>
-<div class="mark"><img src="assets/didachi-sfragida.webp" alt="Η σφραγίδα της Διδαχής">
+<div class="mark"><img src="assets/didachi-di.webp" alt="Το «δι» της Διδαχής: το σημάδι του τετάρτου ήχου">
 <p><strong style="color:var(--gold)">Το σημάδι.</strong> Το πρώτο «δι» της λέξης διδαχή είναι το ψαλτικό σημάδι του τετάρτου ήχου, όπως γράφεται κάτω από τη μαρτυρία του φθόγγου Δι. Ο Δι είναι η βάση του τετάρτου ήχου άγια· από εκεί ξεκινά και το όνομά μας.</p></div>
 </div></section>
 
