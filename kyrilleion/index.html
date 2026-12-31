@@ -318,6 +318,15 @@ a[href="/didachi/kyrilleion/"][style*="color: #f7e08f; border: 2px solid #d9b45a
   function open(){p.style.display='flex';}function close(){p.style.display='none';}
   if(b){b.addEventListener('click',open);b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});}
   document.getElementById('kpx').onclick=close;p.addEventListener('click',function(e){if(e.target===p)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p.style.display==='flex')close();});})();</script>
+  <div id="kdice1" role="button" tabindex="0" aria-label="Κυρίλλειον · παιχνίδι γνώσεων ψαλτικής" style="display:none;position:fixed;inset:0;z-index:210;cursor:pointer;background:radial-gradient(ellipse at 50% 40%,#1f3f7a 0%,#0b1630 60%,#050a19 100%);align-items:center;justify-content:center;flex-direction:column;transition:opacity .7s">
+    <video id="kdv" muted playsinline preload="auto" poster="assets/kyr-zaria.jpg" style="width:min(600px,72vh);height:auto;display:block"><source src="assets/kyr-zaria.mp4" type="video/mp4"></video>
+    <div id="kdhint" style="opacity:0;margin-top:10px;font-size:22px;color:#f7e08f;transition:opacity .6s">👆 Πατήστε για να συνεχίσετε</div>
+  </div>
+  <script>/* 31/12: στον υπολογιστή πρώτα η σελίδα με τα ζάρια, μετά το καραβάκι, μετά οι άλλες */(function(){var res;window.KDICE=new Promise(function(r){res=r;});if(innerWidth<900){res();return;}var d=document.getElementById('kdice1'),v=document.getElementById('kdv'),h=document.getElementById('kdhint');d.style.display='flex';document.documentElement.style.overflow='hidden';
+  var gone=false;function go(){if(gone)return;gone=true;d.style.opacity='0';setTimeout(function(){d.style.display='none';res();var g=document.getElementById('kgate');if(g&&getComputedStyle(g).display!=='none'){var s=g.querySelector('.sail');if(s){s.style.animation='none';void s.offsetWidth;s.style.animation='';}}else{document.documentElement.style.overflow='';}},700);}
+  d.addEventListener('click',go);d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape')go();});
+  v.addEventListener('ended',function(){h.style.opacity='1';});setTimeout(function(){h.style.opacity='1';},6000);
+  var p=v.play();if(p&&p.catch)p.catch(function(){h.style.opacity='1';});})();</script>
   <div id="kgate" role="button" tabindex="0" aria-label="Αίσιο και ευτυχές 2027" style="display:none;position:fixed;inset:0;z-index:200;cursor:pointer;background:radial-gradient(ellipse at 50% 40%,#1f3f7a 0%,#0b1630 60%,#050a19 100%);flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity .7s">
     <div id="kgsea" style="position:absolute;left:0;right:0;top:50%;height:300px;transform:translateY(-62%);pointer-events:none"><div class="sail" style="position:absolute;top:50%;left:calc(50% - 118px);width:236px;animation:kgarrive 6s cubic-bezier(.2,.7,.3,1) both;filter:drop-shadow(0 0 22px rgba(255,215,94,.5))"><div class="bob" style="animation:bob 3.2s ease-in-out infinite"><div class="bface" style="transform:scaleX(-1)"><img src="assets/karavaki.svg?v=2" alt="" style="width:100%;display:block"></div></div></div></div>
     <div style="position:absolute;left:0;right:0;top:calc(50% + 86px);text-align:center;padding:0 16px">
@@ -331,7 +340,7 @@ a[href="/didachi/kyrilleion/"][style*="color: #f7e08f; border: 2px solid #d9b45a
   var g=document.getElementById('kgate');g.style.display='flex';document.documentElement.style.overflow='hidden';
   var done=false;function enter(ev){if(done)return;done=true;var au=document.getElementById('kaud');if(ev){try{localStorage.setItem('kyrMute','0')}catch(e){}var mb=document.getElementById('kmute');if(mb)mb.textContent='🔊';}if(au&&(ev||!(localStorage.getItem('kyrMute')==='1'))){var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});}
     g.style.opacity='0';document.documentElement.style.overflow='';setTimeout(function(){g.style.display='none'},700);}
-  g.addEventListener('click',enter);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();enter();}});g.focus&&setTimeout(function(){g.focus()},50);(window.KREADY||Promise.resolve()).then(function(){setTimeout(function(){var au=document.getElementById('kaud');var m=false;try{m=localStorage.getItem('kyrMute')==='1'}catch(e){}if(au&&au.paused&&!m){var h=document.getElementById('kghint');if(h)h.style.display='block';}else{setTimeout(function(){enter(null)},3000);}},6000);});})();</script>
+  g.addEventListener('click',enter);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();enter();}});g.focus&&setTimeout(function(){g.focus()},50);Promise.all([window.KREADY||Promise.resolve(),window.KDICE||Promise.resolve()]).then(function(){setTimeout(function(){var au=document.getElementById('kaud');var m=false;try{m=localStorage.getItem('kyrMute')==='1'}catch(e){}if(au&&au.paused&&!m){var h=document.getElementById('kghint');if(h)h.style.display='block';}else{setTimeout(function(){enter(null)},3000);}},6000);});})();</script>
     <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
       <div class="gold" style="font-size: clamp(44px, 6vw, 86px); font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; line-height: 1.02">ΚΥΡΙΛΛΕΙΟΝ</div>
       <div style="font-size: clamp(22px, 2.6vw, 32px); font-style: italic; color: #f3e7c4">παιχνίδι γνώσεων ψαλτικής</div>
@@ -474,7 +483,7 @@ window.addEventListener('touchend',function(){if(!bottom()){paused=false;rest(25
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});rest(2500);paused=false;}}},true);
 var g=document.getElementById('kgate');
 function waitGate(){if(g&&getComputedStyle(g).display!=='none'){setTimeout(waitGate,300);return;}begin();}
-(window.KREADY||Promise.resolve()).then(waitGate);})();</script>
+Promise.all([window.KREADY||Promise.resolve(),window.KDICE||Promise.resolve()]).then(waitGate);})();</script>
 <script id="kwake">/* 11/12: η οθόνη μένει ανοιχτή όσο είναι ανοιχτή η σελίδα */
 (function(){if(!('wakeLock' in navigator))return;var lk=null;function req(){if(document.visibilityState!=='visible'||lk)return;navigator.wakeLock.request('screen').then(function(l){lk=l;l.addEventListener('release',function(){lk=null;});}).catch(function(){});}
 document.addEventListener('visibilitychange',req);['pointerdown','touchend','click'].forEach(function(e){document.addEventListener(e,req,{capture:true,passive:true});});req();})();</script>
@@ -516,7 +525,7 @@ function start(){if(on)return;on=true;unlock();setTimeout(step,900);}
 ['pointerdown','touchend','click'].forEach(function(ev){document.addEventListener(ev,function(){if(!unlocked)unlock();if(!on)start();},{capture:true,passive:true});});
 var g=document.getElementById('kgate');
 function waitGate(){if(g&&getComputedStyle(g).display!=='none'){setTimeout(waitGate,300);return;}setTimeout(function(){start();},600);}
-(window.KREADY||Promise.resolve()).then(waitGate);
+Promise.all([window.KREADY||Promise.resolve(),window.KDICE||Promise.resolve()]).then(waitGate);
 var kk=document.getElementById('kskip');if(kk)kk.addEventListener('click',function(){on=false;try{au.pause();}catch(e){}});
 })();</script>
 <footer style="border-top: 1px solid rgba(217,180,90,0.35); padding: 30px 32px 40px">
