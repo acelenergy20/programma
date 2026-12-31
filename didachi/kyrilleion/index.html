@@ -632,7 +632,7 @@ body.xmas-on #sboat .sail{width:min(52vw,330px)!important;opacity:1!important;fi
 
 
 
-<script id="kyrver">(function(){var V="20261214151358";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<script id="kyrver">(function(){var V="20261231112106";try{fetch("/kyrilleion/version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V){var k="kyrrl"+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();</script>
 </head>
 <body>
 <div id="bgart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -2595,6 +2595,28 @@ const TILT=(function(){ const X=56*Math.PI/180; let act=false, lastRz=null;
    box.innerHTML=h; document.body.classList.add('kfig'); }
  addEventListener('resize',()=>{ try{ if(act) upd(); }catch(e){} });
  return {upd,figs};
+})();
+</script>
+<style id="kdesk3112">/* 31/12: σε υπολογιστή, το δικό μου θυμιατό μεγάλο αριστερά· όλοι οι άλλοι δεξιά, ο ένας κάτω από τον άλλο */
+@media(min-width:901px){
+ .bwrap{padding-left:300px!important;padding-right:170px!important;max-width:calc(var(--bs,900px) + 490px + 20px)!important}
+ .pslot{left:auto!important;right:auto!important;bottom:auto!important}
+ .pslot.mineslot{left:0!important;top:70px!important;width:300px!important;transform-origin:0 0!important}
+ .pslot:not(.mineslot){right:0!important;width:160px!important;transform-origin:100% 0!important}
+ .pslot:not(.mineslot)[data-k=r0]{top:40px!important}
+ .pslot:not(.mineslot)[data-k=r1]{top:calc(40px + 31%)!important}
+ .pslot:not(.mineslot)[data-k=r2]{top:calc(40px + 62%)!important}
+ .player.mine .pz svg.cens{width:296px!important;height:528px!important}
+ .pslot:not(.mineslot) .pz svg.cens{width:92px!important;height:164px!important}
+ body.entering .pslot.mineslot{animation-name:sideL!important}
+ body.entering .pslot:not(.mineslot){animation-name:sideR!important}
+}
+</style>
+<script id="kdesk3112js">/* 31/12: σειρά των άλλων παικτών στη δεξιά στήλη (υπολογιστής) */
+(function(){
+ function order(){ var k=0; for(var i=0;i<4;i++){ var el=document.getElementById('ps'+i); if(!el) continue; var key=(el.classList.contains('mineslot')||el.style.display==='none')?null:'r'+(k++); if(key===null){ if(el.hasAttribute('data-k')) el.removeAttribute('data-k'); } else if(el.getAttribute('data-k')!==key){ el.setAttribute('data-k',key); } } }
+ function init(){ var mo=new MutationObserver(order); for(var i=0;i<4;i++){ var el=document.getElementById('ps'+i); if(el) mo.observe(el,{attributes:true,attributeFilter:['class','style']}); } order(); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
 </body>
