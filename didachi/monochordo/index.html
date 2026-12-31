@@ -106,7 +106,8 @@ td:first-child,th:first-child{text-align:left}
   const L0=60, L1=840, Y=90; // άκρα χορδής
   let frac=1; // ποσοστό ηχούσας χορδής
   let ctx=null;
-  function ac(){ if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)(); if(ctx.state==='suspended') ctx.resume(); return ctx; }
+  let out=null; /* 31/12: δυνατότερος ήχος· κοινή έξοδος με ενίσχυση και συμπιεστή, ώστε να μη «σπάει» */
+  function ac(){ if(!ctx){ ctx=new (window.AudioContext||window.webkitAudioContext)(); const m=ctx.createGain(); m.gain.value=2.6; const k=ctx.createDynamicsCompressor(); k.threshold.value=-12; k.knee.value=8; k.ratio.value=10; k.attack.value=.003; k.release.value=.2; m.connect(k); k.connect(ctx.destination); out=m; } if(ctx.state==='suspended') ctx.resume(); return ctx; }
   function base(){ return +document.getElementById('base').value; }
   function pluck(freq, when=0, dur=1.6, gain=.22){
     const c=ac(), t=c.currentTime+when;
@@ -114,7 +115,7 @@ td:first-child,th:first-child{text-align:left}
     o1.type='triangle'; o2.type='sine'; o1.frequency.value=freq; o2.frequency.value=freq*2;
     const g2=c.createGain(); g2.gain.value=.25;
     f.type='lowpass'; f.frequency.value=Math.min(4000,freq*8);
-    o1.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(c.destination);
+    o1.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(out);
     g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(gain,t+.01); g.gain.exponentialRampToValueAtTime(.0008,t+dur);
     o1.start(t); o2.start(t); o1.stop(t+dur+.05); o2.stop(t+dur+.05);
   }
