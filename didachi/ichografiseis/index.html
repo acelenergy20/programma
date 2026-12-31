@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ηχογραφήσεις · Διδαχή · Εργαστήρι Ψαλτικής Τέχνης</title>
+<meta name="description" content="Ηχογραφείτε τη μελέτη σας, βλέπετε τη μελωδική σας γραμμή σε μόρια δίπλα στου δασκάλου και τη στέλνετε για αξιολόγηση.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6deb0">
+<link rel="icon" href="../scholi/assets/didachi-192.png">
+<style>
+@font-face{font-family:'Caudex';font-weight:400;font-display:swap;src:url(../scholi/assets/caudex-greek-400-normal.woff2) format('woff2');unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:'Caudex';font-weight:400;font-display:swap;src:url(../scholi/assets/caudex-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Caudex';font-weight:400;font-style:italic;font-display:swap;src:url(../scholi/assets/caudex-greek-400-italic.woff2) format('woff2');unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:'Caudex';font-weight:700;font-display:swap;src:url(../scholi/assets/caudex-greek-700-normal.woff2) format('woff2');unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:'Comfortaa';font-weight:700;font-display:swap;src:url(../scholi/assets/comfortaa-greek-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Comfortaa';font-weight:700;font-display:swap;src:url(../scholi/assets/comfortaa-latin-700-normal.woff2) format('woff2')}
+:root{--ink:#3b2413;--muted:#6f5034;--red:#b3261e;--ochre:#c98a1e;--green:#2f5b34;--line:rgba(140,80,30,.30);--card:rgba(255,247,226,.86)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.6 Caudex,Georgia,serif;background:radial-gradient(ellipse at 50% 0%,#fdeec9 0%,#f6deb0 45%,#ecca8c 100%) #f6deb0;background-attachment:fixed}
+a{color:#9e2218}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+nav{position:sticky;top:0;z-index:5;background:rgba(246,222,176,.94);box-shadow:0 1px 0 #b3261e,0 4px 0 #f6deb0,0 5px 0 #c98a1e}
+nav .wrap{display:flex;align-items:center;gap:12px;height:58px}
+nav a.b{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--red);letter-spacing:.3em;font-size:15px}
+nav img{width:34px;height:34px;border-radius:7px}
+nav .r{margin-left:auto;font-size:15px}
+h1{font-weight:400;color:var(--red);font-size:clamp(30px,5vw,44px);margin:28px 0 4px}
+.lead{margin:0 0 18px;color:var(--muted);font-style:italic}
+h2{font-weight:400;color:var(--red);font-size:24px;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px;box-shadow:inset 0 0 0 4px rgba(255,247,226,.6),inset 0 0 0 5px rgba(201,138,30,.3)}
+.step{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff4dc;font:700 15px Comfortaa,sans-serif;margin-right:8px;vertical-align:2px}
+.les{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.les button{text-align:left;font:inherit;font-size:16px;color:var(--ink);background:#fff8e6;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.les button[aria-pressed=true]{border:2px solid var(--red);background:#fff3d6}
+.les small{display:block;color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 20px;border-radius:12px;font:700 15px Comfortaa,sans-serif;cursor:pointer;border:2px solid var(--ink);background:transparent;color:var(--ink)}
+.btn.p{background:linear-gradient(180deg,#c83020,#9c1f17);color:#fff4dc;border-color:#9c1f17}
+.btn.g{background:var(--green);border-color:var(--green);color:#fff4dc}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.hint{color:var(--muted);font-size:15px;margin:6px 0 0}
+canvas{width:100%;height:300px;display:block;background:#fffaf0;border:1px solid var(--line);border-radius:12px}
+.rec-dot{width:12px;height:12px;border-radius:50%;background:var(--red);display:inline-block;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+.metrics{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin:12px 0}
+.metric{background:#fff8e6;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.metric b{display:block;font-size:26px;color:var(--green);font-weight:400}
+.metric span{font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font-size:14px;border-radius:99px;padding:3px 10px;border:1px solid var(--line);background:#fff8e6}
+.chip.ok{border-color:#2f5b34;color:#2f5b34}.chip.mid{border-color:#c98a1e;color:#8a5d10}.chip.bad{border-color:#b3261e;color:#b3261e}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:6px;border-radius:3px;vertical-align:2px;margin-right:4px}
+label.f{display:block;margin:10px 0 4px;font-size:15px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fffdf6;color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:15px}
+.chk input{margin-top:5px;width:18px;height:18px;accent-color:var(--red)}
+.note{font-size:14px;color:var(--muted);border-left:3px solid var(--ochre);padding:4px 10px;margin:10px 0}
+.msg{margin:8px 0;font-size:15px}.msg.err{color:var(--red)}.msg.ok{color:var(--green)}
+.mine .it{border-top:1px solid var(--line);padding:10px 0}
+.mine .it:first-child{border-top:0}
+.sc{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
+.sc span{background:#fff8e6;border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+.badge{display:inline-block;font:700 12px Comfortaa,sans-serif;padding:2px 9px;border-radius:99px;background:#efe0bd}
+.badge.reviewed{background:var(--green);color:#fff4dc}
+input[type=range]{width:220px;accent-color:var(--red)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:20px 0 40px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="b" href="../"><img src="../scholi/assets/didachi-192.png" alt="">ΔΙΔΑΧΗ</a><span class="r"><a href="../">← Το Εργαστήρι</a></span></div></nav>
+<main class="wrap">
+<h1>Ηχογραφείτε</h1>
+<p class="lead">Ακούτε το μάθημα, ψάλλετε, βλέπετε τη μελωδική σας γραμμή δίπλα σε εκείνη του δασκάλου και τη στέλνετε για αξιολόγηση. Δοκιμαστική λειτουργία.</p>
+
+<section class="card">
+  <h2><span class="step">1</span>Διαλέξτε μάθημα</h2>
+  <div class="les" id="les"></div>
+  <p class="hint" id="hint"></p>
+  <div class="row"><button class="btn" id="listen">▶ Ακούστε το μάθημα</button><span class="hint" id="refsrc"></span></div>
+</section>
+
+<section class="card">
+  <h2><span class="step">2</span>Ο Πα της φωνής σας</h2>
+  <p class="hint" style="margin-top:0">Ψάλτε έναν σταθερό Πα για τρία δευτερόλεπτα· έτσι το πλέγμα των φθόγγων προσαρμόζεται στη φωνή σας. Η σύγκριση με τον δάσκαλο λειτουργεί όπου κι αν ψάλλετε.</p>
+  <div class="row"><button class="btn" id="calib">🎙 Πάρτε τον Πα μου</button>
+  <input type="range" id="pa" min="90" max="440" step="1" value="147" aria-label="Συχνότητα του Πα"><span id="paout">147 Hz</span></div>
+</section>
+
+<section class="card">
+  <h2><span class="step">3</span>Ψάλλετε</h2>
+  <div class="row">
+    <button class="btn p" id="rec">● Ηχογράφηση</button>
+    <button class="btn" id="stop" disabled>■ Τέλος</button>
+    <span id="recst" class="hint"></span>
+  </div>
+  <label class="chk"><input type="checkbox" id="along"><span>Ψάλλω μαζί με το μάθημα (μόνο με ακουστικά, για να μη μπαίνει στο μικρόφωνο)</span></label>
+  <canvas id="cv" aria-label="Μελωδική γραμμή σε μόρια"></canvas>
+  <div class="legend"><span><i style="background:rgba(59,36,19,.45)"></i>δάσκαλος / μάθημα</span><span><i style="background:#2f5b34"></i>έως 3 μόρια</span><span><i style="background:#c98a1e"></i>3–6 μόρια</span><span><i style="background:#b3261e"></i>πάνω από 6</span></div>
+  <div id="res" hidden>
+    <div class="row"><audio id="play" controls style="width:100%"></audio></div>
+    <div class="metrics" id="metrics"></div>
+    <div id="pernote"></div>
+    <p class="note">Η μηχανή μετρά· ο δάσκαλος κρίνει. Οι μετρήσεις δείχνουν πού να προσέξετε. Οι έλξεις και οι ποιότητες είναι σκόπιμες «αποκλίσεις» και τις κρίνει ο δάσκαλος.</p>
+  </div>
+</section>
+
+<section class="card" id="send" hidden>
+  <h2><span class="step">4</span>Στείλτε στον δάσκαλο</h2>
+  <label class="f" for="nm">Ονοματεπώνυμο</label><input type="text" id="nm" maxlength="80" autocomplete="name">
+  <label class="f" for="nt">Σημείωση προς τον δάσκαλο (προαιρετικά)</label><textarea id="nt" rows="2" maxlength="600"></textarea>
+  <label class="chk"><input type="checkbox" id="minor"><span>Είμαι κάτω των 18 ετών</span></label>
+  <div id="grd" hidden><label class="f" for="gn">Ονοματεπώνυμο γονέα ή κηδεμόνα που συναινεί</label><input type="text" id="gn" maxlength="80"></div>
+  <label class="chk"><input type="checkbox" id="consent"><span>Συναινώ να φυλαχτεί η ηχογράφησή μου στο αρχείο του Εργαστηρίου, μόνο για τη διδασκαλία και την αξιολόγησή μου. Την ακούει μόνο ο δάσκαλος. Μπορώ να ζητήσω τη διαγραφή της στο info@didachi.com.</span></label>
+  <div class="row"><button class="btn g" id="go">Αποστολή</button><span class="msg" id="smsg"></span></div>
+</section>
+
+<section class="card mine">
+  <h2>Οι ηχογραφήσεις μου</h2>
+  <p class="hint" style="margin-top:0">Φαίνονται σε αυτή τη συσκευή. Εδώ θα βρείτε την αξιολόγηση και το σχόλιο του δασκάλου.</p>
+  <div id="mine"><p class="hint">Δεν έχετε στείλει ακόμη ηχογράφηση.</p></div>
+  <div class="row"><button class="btn" id="refresh">↻ Ανανέωση</button></div>
+</section>
+</main>
+<footer>Διδαχή · Εργαστήρι Ψαλτικής Τέχνης · πρόγραμμα της ΕΥΤΕΡΠΗΣ ΑΜΚΕ · <a href="../rotiste/">Ρωτήστε την Ευτέρπη</a></footer>
+<script src="analysi.js"></script>
+<script>
+(function(){
+  const R=window.Rec, $=id=>document.getElementById(id);
+  const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}, SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  let lesson=R.LESSONS[0], refs=new Set(), ref=null, basePa=LS('didachi.pa')||147, blob=null, dur=0, auto=null, cmpRes=null;
+  $('pa').value=basePa; $('paout').textContent=Math.round(basePa)+' Hz';
+
+  // ---- μαθήματα ----
+  function renderLessons(){
+    $('les').innerHTML=R.LESSONS.map(l=>`<button data-id="${l.id}" aria-pressed="${l.id===lesson.id}">${l.title}<small>${refs.has(l.id)?'με ηχογράφηση του δασκάλου':(l.notes?'με συνθετικό υπόδειγμα':'χωρίς υπόδειγμα ακόμη')}</small></button>`).join('');
+    $('hint').textContent=lesson.hint;
+  }
+  $('les').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lesson=R.LESSONS.find(l=>l.id===b.dataset.id);renderLessons();loadRef();});
+  async function loadRef(){
+    ref=null; $('refsrc').textContent='';
+    if(refs.has(lesson.id)){
+      try{ $('refsrc').textContent='φόρτωση ηχογράφησης δασκάλου…';
+        const ab=await (await fetch(R.API+'/ref/'+lesson.id)).arrayBuffer();
+        refAudio=URL.createObjectURL(new Blob([ab]));
+        const a=await R.analyseAudio(ab); ref=R.refFromContour(a.c); ref.dur=a.dur; $('refsrc').textContent='Υπόδειγμα: ηχογράφηση του δασκάλου';
+      }catch(e){ $('refsrc').textContent='Δεν φορτώθηκε η ηχογράφηση του δασκάλου.'; }
+    }
+    if(!ref && lesson.notes){ ref=R.synthRef(lesson); refAudio=null; $('refsrc').textContent='Υπόδειγμα: συνθετικό (μόρια της Επιτροπής 1881)'; }
+    if(!ref){ $('refsrc').textContent='Δεν υπάρχει ακόμη υπόδειγμα· η ηχογράφηση στέλνεται χωρίς σύγκριση.'; }
+    drawIdle();
+  }
+  let refAudio=null, audioCtx=null, playing=null;
+  function ctx(){ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); return audioCtx; }
+  function playReference(){
+    if(refAudio){ const a=new Audio(refAudio); a.play(); return a; }
+    if(lesson.notes){ const p=R.playRef(lesson,basePa,ctx()); return p; }
+    return null;
+  }
+  $('listen').onclick=()=>playReference();
+  function drawIdle(){ R.draw($('cv'),{ref:ref?{...ref,c:ref.c}:null,title:lesson.title}); }
+  window.addEventListener('resize',()=>{ cmpRes?R.draw($('cv'),{cmp:cmpRes,title:'Σύγκριση με το υπόδειγμα'}):drawIdle(); });
+
+  // ---- μικρόφωνο ----
+  let stream=null;
+  async function mic(){ if(stream) return stream;
+    stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}}); return stream; }
+
+  $('pa').oninput=e=>{basePa=+e.target.value;$('paout').textContent=basePa+' Hz';SS('didachi.pa',basePa);};
+  $('calib').onclick=async()=>{
+    try{ const s=await mic(), c=ctx(), src=c.createMediaStreamSource(s), an=c.createAnalyser(); an.fftSize=2048; src.connect(an);
+      const buf=new Float32Array(2048), fs=[]; $('calib').disabled=true; $('calib').textContent='Ψάλτε Πα…';
+      const t0=performance.now();
+      await new Promise(res=>{(function loop(){ an.getFloatTimeDomainData(buf); const r=R.yin(buf,c.sampleRate); if(r.f>0&&r.c>0.7) fs.push(r.f);
+        if(performance.now()-t0<3000) requestAnimationFrame(loop); else res(); })();});
+      src.disconnect(); $('calib').disabled=false; $('calib').textContent='🎙 Πάρτε τον Πα μου';
+      if(fs.length>20){ basePa=Math.round(R.median(fs)); $('pa').value=Math.min(440,Math.max(90,basePa)); $('paout').textContent=basePa+' Hz · από τη φωνή σας'; SS('didachi.pa',basePa); }
+      else $('paout').textContent='Δεν ακούστηκε καθαρός φθόγγος. Δοκιμάστε ξανά, πιο κοντά στο μικρόφωνο.';
+    }catch(e){ $('calib').disabled=false; $('calib').textContent='🎙 Πάρτε τον Πα μου'; alertMsg('Χρειάζεται άδεια για το μικρόφωνο.'); }
+  };
+  function alertMsg(t){ $('recst').textContent=t; }
+
+  // ---- ηχογράφηση με ζωντανή καμπύλη ----
+  let mr=null, chunks=[], live=null, liveRaf=0, t0=0, src=null, alongP=null;
+  $('rec').onclick=async()=>{
+    try{ const s=await mic(), c=ctx();
+      chunks=[]; const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+      mr=new MediaRecorder(s,mt?{mimeType:mt,audioBitsPerSecond:48000}:undefined);
+      mr.ondataavailable=e=>{if(e.data.size) chunks.push(e.data)}; mr.onstop=finish; mr.start(250);
+      src=c.createMediaStreamSource(s); const an=c.createAnalyser(); an.fftSize=2048; src.connect(an);
+      const buf=new Float32Array(2048); live={pts:[],T:ref?ref.dur:10}; t0=performance.now(); cmpRes=null; $('res').hidden=true; $('send').hidden=true;
+      if($('along').checked) alongP=playReference();
+      (function loop(){ an.getFloatTimeDomainData(buf); const r=R.yin(buf,c.sampleRate), t=(performance.now()-t0)/1000;
+        live.pts.push({t,m:r.f>0&&r.c>0.65?R.moria(r.f,basePa):NaN}); live.T=Math.max(live.T,t+0.5);
+        R.draw($('cv'),{ref,live,title:'Ζωντανά · Πα = '+Math.round(basePa)+' Hz'});
+        $('recst').innerHTML='<span class="rec-dot"></span> '+t.toFixed(1)+' δευτ.'; if(t>300){ stopRec(); return; }
+        liveRaf=requestAnimationFrame(loop); })();
+      $('rec').disabled=true; $('stop').disabled=false;
+    }catch(e){ alertMsg('Χρειάζεται άδεια για το μικρόφωνο (και σύγχρονος browser).'); }
+  };
+  function stopRec(){ cancelAnimationFrame(liveRaf); if(src) src.disconnect(); if(mr&&mr.state!=='inactive') mr.stop(); $('stop').disabled=true; $('rec').disabled=false;
+    if(alongP&&alongP.pause) alongP.pause(); alongP=null; }
+  $('stop').onclick=stopRec;
+  async function finish(){
+    blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'}); $('play').src=URL.createObjectURL(blob); $('res').hidden=false; $('send').hidden=false;
+    $('recst').textContent='Ανάλυση…';
+    try{ const a=await R.analyseAudio(await blob.arrayBuffer()); dur=a.dur;
+      if(ref){ cmpRes=R.compare(ref,a.c);
+        if(cmpRes.error){ $('metrics').innerHTML=`<p class="msg err">${cmpRes.error}</p>`; auto=null; }
+        else { auto=R.summary(cmpRes); showMetrics(cmpRes); R.draw($('cv'),{cmp:cmpRes,title:'Σύγκριση με το υπόδειγμα'}); }
+      } else { auto=null; $('metrics').innerHTML='<p class="hint">Χωρίς υπόδειγμα δεν γίνεται σύγκριση· η ηχογράφηση στέλνεται κανονικά.</p>'; $('pernote').innerHTML=''; }
+      $('recst').textContent='Διάρκεια '+dur.toFixed(1)+' δευτ.';
+    }catch(e){ $('recst').textContent='Η ανάλυση δεν έγινε σε αυτόν τον browser· η ηχογράφηση στέλνεται κανονικά.'; auto=null; }
+  }
+  function showMetrics(r){
+    const tempo=r.ratio>1.15?'πιο αργά':r.ratio<0.87?'πιο γρήγορα':'σωστή αγωγή';
+    $('metrics').innerHTML=`
+      <div class="metric"><b>${r.mae.toFixed(1)}</b><span>μέση απόκλιση σε μόρια (1 τόνος = 12)</span></div>
+      <div class="metric"><b>${Math.round(r.within3*100)}%</b><span>του χρόνου μέσα σε ±3 μόρια</span></div>
+      <div class="metric"><b>×${r.ratio.toFixed(2)}</b><span>αγωγή ως προς το υπόδειγμα · ${tempo}</span></div>
+      <div class="metric"><b>${r.steadiness<0.18?'σταθερός':r.steadiness<0.32?'μέτριος':'ασταθής'}</b><span>ρυθμός (σταθερότητα αγωγής)</span></div>`;
+    $('pernote').innerHTML=r.perNote?'<div class="hint">Ανά φθόγγο (+ ψηλότερα, − χαμηλότερα, σε μόρια):</div><div class="chips">'+r.perNote.map(p=>{
+      if(!Number.isFinite(p.dev)) return `<span class="chip">${p.name} ·</span>`; const a=Math.abs(p.dev);
+      return `<span class="chip ${a<=3?'ok':a<=6?'mid':'bad'}">${p.name} ${p.dev>0?'+':''}${p.dev.toFixed(0)}</span>`;}).join('')+'</div>':'';
+  }
+
+  // ---- αποστολή ----
+  $('minor').onchange=e=>{$('grd').hidden=!e.target.checked;};
+  $('nm').value=LS('didachi.name')||'';
+  $('go').onclick=async()=>{
+    const m=$('smsg'); m.className='msg';
+    const name=$('nm').value.trim();
+    if(!blob){ m.textContent='Πρώτα ηχογραφήστε.'; m.className='msg err'; return; }
+    if(name.length<2){ m.textContent='Γράψτε το ονοματεπώνυμό σας.'; m.className='msg err'; return; }
+    if($('minor').checked && $('gn').value.trim().length<2){ m.textContent='Για ανήλικους χρειάζεται το όνομα του γονέα ή κηδεμόνα.'; m.className='msg err'; return; }
+    if(!$('consent').checked){ m.textContent='Χρειάζεται η συγκατάθεσή σας.'; m.className='msg err'; return; }
+    const fd=new FormData(); fd.append('audio',blob,'ichografisi.'+(blob.type.includes('mp4')?'m4a':'webm'));
+    fd.append('meta',JSON.stringify({name,lesson:lesson.id,lessonTitle:lesson.title,note:$('nt').value,consent:true,minor:$('minor').checked,guardian:$('gn').value,dur,auto}));
+    $('go').disabled=true; m.textContent='Αποστολή…';
+    try{ const r=await fetch(R.API+'/submit',{method:'POST',body:fd}); const j=await r.json();
+      if(!r.ok) throw new Error(j.error||'Σφάλμα');
+      const mine=LS('didachi.mine')||[]; mine.unshift({id:j.id,token:j.token,ts:new Date().toISOString(),lesson:lesson.title}); SS('didachi.mine',mine.slice(0,100)); SS('didachi.name',name);
+      m.textContent='Στάλθηκε. Θα δείτε εδώ την αξιολόγηση μόλις γίνει.'; m.className='msg ok'; blob=null; loadMine();
+    }catch(e){ m.textContent='Δεν στάλθηκε: '+e.message; m.className='msg err'; }
+    $('go').disabled=false;
+  };
+
+  // ---- οι δικές μου ----
+  const CR={fthongoi:'Φθόγγοι',rythmos:'Ρυθμός',yfos:'Ύφος',keimeno:'Κείμενο'};
+  async function loadMine(){
+    const mine=LS('didachi.mine')||[]; if(!mine.length) return;
+    try{ const r=await fetch(R.API+'/mine',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:mine.map(x=>({id:x.id,token:x.token}))})});
+      const j=await r.json(); const by=Object.fromEntries((j.items||[]).map(x=>[x.id,x]));
+      $('mine').innerHTML=mine.map(x=>{ const it=by[x.id]; const d=new Date(x.ts).toLocaleString('el-GR',{dateStyle:'medium',timeStyle:'short'});
+        if(!it) return `<div class="it">${d} · ${x.lesson} <span class="badge">δεν βρέθηκε</span></div>`;
+        const rv=it.review; const st=it.status==='new'?'<span class="badge">σε αναμονή</span>':'<span class="badge reviewed">αξιολογήθηκε</span>';
+        return `<div class="it"><div>${d} · ${it.lessonTitle||it.lesson} ${st}</div>${rv?`<div class="sc">${Object.entries(rv.scores||{}).map(([k,v])=>`<span>${CR[k]||k}: ${v}/5</span>`).join('')}</div>${rv.comment?`<p style="margin:6px 0">${esc(rv.comment)}</p>`:''}${rv.voice?`<audio controls preload="none" src="${R.API}/mine/voice/${it.id}?t=${x.token}" style="width:100%"></audio>`:''}`:''}</div>`; }).join('');
+    }catch(e){ $('mine').innerHTML='<p class="hint">Δεν φορτώθηκαν τώρα. Δοκιμάστε «Ανανέωση».</p>'; }
+  }
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('refresh').onclick=loadMine;
+
+  // ---- έναρξη ----
+  renderLessons();
+  fetch(R.API+'/refs').then(r=>r.json()).then(j=>{ (j.refs||[]).forEach(x=>refs.add(x.lesson)); renderLessons(); loadRef(); }).catch(()=>loadRef());
+  loadMine();
+})();
+</script>
+</body>
+</html>

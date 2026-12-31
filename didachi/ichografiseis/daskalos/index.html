@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αξιολόγηση ηχογραφήσεων · Διδαχή</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f6deb0">
+<link rel="icon" href="../../scholi/assets/didachi-192.png">
+<style>
+@font-face{font-family:'Caudex';font-weight:400;font-display:swap;src:url(../../scholi/assets/caudex-greek-400-normal.woff2) format('woff2');unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:'Caudex';font-weight:400;font-display:swap;src:url(../../scholi/assets/caudex-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Caudex';font-weight:700;font-display:swap;src:url(../../scholi/assets/caudex-greek-700-normal.woff2) format('woff2');unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:'Comfortaa';font-weight:700;font-display:swap;src:url(../../scholi/assets/comfortaa-greek-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Comfortaa';font-weight:700;font-display:swap;src:url(../../scholi/assets/comfortaa-latin-700-normal.woff2) format('woff2')}
+:root{--ink:#3b2413;--muted:#6f5034;--red:#b3261e;--ochre:#c98a1e;--green:#2f5b34;--line:rgba(140,80,30,.30);--card:rgba(255,247,226,.9)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 Caudex,Georgia,serif;background:#f6deb0}
+a{color:#9e2218}
+.top{position:sticky;top:0;z-index:5;background:#f6deb0;box-shadow:0 1px 0 #b3261e,0 4px 0 #f6deb0,0 5px 0 #c98a1e}
+.top .in{max-width:1280px;margin:0 auto;padding:0 16px;height:56px;display:flex;align-items:center;gap:12px}
+.top img{width:32px;height:32px;border-radius:7px}
+.top b{color:var(--red);letter-spacing:.2em;font-weight:400}
+.top .r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.lay{max-width:1280px;margin:0 auto;padding:14px 16px;display:grid;grid-template-columns:340px 1fr;gap:16px}
+@media(max-width:860px){.lay{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+h2{font-weight:400;color:var(--red);font-size:21px;margin:0 0 8px}
+h3{font-weight:400;color:var(--red);font-size:18px;margin:12px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 14px;border-radius:10px;font:700 13px Comfortaa,sans-serif;cursor:pointer;border:2px solid var(--ink);background:transparent;color:var(--ink)}
+.btn.p{background:linear-gradient(180deg,#c83020,#9c1f17);color:#fff4dc;border-color:#9c1f17}
+.btn.g{background:var(--green);border-color:var(--green);color:#fff4dc}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input[type=text],input[type=password],select,textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fffdf6;color:var(--ink)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.tabs button{font:700 12px Comfortaa,sans-serif;border:1px solid var(--line);background:#fff8e6;border-radius:99px;padding:5px 11px;cursor:pointer;color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--red);color:#fff4dc;border-color:var(--red)}
+.list{max-height:62vh;overflow:auto}
+.it{display:block;width:100%;text-align:left;font:inherit;background:#fffaf0;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 6px;cursor:pointer;color:var(--ink)}
+.it[aria-current=true]{border:2px solid var(--red)}
+.it small{display:block;color:var(--muted);font-size:13px}
+.badge{font:700 11px Comfortaa,sans-serif;padding:1px 8px;border-radius:99px;background:#efe0bd;float:right}
+.badge.new{background:var(--red);color:#fff4dc}.badge.reviewed{background:var(--green);color:#fff4dc}
+canvas{width:100%;height:280px;display:block;background:#fffaf0;border:1px solid var(--line);border-radius:10px}
+.metrics{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.metric{background:#fff8e6;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px}
+.metric b{font-size:20px;color:var(--green);font-weight:400;margin-right:4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chip{font-size:13px;border-radius:99px;padding:2px 9px;border:1px solid var(--line);background:#fff8e6}
+.chip.ok{border-color:#2f5b34;color:#2f5b34}.chip.mid{border-color:#c98a1e;color:#8a5d10}.chip.bad{border-color:#b3261e;color:#b3261e}
+.crit{display:grid;grid-template-columns:150px 1fr;gap:6px 10px;align-items:center;margin:8px 0}
+.stars{display:flex;gap:4px}
+.stars button{width:38px;height:34px;border-radius:8px;border:1px solid var(--line);background:#fff8e6;font:700 14px Comfortaa,sans-serif;cursor:pointer;color:var(--ink)}
+.stars button[aria-pressed=true]{background:var(--green);color:#fff4dc;border-color:var(--green)}
+.crit small{grid-column:2;color:var(--muted);font-size:13px;margin-top:-4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.msg{font-size:14px}.msg.err{color:var(--red)}.msg.ok{color:var(--green)}
+.note{font-size:13px;color:var(--muted);border-left:3px solid var(--ochre);padding:3px 9px}
+.hist td,.hist th{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.hist{border-collapse:collapse;width:100%}
+.rec-dot{width:10px;height:10px;border-radius:50%;background:var(--red);display:inline-block}
+.empty{color:var(--muted);font-style:italic}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><img src="../../scholi/assets/didachi-192.png" alt=""><b>ΔΙΔΑΧΗ</b><span>· Αξιολόγηση ηχογραφήσεων</span>
+<div class="r"><a href="../">Σελίδα μαθητή</a><button class="btn" id="out" hidden>Έξοδος</button></div></div></div>
+
+<div class="lay" id="login" style="grid-template-columns:1fr">
+  <div class="card" style="max-width:520px">
+    <h2>Είσοδος δασκάλου</h2>
+    <p>Γράψτε το κλειδί του δασκάλου, όπως το ορίσατε στο Cloudflare (μυστικό <code>TEACHER_KEY</code> του worker <code>didachi-rec</code>). Μένει μόνο σε αυτή τη συσκευή.</p>
+    <input type="password" id="key" autocomplete="current-password" aria-label="Κλειδί δασκάλου">
+    <div class="row"><button class="btn p" id="enter">Είσοδος</button><span class="msg" id="lmsg"></span></div>
+  </div>
+</div>
+
+<div class="lay" id="app" hidden>
+  <aside>
+    <div class="card">
+      <h2>Εισερχόμενα</h2>
+      <div class="tabs" id="tabs"><button data-s="new" aria-pressed="true">Νέες</button><button data-s="reviewed" aria-pressed="false">Αξιολογημένες</button><button data-s="archived" aria-pressed="false">Αρχείο</button><button data-s="all" aria-pressed="false">Όλες</button></div>
+      <input type="text" id="q" placeholder="Αναζήτηση ονόματος…" aria-label="Αναζήτηση">
+      <div class="row"><select id="fl" aria-label="Μάθημα"></select><button class="btn" id="reload">↻</button></div>
+      <div class="list" id="list"></div>
+    </div>
+    <div class="card">
+      <h2>Ηχογράφηση δασκάλου</h2>
+      <p class="note">Το υπόδειγμα με το οποίο συγκρίνονται οι μαθητές. Αν δεν υπάρχει, χρησιμοποιείται το συνθετικό. Ξεκινήστε από τον Πα του μαθήματος.</p>
+      <select id="refl" aria-label="Μάθημα υποδείγματος"></select>
+      <div class="row"><button class="btn p" id="refrec">● Ηχογράφηση</button><button class="btn" id="refstop" disabled>■ Τέλος</button><span id="refst" class="msg"></span></div>
+      <audio id="refplay" controls hidden style="width:100%"></audio>
+      <div class="row"><button class="btn g" id="refsave" disabled>Αποθήκευση υποδείγματος</button></div>
+    </div>
+  </aside>
+  <main>
+    <div class="card" id="detail"><p class="empty">Διαλέξτε μια ηχογράφηση από τα αριστερά.</p></div>
+    <div class="card" id="hist" hidden></div>
+  </main>
+</div>
+<script src="../analysi.js"></script>
+<script>
+(function(){
+  const R=window.Rec, $=id=>document.getElementById(id);
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let KEY=''; try{KEY=sessionStorage.getItem('didachi.tkey')||localStorage.getItem('didachi.tkey')||'';}catch(e){}
+  const H=()=>({Authorization:'Bearer '+KEY});
+  let items=[], st='new', cur=null, refsCache={}, actx=null;
+  const LT=Object.fromEntries(R.LESSONS.map(l=>[l.id,l.title]));
+  const CR=[['fthongoi','Φθόγγοι και διαστήματα','ακρίβεια φθόγγων, έλξεις, φθορές'],['rythmos','Ρυθμός και αγωγή','χρόνοι, κρατήματα, σταθερότητα'],['yfos','Ύφος','ποιότητες, εκφορά, ψαλτική παράδοση'],['keimeno','Κείμενο','ορθοφωνία, τονισμός, κατανόηση']];
+  const ctx=()=>{ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); return actx; };
+
+  async function api(path,opt={}){ const r=await fetch(R.API+path,{...opt,headers:{...(opt.headers||{}),...H()}}); if(r.status===401) throw new Error('Λάθος κλειδί'); if(!r.ok){ let j={}; try{j=await r.json()}catch(e){} throw new Error(j.error||('HTTP '+r.status)); } return r; }
+
+  // ---- είσοδος ----
+  async function enter(){
+    try{ const r=await api('/t/list'); const j=await r.json(); items=j.items||[];
+      try{ sessionStorage.setItem('didachi.tkey',KEY); localStorage.setItem('didachi.tkey',KEY);}catch(e){}
+      $('login').hidden=true; $('app').hidden=false; $('out').hidden=false; renderList();
+    }catch(e){ $('lmsg').textContent=e.message; $('lmsg').className='msg err'; $('login').hidden=false; $('app').hidden=true; }
+  }
+  $('enter').onclick=()=>{ KEY=$('key').value.trim(); enter(); };
+  $('key').onkeydown=e=>{ if(e.key==='Enter') $('enter').click(); };
+  $('out').onclick=()=>{ try{sessionStorage.removeItem('didachi.tkey');localStorage.removeItem('didachi.tkey');}catch(e){} location.reload(); };
+
+  // ---- λίστα ----
+  $('fl').innerHTML='<option value="">Όλα τα μαθήματα</option>'+R.LESSONS.map(l=>`<option value="${l.id}">${l.title}</option>`).join('');
+  $('refl').innerHTML=R.LESSONS.map(l=>`<option value="${l.id}">${l.title}</option>`).join('');
+  $('tabs').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; st=b.dataset.s; [...$('tabs').children].forEach(x=>x.setAttribute('aria-pressed',x===b)); renderList(); };
+  $('q').oninput=renderList; $('fl').onchange=renderList;
+  $('reload').onclick=async()=>{ const j=await (await api('/t/list')).json(); items=j.items||[]; renderList(); };
+  const SL={new:'νέα',reviewed:'αξιολογήθηκε',archived:'αρχείο'};
+  function renderList(){
+    const q=$('q').value.trim().toLowerCase(), fl=$('fl').value;
+    const v=items.filter(x=>(st==='all'||x.st===st)&&(!fl||x.lesson===fl)&&(!q||(x.name||'').toLowerCase().includes(q)));
+    $('list').innerHTML=v.length?v.map(x=>`<button class="it" data-id="${x.id}" aria-current="${cur&&cur.id===x.id}"><span class="badge ${x.st}">${SL[x.st]||x.st}</span>${esc(x.name)}<small>${new Date(x.ts).toLocaleString('el-GR',{dateStyle:'short',timeStyle:'short'})} · ${esc(LT[x.lesson]||x.lesson)}</small></button>`).join(''):'<p class="empty">Καμία ηχογράφηση εδώ.</p>';
+  }
+  $('list').onclick=e=>{ const b=e.target.closest('.it'); if(b) open(b.dataset.id); };
+
+  // ---- υπόδειγμα για σύγκριση ----
+  async function getRef(lessonId){
+    if(refsCache[lessonId]!==undefined) return refsCache[lessonId];
+    let ref=null;
+    try{ const r=await fetch(R.API+'/ref/'+lessonId); if(r.ok){ const a=await R.analyseAudio(await r.arrayBuffer()); ref=R.refFromContour(a.c); ref.dur=a.dur; ref.label='ηχογράφηση δασκάλου'; } }catch(e){}
+    const L=R.LESSONS.find(l=>l.id===lessonId);
+    if(!ref && L && L.notes){ ref=R.synthRef(L); ref.label='συνθετικό υπόδειγμα'; }
+    return refsCache[lessonId]=ref;
+  }
+
+  // ---- λεπτομέρεια ----
+  let vBlob=null, vRec=null, vChunks=[];
+  async function open(id){
+    const d=$('detail'); d.innerHTML='<p class="empty">Φόρτωση…</p>';
+    try{
+      const m=await (await api('/t/meta/'+id)).json(); cur=m; renderList();
+      const ab=await (await api('/t/audio/'+id)).arrayBuffer(); const url=URL.createObjectURL(new Blob([ab],{type:m.ct}));
+      const rv=m.review||{scores:{},comment:''}; const sc={...(rv.scores||{})}; vBlob=null;
+      d.innerHTML=`<h2>${esc(m.name)}</h2>
+        <div>${esc(m.lessonTitle||LT[m.lesson]||m.lesson)} · ${new Date(m.ts).toLocaleString('el-GR',{dateStyle:'medium',timeStyle:'short'})} · ${Math.round(m.dur||0)} δευτ.${m.minor?` · <b>ανήλικος</b>, συναίνεση: ${esc(m.guardian)}`:''}</div>
+        ${m.note?`<p class="note">Σημείωση μαθητή: ${esc(m.note)}</p>`:''}
+        <audio controls src="${url}" style="width:100%;margin:8px 0"></audio>
+        <canvas id="cv"></canvas><div id="an" class="metrics"><span class="empty">Ανάλυση…</span></div><div id="pn"></div>
+        <p class="note">Η μηχανή μετρά· ο δάσκαλος κρίνει. Οι μετρήσεις υπολογίζονται ξανά εδώ, με το τρέχον υπόδειγμα.</p>
+        <h3>Αξιολόγηση</h3>
+        ${CR.map(([k,t,h])=>`<div class="crit"><span>${t}</span><div class="stars" data-k="${k}">${[1,2,3,4,5].map(n=>`<button aria-pressed="${sc[k]===n}" data-n="${n}">${n}</button>`).join('')}</div><small>${h}</small></div>`).join('')}
+        <textarea id="cm" rows="4" placeholder="Σχόλιο προς τον μαθητή: τι πήγε καλά, τι να μελετήσει, ποια άσκηση την επόμενη φορά.">${esc(rv.comment||'')}</textarea>
+        <div class="row"><button class="btn" id="vrec">● Φωνητικό σχόλιο</button><button class="btn" id="vstop" disabled>■</button><span id="vst" class="msg">${rv.voice?'υπάρχει φωνητικό σχόλιο':''}</span></div>
+        <audio id="vplay" controls hidden style="width:100%"></audio>
+        <div class="row"><button class="btn g" id="save">Αποθήκευση αξιολόγησης</button><button class="btn" id="arch">${m.status==='archived'?'Επαναφορά από το αρχείο':'Στο αρχείο'}</button><span class="msg" id="smsg"></span></div>`;
+      if(rv.voice){ api('/t/voice/'+id).then(r=>r.blob()).then(b=>{ const a=$('vplay'); a.src=URL.createObjectURL(b); a.hidden=false; }).catch(()=>{}); }
+      d.querySelectorAll('.stars').forEach(g=>g.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; sc[g.dataset.k]=+b.dataset.n; [...g.children].forEach(x=>x.setAttribute('aria-pressed',x===b)); });
+      $('vrec').onclick=async()=>{ try{ const s=await navigator.mediaDevices.getUserMedia({audio:true}); vChunks=[]; vRec=new MediaRecorder(s); vRec.ondataavailable=e=>e.data.size&&vChunks.push(e.data);
+          vRec.onstop=()=>{ s.getTracks().forEach(t=>t.stop()); vBlob=new Blob(vChunks,{type:vRec.mimeType||'audio/webm'}); const a=$('vplay'); a.src=URL.createObjectURL(vBlob); a.hidden=false; $('vst').textContent='νέο φωνητικό σχόλιο, θα αποθηκευτεί με την αξιολόγηση'; };
+          vRec.start(); $('vrec').disabled=true; $('vstop').disabled=false; $('vst').innerHTML='<span class="rec-dot"></span> ηχογράφηση…'; }catch(e){ $('vst').textContent='Χρειάζεται άδεια μικροφώνου.'; } };
+      $('vstop').onclick=()=>{ if(vRec&&vRec.state!=='inactive') vRec.stop(); $('vrec').disabled=false; $('vstop').disabled=true; };
+      $('save').onclick=async()=>{ const fd=new FormData(); fd.append('review',JSON.stringify({scores:sc,comment:$('cm').value,status:'reviewed'})); if(vBlob) fd.append('voice',vBlob,'sxolio.webm');
+        try{ await api('/t/review/'+id,{method:'POST',body:fd}); $('smsg').textContent='Αποθηκεύτηκε. Ο μαθητής θα τη δει στη σελίδα του.'; $('smsg').className='msg ok'; const x=items.find(i=>i.id===id); if(x) x.st='reviewed'; renderList(); history(m.name); }
+        catch(e){ $('smsg').textContent=e.message; $('smsg').className='msg err'; } };
+      $('arch').onclick=async()=>{ const ns=m.status==='archived'?'reviewed':'archived';
+        try{ await api('/t/status/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:ns})}); m.status=ns; const x=items.find(i=>i.id===id); if(x) x.st=ns; renderList(); $('arch').textContent=ns==='archived'?'Επαναφορά από το αρχείο':'Στο αρχείο'; $('smsg').textContent=ns==='archived'?'Μπήκε στο αρχείο.':'Επανήλθε.'; $('smsg').className='msg ok'; }
+        catch(e){ $('smsg').textContent=e.message; $('smsg').className='msg err'; } };
+      history(m.name);
+      // ανάλυση
+      const ref=await getRef(m.lesson); const a=await R.analyseAudio(ab);
+      if(!ref){ $('an').innerHTML='<span class="empty">Δεν υπάρχει υπόδειγμα για σύγκριση σε αυτό το μάθημα.</span>'; R.draw($('cv'),{live:{pts:a.c.filter(p=>p.f>0).map(p=>({t:p.t,m:R.moria(p.f,R.median(a.c.filter(q=>q.f>0).map(q=>q.f)))+30})),T:a.dur},title:'Μελωδική γραμμή (χωρίς υπόδειγμα)'}); return; }
+      const c=R.compare(ref,a.c);
+      if(c.error){ $('an').innerHTML=`<span class="msg err">${c.error}</span>`; return; }
+      R.draw($('cv'),{cmp:c,title:'Σύγκριση με '+ref.label});
+      $('an').innerHTML=`<span class="metric"><b>${c.mae.toFixed(1)}</b>μόρια μέση απόκλιση</span><span class="metric"><b>${Math.round(c.within3*100)}%</b>μέσα σε ±3</span><span class="metric"><b>×${c.ratio.toFixed(2)}</b>αγωγή</span><span class="metric"><b>${c.steadiness.toFixed(2)}</b>αστάθεια ρυθμού</span>`;
+      $('pn').innerHTML=c.perNote?'<div class="chips">'+c.perNote.map(p=>{ if(!Number.isFinite(p.dev)) return `<span class="chip">${p.name} ·</span>`; const v=Math.abs(p.dev); return `<span class="chip ${v<=3?'ok':v<=6?'mid':'bad'}">${p.name} ${p.dev>0?'+':''}${p.dev.toFixed(0)}</span>`; }).join('')+'</div>':'';
+    }catch(e){ d.innerHTML=`<p class="msg err">${esc(e.message)}</p>`; }
+  }
+
+  // ---- ιστορικό μαθητή (αρχείο προόδου) ----
+  async function history(name){
+    const mine=items.filter(x=>x.name===name).slice(0,30); const h=$('hist'); h.hidden=false;
+    h.innerHTML=`<h2>Αρχείο: ${esc(name)}</h2><table class="hist"><thead><tr><th>Ημερομηνία</th><th>Μάθημα</th><th>Φθ.</th><th>Ρυθ.</th><th>Ύφ.</th><th>Κείμ.</th><th>Κατάσταση</th></tr></thead><tbody id="hb"><tr><td colspan="7" class="empty">Φόρτωση…</td></tr></tbody></table>`;
+    const rows=await Promise.all(mine.map(async x=>{ try{ const m=await (await api('/t/meta/'+x.id)).json(); const s=(m.review&&m.review.scores)||{};
+      return `<tr><td>${new Date(m.ts).toLocaleDateString('el-GR')}</td><td>${esc(LT[m.lesson]||m.lesson)}</td><td>${s.fthongoi||'·'}</td><td>${s.rythmos||'·'}</td><td>${s.yfos||'·'}</td><td>${s.keimeno||'·'}</td><td>${SL[m.status]||m.status}</td></tr>`; }catch(e){ return ''; } }));
+    $('hb').innerHTML=rows.join('')||'<tr><td colspan="7" class="empty">—</td></tr>';
+  }
+
+  // ---- ηχογράφηση υποδείγματος ----
+  let rRec=null, rChunks=[], rBlob=null;
+  $('refrec').onclick=async()=>{ try{ const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false}}); rChunks=[];
+      rRec=new MediaRecorder(s); rRec.ondataavailable=e=>e.data.size&&rChunks.push(e.data);
+      rRec.onstop=()=>{ s.getTracks().forEach(t=>t.stop()); rBlob=new Blob(rChunks,{type:rRec.mimeType||'audio/webm'}); const a=$('refplay'); a.src=URL.createObjectURL(rBlob); a.hidden=false; $('refsave').disabled=false; $('refst').textContent='Ακούστε το και αποθηκεύστε.'; };
+      rRec.start(); $('refrec').disabled=true; $('refstop').disabled=false; $('refst').innerHTML='<span class="rec-dot"></span> ηχογράφηση…'; }catch(e){ $('refst').textContent='Χρειάζεται άδεια μικροφώνου.'; } };
+  $('refstop').onclick=()=>{ if(rRec&&rRec.state!=='inactive') rRec.stop(); $('refrec').disabled=false; $('refstop').disabled=true; };
+  $('refsave').onclick=async()=>{ const l=$('refl').value, fd=new FormData(); fd.append('audio',rBlob,'ypodeigma.webm');
+    try{ await api('/t/ref/'+l,{method:'POST',body:fd}); delete refsCache[l]; $('refst').textContent='Αποθηκεύτηκε το υπόδειγμα για «'+LT[l]+'».'; $('refst').className='msg ok'; $('refsave').disabled=true; }
+    catch(e){ $('refst').textContent=e.message; $('refst').className='msg err'; } };
+
+  if(KEY) enter();
+})();
+</script>
+</body>
+</html>
