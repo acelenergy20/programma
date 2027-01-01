@@ -22,11 +22,12 @@
     '#eyi .dt{display:flex;gap:7px}#eyi .dt i{width:9px;height:9px;border-radius:50%;background:#dcc89a;display:block}#eyi .dt i.on{background:#b3261e}' +
     '#eyi .sk{position:absolute;top:12px;right:16px;border:0;background:none;color:#6f5034;font:14px Caudex,Georgia,serif;cursor:pointer;text-decoration:underline}' +
     '#eyi .en{display:block;margin:16px auto 0;font-size:16px;padding:10px 28px}#eyi .sm{font-size:14px;opacity:.85;text-align:center}' +
+    '#eyi .vo{position:absolute;top:10px;left:14px;border:1.5px solid #a8843a;border-radius:999px;background:#fffaf0;color:#5e140e;font:15px Caudex,Georgia,serif;padding:5px 13px;cursor:pointer;min-height:34px}#eyi .vo[aria-pressed=true]{background:linear-gradient(180deg,#c83020,#9c1f17);color:#fff4dc;border-color:#9c1f17}#eyi .vo:focus-visible{outline:3px solid #2f5b34;outline-offset:2px}#eyi .sl.rd .rn{background:rgba(179,38,30,.08);border-radius:6px}' +
     '#eyib{position:fixed;right:16px;top:16px;z-index:2147483400;width:38px;height:38px;border-radius:50%;border:1px solid #e6dccb;background:#fbf7ef;color:#7a1f1f;font:700 19px Georgia,serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var Q = ['Πότε είναι η επόμενη διάλεξη;', 'Τι είναι ο επόγδοος τόνος;', 'Πόσοι είναι οι ήχοι;', 'Πώς παίζεται το Κυρίλλειον;'];
   var d = document.createElement('div'); d.id = 'eyi';
-  d.innerHTML = '<div class="ib" role="dialog" aria-modal="true" aria-label="Εισαγωγή στην Ευτέρπη"><button class="sk" type="button">Παράλειψη</button><div class="ss">' +
+  d.innerHTML = '<div class="ib" role="dialog" aria-modal="true" aria-label="Εισαγωγή στην Ευτέρπη"><button class="vo" type="button" aria-pressed="false" title="Ακούστε την εισαγωγή με τη φωνή της Ευτέρπης">🔊 Ακούστε</button><button class="sk" type="button">Παράλειψη</button><div class="ss">' +
     '<div class="sl on"><h4>Ψηφιακή βοηθός · σύστημα ΤΝ</h4><h2>Ευτέρπη</h2><img class="ic" src="' + BASE + 'scholi/assets/euterpe-bot.png" alt="">' +
     '<p>Η <b>Ευτέρπη</b> είναι η ψηφιακή βοηθός της <b>Διδαχής</b>, του Εργαστηρίου Ψαλτικής Τέχνης του πρωτοψάλτη Κωνσταντίνου Πολίτη. Πήρε το όνομα της μούσας της μουσικής και της <b>ΕΥΤΕΡΠΗΣ ΑΜΚΕ</b>, του φορέα του Εργαστηρίου.</p>' +
     '<p>Είναι σύστημα τεχνητής νοημοσύνης και το λέει ανοιχτά. Δεν είναι ο κ. Πολίτης και δεν μιλά εκ μέρους του. Απαντά σε ερωτήσεις για την ψαλτική τέχνη και για τα μαθήματα, μέρα και νύχτα, σε όποιον τη ρωτήσει.</p></div>' +
@@ -40,7 +41,7 @@
     '<li><b>Κανόνες ορθογραφίας</b> της βυζαντινής μουσικής, σε σύντομη απόδοση.</li>' +
     '<li><b>Οι ρίζες της θεωρίας:</b> λόγοι, διαστήματα και γένη, από την αρχαία αρμονική ως την Επιτροπή του 1881.</li>' +
     '<li><b>Τη Διδαχή και τα μαθήματα:</b> το Εργαστήρι Ψαλτικής Τέχνης και τον κύκλο «Ψαλτική τέχνη – Μουσική παράδοση» του Λαϊκού Πανεπιστημίου, με ημερομηνίες, αίθουσες και εγγραφές.</li>' +
-    '<li><b>Εργαλεία:</b> το <b>ψηφιακό μονόχορδο</b>, για να ακούτε τους λόγους των διαστημάτων, τις <b>ηχογραφήσεις</b>, για να συγκρίνετε τη φωνή σας με του δασκάλου, και το παιχνίδι <b>Κυρίλλειον</b>, για να εξασκείστε.</li></ul></div>' +
+    '<li><b>Εργαλεία:</b> το <b>ψηφιακό μονόχορδο</b> στην Πύλη σπουδαστών, για να ακούτε τους λόγους των διαστημάτων, τις <b>ηχογραφήσεις</b>, για να συγκρίνετε τη φωνή σας με του δασκάλου, και το παιχνίδι <b>Κυρίλλειον</b>, για να εξασκείστε.</li></ul></div>' +
     '<div class="sl"><h4>Οι διαδικασίες</h4><h2>Πώς δουλεύει</h2><ul>' +
     '<li><b>Ρωτάτε</b> γράφοντας ή μιλώντας (🎤), στα ελληνικά ή στα αγγλικά.</li>' +
     '<li><b>Απαντά</b> σύντομα, με την πηγή της και με σύνδεσμο για το επόμενο βήμα. Μπορείτε να <b>ακούσετε</b> την απάντηση με τη φωνή της.</li>' +
@@ -51,6 +52,55 @@
     '<div class="ch">' + Q.map(function (q) { return '<button type="button">' + q + '</button>'; }).join('') + '</div>' +
     '<button class="bt p en" type="button">Είσοδος</button><p class="sm">Την εισαγωγή μπορείτε να την ξαναδείτε από το κουμπί «ⓘ» πάνω δεξιά.</p></div>' +
     '</div><div class="nv"><button class="bt pv" type="button" style="visibility:hidden">‹ Προηγούμενο</button><div class="dt"></div><button class="bt p nx" type="button">Επόμενο ›</button></div></div>';
+
+  /* 1/1/2027: φωνή στην εισαγωγή, όπως στο Κυρίλλειον (Azure AthinaNeural μέσω hera-voice)· αλλιώς η φωνή της συσκευής */
+  var TTS = /(^|\.)(politisk\.gr|didachi\.com)$/.test(location.hostname) ? 'https://hera-voice.politisk.workers.dev/k/tts?t=' : null;
+  var VK = 'didachi.eyterpi.voice', von = false; try { von = localStorage.getItem(VK) === '1'; } catch (e) {}
+  var vgen = 0, vau = null, remoteOk = true, ss = window.speechSynthesis || null, gv = null;
+  function pickV() { try { var vs = ss ? ss.getVoices() : []; gv = vs.filter(function (v) { return /^el/i.test(v.lang); })[0] || null; } catch (e) {} }
+  if (ss) { pickV(); try { ss.addEventListener('voiceschanged', pickV); } catch (e) {} }
+  function slideText(sl) {
+    var out = [];
+    [].forEach.call(sl.querySelectorAll('h2,p,li,.th div,.ch button'), function (el) {
+      var t = el.matches('.th div') ? (el.querySelector('b').textContent + '. ' + el.querySelector('span').textContent) : el.textContent;
+      t = t.replace(/\s+/g, ' ').trim(); if (!t) return;
+      if (!/[.;:!?·»]$/.test(t)) t += '.'; out.push(t);
+    });
+    return out.join(' ');
+  }
+  function clean(t) {
+    return t.replace(/ΕΥΤΕΡΠΗΣ ΑΜΚΕ/g, 'Ευτέρπης, της Αστικής Μη Κερδοσκοπικής Εταιρείας').replace(/ΕΥΤΕΡΠΗ/g, 'Ευτέρπη')
+      .replace(/σύστημα ΤΝ/g, 'σύστημα τεχνητής νοημοσύνης').replace(/(^|\s)ο κ\.\s/g, '$1ο κύριος ').replace(/(^|\s)του κ\.\s/g, '$1του κυρίου ').replace(/κ\.\s(?=[Α-Ω])/g, 'κύριο ')
+      .replace(/το κουμπί «ⓘ»/g, 'το κουμπί των πληροφοριών').replace(/\s*\((?:[^)]*[\u{1F300}-\u{1FAFF}][^)]*)\)/gu, '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u24D8]/gu, '')
+      .replace(/\s*\(([^)]*)\)/g, ', $1,').replace(/,\s*([.:;])/g, '$1').replace(/\s*·\s*/g, ', ').replace(/\s{2,}/g, ' ').trim();
+  }
+  function pieces(c) {
+    var raw = (c.match(/[^.;!?:]+[.;!?:]+["»)]*\s*|[^.;!?:]+$/g) || [c]).map(function (x) { return x.trim(); }).filter(Boolean), out = [];
+    raw.forEach(function (x) { while (x.length > 480) { var k = x.lastIndexOf(', ', 480); if (k < 100) k = 480; out.push(x.slice(0, k + 1).trim()); x = x.slice(k + 1).trim(); } if (x) out.push(x); });
+    var mg = []; out.forEach(function (x) { var l = mg.length - 1; if (l >= 0 && (mg[l] + ' ' + x).length <= 260 && mg[l].length < 150) mg[l] += ' ' + x; else mg.push(x); });
+    return mg;
+  }
+  function vstop() { vgen++; try { vau && vau.pause(); } catch (e) {} vau = null; try { ss && ss.cancel(); } catch (e) {} if (S) S.forEach(function (s) { s.classList.remove('rd'); }); }
+  function vplay(list, g) {
+    var pre = {};
+    function mk(k) { if (k < list.length && !(k in pre)) { if (TTS && remoteOk) { var a = new Audio(); a.preload = 'auto'; a.src = TTS + encodeURIComponent(list[k].slice(0, 590)) + '&v=2'; pre[k] = a; } else pre[k] = null; } return pre[k]; }
+    function loc(k) {
+      if (!ss) return step(k + 1);
+      var u = new SpeechSynthesisUtterance(list[k]); u.lang = 'el-GR'; if (gv) u.voice = gv; u.rate = .97;
+      u.onend = function () { step(k + 1); }; u.onerror = function () { step(k + 1); }; ss.speak(u);
+    }
+    function step(k) {
+      if (g !== vgen) return; if (k >= list.length) { if (S) S.forEach(function (s) { s.classList.remove('rd'); }); return; }
+      var a = mk(k); mk(k + 1);
+      if (!a) return loc(k);
+      vau = a; var gone = false, nx = function () { if (gone) return; gone = true; step(k + 1); };
+      a.onended = nx; a.onerror = function () { if (g !== vgen || gone) return; gone = true; remoteOk = false; loc(k); };
+      a.play().catch(function (err) { if (err && err.name === 'NotAllowedError') { gone = true; return; } if (!gone) { gone = true; remoteOk = false; loc(k); } });
+    }
+    step(0);
+  }
+  function vslide() { vstop(); if (!von || !S || !S[i]) return; var g = vgen; S[i].classList.add('rd'); vplay(pieces(clean(slideText(S[i]))), g); }
+  function vpaint() { var b = $('.vo'); if (!b) return; b.setAttribute('aria-pressed', von ? 'true' : 'false'); b.textContent = von ? '⏹ Σιωπή' : '🔊 Ακούστε'; }
   var S, i = 0;
   function $(s) { return d.querySelector(s); }
   function show(k) {
@@ -59,8 +109,9 @@
     $('.dt').innerHTML = S.map(function (_, n) { return '<i class="' + (n === i ? 'on' : '') + '"></i>'; }).join('');
     $('.pv').style.visibility = i ? 'visible' : 'hidden'; $('.nx').style.visibility = i < S.length - 1 ? 'visible' : 'hidden';
     $('.ib').scrollTop = 0;
+    vpaint(); if (von) vslide();
   }
-  function close() { d.classList.remove('on'); try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+  function close() { vstop(); d.classList.remove('on'); try { localStorage.setItem(KEY, '1'); } catch (e) {} }
   function open() { if (!d.parentNode) document.body.appendChild(d); show(0); d.classList.add('on'); setTimeout(function () { $('.nx').focus(); }, 60); }
   function ask(q) {
     close();
@@ -70,6 +121,7 @@
   }
   d.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
+    if (b.classList.contains('vo')) { von = !von; try { localStorage.setItem(VK, von ? '1' : '0'); } catch (e) {} vpaint(); if (von) vslide(); else vstop(); return; }
     if (b.classList.contains('nx')) show(i + 1); else if (b.classList.contains('pv')) show(i - 1);
     else if (b.classList.contains('sk') || b.classList.contains('en')) close();
     else if (b.parentNode.classList.contains('ch')) ask(b.textContent);
