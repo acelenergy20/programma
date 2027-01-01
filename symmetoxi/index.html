@@ -271,8 +271,8 @@ footer p{margin:4px 0}
 var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 
-/* Οι δηλώσεις στέλνονται με email στη Γραμματεία (FormSubmit, ίδια διαδρομή με τις Εγγραφές του Λαϊκού Πανεπιστημίου) */
-var FORM_ENDPOINT="https://formsubmit.co/ajax/da430f70a176c10e6972a26128acaa67";
+/* Οι δηλώσεις στέλνονται στον δικό μας παραλήπτη (Cloudflare worker «symmetoxi») → email στο info@politisk.gr + αντίγραφο 2 ετών */
+var FORM_ENDPOINT="https://symmetoxi.politisk.workers.dev/";
 
 var O={
   didachi:{tag:"ΔΙΔΑΧΗ",name:"Φοίτηση στο Εργαστήρι ΔΙΔΑΧΗ",body:"ΕΥΤΕΡΠΗ ΑΜΚΕ (Εργαστήρι ΔΙΔΑΧΗ)",img:"assets/didachi.webp",
@@ -375,9 +375,8 @@ $("#f").addEventListener("submit",async function(e){
   if($("#fHoney").value || Date.now()-T0<3000){ return done(d,code); }
   var tags=d.ks.map(function(k){return O[k].tag}).join(" + ");
   var payload={
+    "_form":"symmetoxi",
     "_subject":"Δήλωση ενδιαφέροντος · "+tags+" · "+d.name,
-    "_template":"table","_captcha":"false",
-    "_autoresponse":"Λάβαμε τη δήλωση ενδιαφέροντός σας ("+code+") για: "+d.ks.map(function(k){return O[k].name}).join(", ")+". Θα επικοινωνήσουμε μαζί σας σύντομα. Για απορίες: info@politisk.gr. Γραμματεία Κωνσταντίνου Πολίτη.",
     "Κωδικός":code,"Επιλογές":tags,
     "Δήλωση για":d.child?"Ανήλικο (συναίνεση γονέα/κηδεμόνα: Ναι)":"Ενήλικα",
     "Ονοματεπώνυμο":d.name,"email":d.email,"Τηλέφωνο":d.phone||"-"
@@ -401,7 +400,7 @@ $("#f").addEventListener("submit",async function(e){
 
 function done(d,code){
   var li=d.ks.map(function(k){ return '<li><img'+(k==="lp"?' class="lp"':'')+' src="'+O[k].img+'" alt=""><span><b>'+esc(O[k].name)+'</b>'+esc(O[k].next)+'</span></li>'; }).join("");
-  $("#fStatus").innerHTML='<div class="status ok"><b>Η δήλωσή σας στάλθηκε</b>Ευχαριστούμε! Κωδικός δήλωσης: <span class="ref">'+esc(code)+'</span>. Θα λάβετε επιβεβαίωση στο '+esc(d.email)+'.<ul class="next">'+li+'</ul></div>';
+  $("#fStatus").innerHTML='<div class="status ok"><b>Η δήλωσή σας στάλθηκε</b>Ευχαριστούμε! Κωδικός δήλωσης: <span class="ref">'+esc(code)+'</span>. Θα σας απαντήσουμε στο '+esc(d.email)+'.<ul class="next">'+li+'</ul></div>';
   $("#fSubmit").hidden=true;
   $$("#f input, #f select, #f textarea, #f .opt, #f .chip").forEach(function(x){ x.disabled=true; });
   $("#fStatus").scrollIntoView({behavior:"smooth",block:"center"});
