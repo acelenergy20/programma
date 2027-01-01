@@ -60,17 +60,16 @@ export default {
 
     const raw = await req.text();
     if (raw.length > MAX_BYTES) return json({ success: false, message: "Πολύ μεγάλη αποστολή" }, 413, origin);
-    if (internal && !raw) ctx.waitUntil(env.DB.put("dbg:" + new Date().toISOString(), JSON.stringify({ empty: true, ct: req.headers.get("Content-Type") || "" }), { expirationTtl: 604800 }));
     let data;
     try { data = JSON.parse(raw); }
     catch (e) { try { data = Object.fromEntries(new URLSearchParams(raw)); } catch (e2) { data = null; } }
     if (!data || typeof data !== "object" || Array.isArray(data)) return json({ success: false, message: "Άκυρα δεδομένα" }, 400, origin);
 
-    if (internal) ctx.waitUntil(env.DB.put("dbg:" + new Date().toISOString(), JSON.stringify({ keys: Object.keys(data).slice(0, 40), ct: req.headers.get("Content-Type") || "" }), { expirationTtl: 604800 }));
     const form = clean(data._form, 30) || (internal ? "eyterpi" : "forma");
     if (data._honey) return json({ success: "true", code: ref() }, 200, origin);   // παγίδα για bots: σιωπηλή αποδοχή
 
-    const email = oneLine(clean(data.email || data._replyto, 200));
+    const ek = Object.keys(data).find(k => /^(e-?mail|_replyto)$/i.test(k.trim()));
+    const email = oneLine(clean(ek ? data[ek] : "", 200));
     const okEmail = /^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>"]+$/.test(email);
     const hasPhone = Object.entries(data).some(([k, v]) => /τηλ|phone|κινητ/i.test(k) && /\d{6,}/.test(String(v).replace(/\D/g, "")));
     if (!okEmail && !(internal && hasPhone)) return json({ success: false, message: "Άκυρο email" }, 400, origin);
