@@ -291,10 +291,11 @@ var picked=new Set(), lpPicked=new Set();
 
 /* από πού ήρθε ο επισκέπτης */
 var host=location.hostname.replace(/^www\./,"");
-var BACK={"didachi.com":["← Διδαχή","https://didachi.com/"],"kyrilleion.com":["← ΚΥΡΙΛΛΕΙΟΝ","https://kyrilleion.com/"],"programma.politisk.gr":["← Πρόγραμμα Λαϊκού Πανεπιστημίου","https://programma.politisk.gr/"]};
+var BACK={"didachi.com":["← Διδαχή","https://didachi.com/"],"kyrilleion.com":["← ΚΥΡΙΛΛΕΙΟΝ","https://kyrilleion.com/"],"programma.politisk.gr":["← Πρόγραμμα Λαϊκού Πανεπιστημίου","https://programma.politisk.gr/"],"politisk.gr":["← politisk.gr","https://politisk.gr/#symmetoxi"]};
+var APO={didachi:"didachi.com",kyrilleion:"kyrilleion.com",politisk:"politisk.gr",programma:"programma.politisk.gr"};
 var params=new URLSearchParams(location.search);
 var apo=(params.get("apo")||"").toLowerCase();
-var src=BACK[host]?host:(apo==="didachi"?"didachi.com":apo==="kyrilleion"?"kyrilleion.com":"");
+var src=APO[apo]||(BACK[host]?host:"");
 if(BACK[src]){ $("#back").textContent=BACK[src][0]; $("#back").href=BACK[src][1]; }
 var pre=(params.get("gia")||"").toLowerCase().split(/[,\s]+/).filter(function(k){return O[k]});
 if(!pre.length){ if(src==="didachi.com") pre=["didachi"]; else if(src==="kyrilleion.com") pre=["kyrilleion"]; }
