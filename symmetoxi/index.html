@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Δήλωση ενδιαφέροντος · ΔΙΔΑΧΗ · Λαϊκό Πανεπιστήμιο · Χορωδία · ΚΥΡΙΛΛΕΙΟΝ</title>
+<meta name="description" content="Μία φόρμα για τέσσερις δράσεις: φοίτηση στο Εργαστήρι ΔΙΔΑΧΗ, εγγραφή στο Λαϊκό Πανεπιστήμιο, συμμετοχή στη Χορωδία του Αγίου Θωμά Αμπελοκήπων, το παιχνίδι ΚΥΡΙΛΛΕΙΟΝ.">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="assets/didachi.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=GFS+Didot&display=swap">
+<style>
+:root{
+  --bg:#F4F1EA; --surface:#FFFFFF; --sunk:#EEE9DE; --ink:#1C2333; --muted:#5B6275; --line:#DCD5C6;
+  --navy:#1B2E4F; --navy-ink:#F4EFE6; --bronze:#9C6B2F; --bronze-lite:#D6AE76;
+  --ok:#2E7D4F; --ok-soft:#E3F2E8; --err:#9A3B1E; --err-soft:#F8E6DF;
+  --c-didachi:#B3261E; --t-didachi:#FBEEE6;
+  --c-lp:#9C6B2F;      --t-lp:#F5ECDD;
+  --c-xorodia:#8E2B22; --t-xorodia:#FBF3E3;
+  --c-kyr:#23407A;     --t-kyr:#E8EDF6;
+  --display:"GFS Didot","Didot",Georgia,serif;
+  --body:"Commissioner","Segoe UI",system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+a{color:var(--navy)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+[hidden]{display:none!important}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+header{background:var(--navy);color:var(--navy-ink);border-bottom:4px solid var(--bronze-lite)}
+header .wrap{padding-top:18px;padding-bottom:34px}
+.back{display:inline-block;color:var(--bronze-lite);text-decoration:none;font-size:14.5px;margin-bottom:22px}
+.back:hover{text-decoration:underline}
+.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--bronze-lite)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,5vw,48px);line-height:1.08;margin:6px 0 10px}
+header p{margin:0;max-width:60ch;color:#DCD6CA}
+.logos{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.logos img{width:46px;height:46px;border-radius:50%;object-fit:contain;background:#FBF5E8;border:2px solid var(--bronze-lite);padding:2px}
+.logos img.lp{background:#24395f;padding:4px 6px}
+
+main{padding:28px 0 60px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 22px 24px;margin-bottom:18px}
+.step>h2{font-family:var(--display);font-weight:400;font-size:26px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+.step>h2 .n{font:600 13px var(--body);color:#fff;background:var(--navy);border-radius:99px;min-width:26px;height:26px;display:inline-grid;place-items:center;transform:translateY(-3px)}
+.step>.hint{color:var(--muted);margin:0 0 16px;font-size:15px}
+
+/* option cards */
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{position:relative;display:grid;grid-template-columns:70px 1fr;gap:14px;align-items:center;text-align:left;cursor:pointer;
+  background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:14px 44px 14px 14px;transition:border-color .15s,background .15s,box-shadow .15s}
+.opt:hover{border-color:var(--c)}
+.opt img{width:70px;height:70px;object-fit:contain;border-radius:50%}
+.opt[data-k=lp] img{background:var(--navy);border-radius:50%;padding:7px 9px}
+.opt b{display:block;font-size:17px;line-height:1.25;color:var(--c)}
+.opt small{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-top:3px}
+.opt .num{position:absolute;top:10px;left:10px;font:700 11px var(--body);color:#fff;background:var(--c);border-radius:99px;width:20px;height:20px;display:grid;place-items:center}
+.opt .tick{position:absolute;right:14px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:7px;border:2px solid var(--line);background:#fff;display:grid;place-items:center;color:#fff;font-size:15px;line-height:1}
+.opt[aria-pressed=true]{border-color:var(--c);background:var(--t);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.opt[aria-pressed=true] .tick{background:var(--c);border-color:var(--c)}
+.opt[aria-pressed=true] .tick::after{content:"✓"}
+.opt[data-k=didachi]{--c:var(--c-didachi);--t:var(--t-didachi)}
+.opt[data-k=lp]{--c:var(--c-lp);--t:var(--t-lp)}
+.opt[data-k=xorodia]{--c:var(--c-xorodia);--t:var(--t-xorodia)}
+.opt[data-k=kyrilleion]{--c:var(--c-kyr);--t:var(--t-kyr)}
+
+/* fields */
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.f{display:grid;gap:5px;margin-bottom:12px}
+label,.lab{font-weight:600;font-size:14.5px}
+.req{color:var(--err)}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;background:#FFFDF8;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--bronze);outline:none;box-shadow:0 0 0 3px rgba(156,107,47,.16)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label,.chip{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:14.5px;background:#FFFDF8;border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;min-height:40px}
+.seg input{accent-color:var(--navy);margin:0}
+.seg label:has(input:checked){border-color:var(--navy);background:#E9EDF5}
+.chip[aria-pressed=true]{border-color:var(--c-lp);background:var(--t-lp);color:#5b3c14}
+.chip[aria-pressed=true]::before{content:"✓"}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px;line-height:1.45;cursor:pointer}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--navy);flex:none}
+.note{font-size:14.5px;color:var(--muted);margin:4px 0 0}
+
+/* per-choice panels */
+.pan{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:16px 16px 6px;margin-bottom:14px;background:linear-gradient(180deg,var(--t),#fff 70px)}
+.pan[hidden]{display:none}
+.pan h3{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-family:var(--display);font-weight:400;font-size:22px;color:var(--c)}
+.pan h3 img{width:42px;height:42px;object-fit:contain;border-radius:50%}
+.pan[data-k=lp] h3 img{background:var(--navy);border-radius:50%;padding:4px 5px}
+.pan[data-k=didachi]{--c:var(--c-didachi);--t:var(--t-didachi)}
+.pan[data-k=lp]{--c:var(--c-lp);--t:var(--t-lp)}
+.pan[data-k=xorodia]{--c:var(--c-xorodia);--t:var(--t-xorodia)}
+.pan[data-k=kyrilleion]{--c:var(--c-kyr);--t:var(--t-kyr)}
+.play{display:inline-flex;align-items:center;gap:8px;background:var(--c-kyr);color:#fff;text-decoration:none;font-weight:600;border-radius:99px;padding:10px 18px;margin:0 0 14px}
+.play:hover{filter:brightness(1.1)}
+.empty{color:var(--muted);font-style:italic;margin:0}
+.who{font-size:14px;color:var(--muted);margin:0 0 12px}
+.who b{color:var(--ink);font-weight:600}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 24px;min-height:48px;font-weight:600;font-size:16.5px;cursor:pointer;background:var(--navy);color:#fff}
+.btn:hover{filter:brightness(1.12)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.line{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.status{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:15px}
+.status b{display:block;margin-bottom:3px}
+.status.err{background:var(--err-soft);color:var(--err)}
+.status.ok{background:var(--ok-soft);color:#1f5a38}
+.status textarea{margin-top:10px;font-size:13.5px;min-height:160px}
+.next{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.next li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;background:#fff;border-radius:10px;padding:10px 12px;color:var(--ink)}
+.next img{width:40px;height:40px;object-fit:contain;border-radius:50%}
+.next img.lp{background:var(--navy);padding:3px 4px}
+.ref{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#fff;border-radius:6px;padding:1px 6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
+footer p{margin:4px 0}
+
+@media (max-width:720px){
+  .opts,.row{grid-template-columns:1fr}
+  .opt{grid-template-columns:56px 1fr}
+  .opt img{width:56px;height:56px}
+  .step{padding:18px 14px 20px;border-radius:14px}
+  header .wrap{padding-bottom:26px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="back" id="back" href="https://politisk.gr/">← politisk.gr</a>
+    <div class="eyebrow">Μουσική · Παιδεία · Παράδοση</div>
+    <h1>Δήλωση ενδιαφέροντος</h1>
+    <p>Μία φόρμα για τέσσερις δράσεις. Διαλέξτε μία ή περισσότερες, χωρίς δέσμευση. Θα επικοινωνήσουμε μαζί σας για τα επόμενα βήματα.</p>
+    <div class="logos" aria-hidden="true">
+      <img src="assets/didachi.webp" alt=""><img class="lp" src="assets/lp.webp" alt=""><img src="assets/xorodia.webp" alt=""><img src="assets/kyrilleion.webp" alt="">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<form id="f" novalidate>
+
+  <section class="step" aria-labelledby="h1s">
+    <h2 id="h1s"><span class="n">1</span>Τι σας ενδιαφέρει;</h2>
+    <p class="hint">Πατήστε όσα θέλετε.</p>
+    <div class="opts" id="opts" role="group" aria-label="Επιλογές">
+      <button type="button" class="opt" data-k="didachi" aria-pressed="false"><span class="num">1</span><img src="assets/didachi.webp" alt="Λογότυπο ΔΙΔΑΧΗ"><span><b>Φοίτηση στο Εργαστήρι ΔΙΔΑΧΗ</b><small>Ψαλτική τέχνη, δημοτικό τραγούδι, προπαίδεια. Εγγραφές 1–15 Φεβρουαρίου.</small></span><span class="tick"></span></button>
+      <button type="button" class="opt" data-k="lp" aria-pressed="false"><span class="num">2</span><img src="assets/lp.webp" alt="Σφραγίδα της Εταιρείας των Φίλων του Λαού"><span><b>Εγγραφή στο Λαϊκό Πανεπιστήμιο</b><small>Εταιρεία των Φίλων του Λαού. Δωρεάν μαθήματα, από το 1865.</small></span><span class="tick"></span></button>
+      <button type="button" class="opt" data-k="xorodia" aria-pressed="false"><span class="num">3</span><img src="assets/xorodia.webp" alt="Ο Ιερός Ναός Αγίου Θωμά Αμπελοκήπων"><span><b>Συμμετοχή στη Χορωδία</b><small>Μουσικό Εργαστήρι Ι.Ν. Αγίου Θωμά Αμπελοκήπων. Κάθε Πέμπτη 19:00.</small></span><span class="tick"></span></button>
+      <button type="button" class="opt" data-k="kyrilleion" aria-pressed="false"><span class="num">4</span><img src="assets/kyrilleion.webp" alt="Ο Άγιος Κύριλλος ΣΤ΄, σήμα του ΚΥΡΙΛΛΕΙΟΝ"><span><b>Να παίξω το ΚΥΡΙΛΛΕΙΟΝ</b><small>Το παιχνίδι γνώσεων ψαλτικής. Δωρεάν, μόνοι ή με φίλους.</small></span><span class="tick"></span></button>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="h2s">
+    <h2 id="h2s"><span class="n">2</span>Τα στοιχεία σας</h2>
+    <div class="f">
+      <span class="lab" id="forLab">Η δήλωση αφορά</span>
+      <div class="seg" role="radiogroup" aria-labelledby="forLab">
+        <label><input type="radio" name="for" value="self" checked> Εμένα (ενήλικα)</label>
+        <label><input type="radio" name="for" value="child"> Ανήλικο παιδί μου</label>
+      </div>
+    </div>
+    <div class="row" id="childRow" hidden>
+      <div class="f"><label for="cName">Μικρό όνομα παιδιού <span class="req">*</span></label><input type="text" id="cName" autocomplete="off"></div>
+      <div class="f"><label for="cAge">Ηλικία παιδιού <span class="req">*</span></label><select id="cAge"><option value="">Επιλέξτε</option></select></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="fName" id="nameLab">Ονοματεπώνυμο <span class="req">*</span></label><input type="text" id="fName" autocomplete="name" required></div>
+      <div class="f"><label for="fEmail">Email <span class="req">*</span></label><input type="email" id="fEmail" autocomplete="email" required></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="fPhone">Τηλέφωνο</label><input type="tel" id="fPhone" autocomplete="tel" placeholder="Προαιρετικό"></div>
+      <div class="f" id="ageBox"><label for="fAge">Ηλικιακή ομάδα</label><select id="fAge"><option value="">Προτιμώ να μην πω</option><option>18–29</option><option>30–44</option><option>45–64</option><option>65 και άνω</option></select></div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="h3s">
+    <h2 id="h3s"><span class="n">3</span>Λίγα λόγια ακόμη</h2>
+    <p class="hint">Για κάθε επιλογή σας, δύο-τρεις ερωτήσεις. Όλες προαιρετικές.</p>
+    <p class="empty" id="noPick">Διαλέξτε πρώτα μία δράση στο βήμα 1.</p>
+
+    <div class="pan" data-k="didachi" hidden>
+      <h3><img src="assets/didachi.webp" alt="">Εργαστήρι ΔΙΔΑΧΗ</h3>
+      <div class="f"><span class="lab">Τμήμα</span><div class="seg" data-g="d_dept">
+        <label><input type="radio" name="d_dept" value="Εκκλησιαστική μουσική"> Εκκλησιαστική μουσική</label>
+        <label><input type="radio" name="d_dept" value="Δημοτικό τραγούδι"> Δημοτικό τραγούδι</label>
+        <label><input type="radio" name="d_dept" value="Μουσική προπαίδεια"> Μουσική προπαίδεια (από 8 ετών)</label>
+        <label><input type="radio" name="d_dept" value="Διαδικτυακό τμήμα"> Διαδικτυακό τμήμα</label>
+        <label><input type="radio" name="d_dept" value="Δεν ξέρω ακόμη"> Δεν ξέρω ακόμη</label>
+      </div></div>
+      <div class="f"><span class="lab">Μουσικές γνώσεις</span><div class="seg">
+        <label><input type="radio" name="d_lvl" value="Καμία, ξεκινώ τώρα"> Καμία, ξεκινώ τώρα</label>
+        <label><input type="radio" name="d_lvl" value="Ψάλλω ή τραγουδώ ερασιτεχνικά"> Ψάλλω ή τραγουδώ ερασιτεχνικά</label>
+        <label><input type="radio" name="d_lvl" value="Έχω μουσικές σπουδές"> Έχω μουσικές σπουδές</label>
+      </div></div>
+      <div class="f"><span class="lab">Πότε θέλετε να ξεκινήσετε;</span><div class="seg">
+        <label><input type="radio" name="d_when" value="Εαρινό εξάμηνο 2027"> Εαρινό εξάμηνο 2027</label>
+        <label><input type="radio" name="d_when" value="Χειμερινό εξάμηνο 2027–28"> Χειμερινό εξάμηνο 2027–28</label>
+      </div></div>
+      <p class="note">Θα σας καλέσουμε σε σύντομη ακρόαση για να βρούμε μαζί το κατάλληλο τμήμα. Δεν είναι εξέταση.</p>
+    </div>
+
+    <div class="pan" data-k="lp" hidden>
+      <h3><img src="assets/lp.webp" alt="">Λαϊκό Πανεπιστήμιο</h3>
+      <div class="f"><span class="lab">Θεματικά πεδία</span><div class="seg" id="lpFields"></div></div>
+      <div class="f"><label class="check"><input type="checkbox" id="lpVol"> Ενδιαφέρομαι να βοηθήσω εθελοντικά (εκδηλώσεις, Βιβλιοθήκη, Αρχείο)</label></div>
+      <p class="note">Η εγγραφή ολοκληρώνεται στη Γραμματεία του Λαϊκού Πανεπιστημίου, Ευριπίδου 12, 4ος όροφος, με συμβολική δωρεά 10 € για όλο το έτος. <a href="https://programma.politisk.gr/" target="_blank" rel="noopener">Δείτε το πρόγραμμα</a>.</p>
+    </div>
+
+    <div class="pan" data-k="xorodia" hidden>
+      <h3><img src="assets/xorodia.webp" alt="">Χορωδία · Άγιος Θωμάς Αμπελοκήπων</h3>
+      <div class="f"><span class="lab">Μουσική εμπειρία</span><div class="seg">
+        <label><input type="radio" name="x_exp" value="Καμία, ξεκινώ τώρα"> Καμία, ξεκινώ τώρα</label>
+        <label><input type="radio" name="x_exp" value="Τραγουδώ ή ψάλλω ερασιτεχνικά"> Τραγουδώ ή ψάλλω ερασιτεχνικά</label>
+        <label><input type="radio" name="x_exp" value="Έχω μουσικές σπουδές"> Έχω μουσικές σπουδές</label>
+      </div></div>
+      <div class="f"><span class="lab">Φωνή</span><div class="seg">
+        <label><input type="radio" name="x_voice" value="Ανδρική"> Ανδρική</label>
+        <label><input type="radio" name="x_voice" value="Γυναικεία"> Γυναικεία</label>
+        <label><input type="radio" name="x_voice" value="Παιδική"> Παιδική</label>
+        <label><input type="radio" name="x_voice" value="Δεν ξέρω"> Δεν ξέρω</label>
+      </div></div>
+      <p class="note">Πρόβες κάθε Πέμπτη στις 19:00, στο Πνευματικό Κέντρο του Ιερού Ναού. Δεν χρειάζονται μουσικές γνώσεις.</p>
+    </div>
+
+    <div class="pan" data-k="kyrilleion" hidden>
+      <h3><img src="assets/kyrilleion.webp" alt="">ΚΥΡΙΛΛΕΙΟΝ</h3>
+      <a class="play" href="https://kyrilleion.com/didachi/kyrilleion/" target="_blank" rel="noopener">▶ Παίξτε τώρα</a>
+      <p class="note" style="margin:0 0 12px">Για το παιχνίδι δεν χρειάζεται φόρμα. Ο «Λογαριασμός ψάλτη» φτιάχνεται μέσα στο παιχνίδι, χωρίς email. Συμπληρώστε τα παρακάτω μόνο αν θέλετε κάτι ακόμη:</p>
+      <div class="f" style="gap:10px">
+        <label class="check"><input type="checkbox" id="kNews"> Ενημέρωση για τουρνουά και νέες ερωτήσεις</label>
+        <label class="check"><input type="checkbox" id="kTeam"> Να παίξει η ομάδα μας (ενορία, σχολείο, χορωδία, σύλλογος)</label>
+        <div class="f" id="kTeamBox" hidden style="margin:0 0 0 30px"><label for="kTeamName">Ποια ομάδα;</label><input type="text" id="kTeamName" placeholder="Π.χ. Κατηχητικό Ι.Ν. …"></div>
+        <label class="check"><input type="checkbox" id="kQ"> Θέλω να προτείνω ερωτήσεις για το παιχνίδι</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="h4s">
+    <h2 id="h4s"><span class="n">4</span>Αποστολή</h2>
+    <div class="f"><label for="fNote">Μήνυμα (προαιρετικό)</label><textarea id="fNote" placeholder="Ό,τι θέλετε να ξέρουμε: ώρες που σας βολεύουν, ερωτήσεις…"></textarea></div>
+    <div class="f" style="gap:10px">
+      <label class="check"><input type="checkbox" id="fNews"> Θέλω να λαμβάνω το μηνιαίο ενημερωτικό δελτίο για τις δράσεις που επέλεξα</label>
+      <label class="check"><input type="checkbox" id="fConsent" required> <span>Συμφωνώ να χρησιμοποιηθούν τα στοιχεία μου μόνο για την επικοινωνία σχετικά με τις δράσεις που επέλεξα. Τα λαμβάνει η Γραμματεία του Κωνσταντίνου Πολίτη και τα διαβιβάζει μόνο στον φορέα κάθε επιλογής μου. Μπορώ να ζητήσω τη διαγραφή τους οποτεδήποτε (<a href="https://politisk.gr/prosopika-dedomena/" target="_blank" rel="noopener">Προστασία προσωπικών δεδομένων</a>). <span class="req">*</span></span></label>
+      <label class="check" id="parentBox" hidden><input type="checkbox" id="fParent"> <span>Είμαι γονέας ή κηδεμόνας του παιδιού και δίνω τη συναίνεσή μου. <span class="req">*</span></span></label>
+    </div>
+    <p class="who" id="who"></p>
+    <input type="text" class="hp" id="fHoney" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit" id="fSubmit">Αποστολή δήλωσης</button>
+    <div id="fStatus" aria-live="polite"></div>
+  </section>
+
+</form>
+</main>
+
+<footer><div class="wrap">
+  <p><b>Γραμματεία Κωνσταντίνου Πολίτη</b> · <a href="mailto:info@politisk.gr">info@politisk.gr</a></p>
+  <p><a href="https://didachi.com/">ΔΙΔΑΧΗ</a> · <a href="https://programma.politisk.gr/">Λαϊκό Πανεπιστήμιο</a> · <a href="https://politisk.gr/#symmetoxi">Χορωδία</a> · <a href="https://kyrilleion.com/">ΚΥΡΙΛΛΕΙΟΝ</a> · <a href="https://politisk.gr/prosopika-dedomena/">Προσωπικά δεδομένα</a></p>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+
+/* Οι δηλώσεις στέλνονται με email στη Γραμματεία (FormSubmit, ίδια διαδρομή με τις Εγγραφές του Λαϊκού Πανεπιστημίου) */
+var FORM_ENDPOINT="https://formsubmit.co/ajax/da430f70a176c10e6972a26128acaa67";
+
+var O={
+  didachi:{tag:"ΔΙΔΑΧΗ",name:"Φοίτηση στο Εργαστήρι ΔΙΔΑΧΗ",body:"ΕΥΤΕΡΠΗ ΑΜΚΕ (Εργαστήρι ΔΙΔΑΧΗ)",img:"assets/didachi.webp",
+    next:"Θα σας γράψουμε για μια σύντομη ακρόαση κατάταξης. Οι εγγραφές του εαρινού εξαμήνου γίνονται 1–15 Φεβρουαρίου."},
+  lp:{tag:"ΛΑΪΚΟ ΠΑΝΕΠΙΣΤΗΜΙΟ",name:"Εγγραφή στο Λαϊκό Πανεπιστήμιο",body:"Εταιρεία των Φίλων του Λαού (Λαϊκό Πανεπιστήμιο)",img:"assets/lp.webp",
+    next:"Θα λαμβάνετε τα μαθήματα των πεδίων σας. Η εγγραφή ολοκληρώνεται στην Ευριπίδου 12, 4ος όροφος (τηλ. 210 3216626, καθημερινές 17:00–20:00)."},
+  xorodia:{tag:"ΧΟΡΩΔΙΑ",name:"Συμμετοχή στη Χορωδία",body:"Μουσικό Εργαστήρι Ι.Ν. Αγίου Θωμά Αμπελοκήπων (Χορωδία)",img:"assets/xorodia.webp",
+    next:"Θα επικοινωνήσουμε μαζί σας για την πρώτη σας πρόβα, Πέμπτη 19:00, στο Πνευματικό Κέντρο του Ναού."},
+  kyrilleion:{tag:"ΚΥΡΙΛΛΕΙΟΝ",name:"Να παίξω το ΚΥΡΙΛΛΕΙΟΝ",body:"ΕΥΤΕΡΠΗ ΑΜΚΕ (ΚΥΡΙΛΛΕΙΟΝ)",img:"assets/kyrilleion.webp",
+    next:"Μπορείτε να παίξετε αμέσως: kyrilleion.com. Για ομάδες, τουρνουά και ερωτήσεις θα σας γράψουμε εμείς."}
+};
+var ORDER=["didachi","lp","xorodia","kyrilleion"];
+var LP_FIELDS=["Θεολογία & Θρησκειολογία","Φιλολογία & Γλωσσολογία","Φιλοσοφία","Ιστορία, Πολιτισμός & Τέχνες","Κοινωνία, Οικονομία & Διεθνή","Θετικές Επιστήμες","Επιστήμες Υγείας","Βυζαντινή & παραδοσιακή μουσική","Θέατρο","Πρακτικές Γνώσεις & Δεξιότητες"];
+
+var picked=new Set(), lpPicked=new Set();
+
+/* από πού ήρθε ο επισκέπτης */
+var host=location.hostname.replace(/^www\./,"");
+var BACK={"didachi.com":["← Διδαχή","https://didachi.com/"],"kyrilleion.com":["← ΚΥΡΙΛΛΕΙΟΝ","https://kyrilleion.com/"],"programma.politisk.gr":["← Πρόγραμμα Λαϊκού Πανεπιστημίου","https://programma.politisk.gr/"]};
+var params=new URLSearchParams(location.search);
+var apo=(params.get("apo")||"").toLowerCase();
+var src=BACK[host]?host:(apo==="didachi"?"didachi.com":apo==="kyrilleion"?"kyrilleion.com":"");
+if(BACK[src]){ $("#back").textContent=BACK[src][0]; $("#back").href=BACK[src][1]; }
+var pre=(params.get("gia")||"").toLowerCase().split(/[,\s]+/).filter(function(k){return O[k]});
+if(!pre.length){ if(src==="didachi.com") pre=["didachi"]; else if(src==="kyrilleion.com") pre=["kyrilleion"]; }
+
+/* ηλικίες παιδιού */
+var ca=$("#cAge"); for(var a=6;a<=17;a++){ var o=document.createElement("option"); o.value=a; o.textContent=a+" ετών"; ca.appendChild(o); }
+
+/* πεδία Λαϊκού Πανεπιστημίου */
+$("#lpFields").innerHTML=LP_FIELDS.map(function(n){return '<button type="button" class="chip" aria-pressed="false" data-n="'+esc(n)+'">'+esc(n)+'</button>'}).join("");
+$("#lpFields").addEventListener("click",function(e){ var b=e.target.closest(".chip"); if(!b) return; var n=b.dataset.n; lpPicked.has(n)?lpPicked.delete(n):lpPicked.add(n); b.setAttribute("aria-pressed",lpPicked.has(n)); });
+
+function paint(){
+  $$(".opt").forEach(function(b){ b.setAttribute("aria-pressed",picked.has(b.dataset.k)); });
+  $$(".pan").forEach(function(p){ p.hidden=!picked.has(p.dataset.k); });
+  $("#noPick").hidden=picked.size>0;
+  var bodies=[]; ORDER.forEach(function(k){ if(picked.has(k) && bodies.indexOf(O[k].body)<0) bodies.push(O[k].body); });
+  $("#who").innerHTML=bodies.length?"Φορείς για τις επιλογές σας: <b>"+bodies.map(esc).join("</b> · <b>")+"</b>":"";
+}
+$("#opts").addEventListener("click",function(e){ var b=e.target.closest(".opt"); if(!b) return; var k=b.dataset.k; picked.has(k)?picked.delete(k):picked.add(k); paint(); });
+pre.forEach(function(k){picked.add(k)}); paint();
+
+function forChild(){ return document.querySelector('input[name=for]:checked').value==="child"; }
+function paintFor(){
+  var c=forChild();
+  $("#childRow").hidden=!c; $("#parentBox").hidden=!c; $("#ageBox").hidden=c;
+  $("#nameLab").innerHTML=(c?"Ονοματεπώνυμο γονέα ή κηδεμόνα":"Ονοματεπώνυμο")+' <span class="req">*</span>';
+}
+$$('input[name=for]').forEach(function(r){ r.addEventListener("change",paintFor); }); paintFor();
+document.getElementById("f").addEventListener("input",function(){ var o=document.getElementById("ferr"); if(o) o.remove(); });
+$("#opts").addEventListener("click",function(){ var o=document.getElementById("ferr"); if(o) o.remove(); });
+$("#kTeam").addEventListener("change",function(){ $("#kTeamBox").hidden=!this.checked; });
+
+function val(name){ var x=document.querySelector('input[name="'+name+'"]:checked'); return x?x.value:""; }
+function ref(){ var d=new Date(), p=function(n){return String(n).padStart(2,"0")};
+  var abc="ΑΒΓΔΕΖΗΘΚΛΜΝΞΠΡΣΤΥΦΧΨΩ", r=abc[Math.floor(Math.random()*abc.length)]+abc[Math.floor(Math.random()*abc.length)];
+  return "ΔΕ-"+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+"-"+r; }
+var T0=Date.now();
+
+function collect(){
+  var c=forChild(), ks=ORDER.filter(function(k){return picked.has(k)});
+  var d={ ks:ks, child:c, name:$("#fName").value.trim(), email:$("#fEmail").value.trim(), phone:$("#fPhone").value.trim(),
+    age:c?"":$("#fAge").value, cName:c?$("#cName").value.trim():"", cAge:c?$("#cAge").value:"",
+    note:$("#fNote").value.trim(), news:$("#fNews").checked, consent:$("#fConsent").checked, parent:c?$("#fParent").checked:true };
+  d.rows=[];
+  if(picked.has("didachi")) d.rows.push(["ΔΙΔΑΧΗ · Τμήμα",val("d_dept")],["ΔΙΔΑΧΗ · Μουσικές γνώσεις",val("d_lvl")],["ΔΙΔΑΧΗ · Έναρξη",val("d_when")]);
+  if(picked.has("lp")) d.rows.push(["Λαϊκό Πανεπιστήμιο · Πεδία",Array.from(lpPicked).join(", ")],["Λαϊκό Πανεπιστήμιο · Εθελοντισμός",$("#lpVol").checked?"Ναι":"Όχι"]);
+  if(picked.has("xorodia")) d.rows.push(["Χορωδία · Εμπειρία",val("x_exp")],["Χορωδία · Φωνή",val("x_voice")]);
+  if(picked.has("kyrilleion")) d.rows.push(["ΚΥΡΙΛΛΕΙΟΝ · Τουρνουά/νέα",$("#kNews").checked?"Ναι":"Όχι"],["ΚΥΡΙΛΛΕΙΟΝ · Ομάδα",$("#kTeam").checked?($("#kTeamName").value.trim()||"Ναι"):"Όχι"],["ΚΥΡΙΛΛΕΙΟΝ · Προτείνει ερωτήσεις",$("#kQ").checked?"Ναι":"Όχι"]);
+  return d;
+}
+function err(t,m,el){
+  var h='<div class="status err"><b>'+esc(t)+'</b>'+esc(m)+'</div>';
+  $("#fStatus").innerHTML=h;
+  var old=$("#ferr"); if(old) old.remove();
+  if(el){ var box=el.closest(".f")||el.closest(".opts")||el.parentNode; var n=document.createElement("div"); n.id="ferr"; n.setAttribute("role","alert"); n.innerHTML=h; n.firstChild.style.margin="0 0 10px"; box.parentNode.insertBefore(n,box); el.focus({preventScroll:true}); n.scrollIntoView({behavior:"smooth",block:"center"}); }
+}
+
+function textOf(d,code){
+  var L=["Δήλωση ενδιαφέροντος "+code,"Επιλογές: "+d.ks.map(function(k){return O[k].name}).join("; "),
+    (d.child?"Για ανήλικο: "+d.cName+", "+d.cAge+" ετών · Γονέας/κηδεμόνας: ":"Ονοματεπώνυμο: ")+d.name,"Email: "+d.email,"Τηλέφωνο: "+(d.phone||"-")];
+  if(!d.child) L.push("Ηλικιακή ομάδα: "+(d.age||"-"));
+  d.rows.forEach(function(r){ L.push(r[0]+": "+(r[1]||"-")); });
+  L.push("Ενημερωτικό δελτίο: "+(d.news?"Ναι":"Όχι"),"Μήνυμα: "+(d.note||"-"));
+  return L.join("\n");
+}
+
+$("#f").addEventListener("submit",async function(e){
+  e.preventDefault();
+  var d=collect(), st=$("#fStatus");
+  if(!d.ks.length) return err("Δεν διαλέξατε δράση","Πατήστε τουλάχιστον μία από τις τέσσερις επιλογές στο βήμα 1.",$(".opt"));
+  if(d.child && (!d.cName || !d.cAge)) return err("Λείπουν τα στοιχεία του παιδιού","Συμπληρώστε το μικρό όνομα και την ηλικία του παιδιού.",!d.cName?$("#cName"):$("#cAge"));
+  if(!d.name) return err("Λείπει το ονοματεπώνυμο","Συμπληρώστε το ονοματεπώνυμό σας.",$("#fName"));
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return err("Το email δεν είναι έγκυρο","Ελέγξτε τη διεύθυνση email.",$("#fEmail"));
+  if(!d.consent) return err("Χρειάζεται η συγκατάθεσή σας","Τσεκάρετε το πλαίσιο για τη χρήση των στοιχείων σας.",$("#fConsent"));
+  if(d.child && !d.parent) return err("Χρειάζεται η συναίνεση γονέα ή κηδεμόνα","Για ανήλικο, τσεκάρετε ότι είστε γονέας ή κηδεμόνας.",$("#fParent"));
+  var code=ref();
+  if($("#fHoney").value || Date.now()-T0<3000){ return done(d,code); }
+  var tags=d.ks.map(function(k){return O[k].tag}).join(" + ");
+  var payload={
+    "_subject":"Δήλωση ενδιαφέροντος · "+tags+" · "+d.name,
+    "_template":"table","_captcha":"false",
+    "_autoresponse":"Λάβαμε τη δήλωση ενδιαφέροντός σας ("+code+") για: "+d.ks.map(function(k){return O[k].name}).join(", ")+". Θα επικοινωνήσουμε μαζί σας σύντομα. Για απορίες: info@politisk.gr. Γραμματεία Κωνσταντίνου Πολίτη.",
+    "Κωδικός":code,"Επιλογές":tags,
+    "Δήλωση για":d.child?"Ανήλικο (συναίνεση γονέα/κηδεμόνα: Ναι)":"Ενήλικα",
+    "Ονοματεπώνυμο":d.name,"email":d.email,"Τηλέφωνο":d.phone||"-"
+  };
+  if(d.child){ payload["Παιδί · μικρό όνομα"]=d.cName; payload["Παιδί · ηλικία"]=d.cAge; } else payload["Ηλικιακή ομάδα"]=d.age||"-";
+  d.rows.forEach(function(r){ payload[r[0]]=r[1]||"-"; });
+  payload["Ενημερωτικό δελτίο"]=d.news?"Ναι":"Όχι";
+  payload["Μήνυμα"]=d.note||"-";
+  payload["Συγκατάθεση"]="Ναι";
+  payload["Φορείς"]=d.ks.map(function(k){return O[k].body}).filter(function(v,i,a){return a.indexOf(v)===i}).join(" · ");
+  payload["Πηγή"]=(src||host)+(params.toString()?" ?"+params.toString():"");
+  $("#fSubmit").disabled=true; $("#fSubmit").textContent="Αποστολή…";
+  try{
+    var r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});
+    var j=await r.json().catch(function(){return {}});
+    if(r.ok && String(j.success)!=="false") return done(d,code);
+    fallback(d,code);
+  }catch(x){ fallback(d,code); }
+  $("#fSubmit").disabled=false; $("#fSubmit").textContent="Αποστολή δήλωσης";
+});
+
+function done(d,code){
+  var li=d.ks.map(function(k){ return '<li><img'+(k==="lp"?' class="lp"':'')+' src="'+O[k].img+'" alt=""><span><b>'+esc(O[k].name)+'</b>'+esc(O[k].next)+'</span></li>'; }).join("");
+  $("#fStatus").innerHTML='<div class="status ok"><b>Η δήλωσή σας στάλθηκε</b>Ευχαριστούμε! Κωδικός δήλωσης: <span class="ref">'+esc(code)+'</span>. Θα λάβετε επιβεβαίωση στο '+esc(d.email)+'.<ul class="next">'+li+'</ul></div>';
+  $("#fSubmit").hidden=true;
+  $$("#f input, #f select, #f textarea, #f .opt, #f .chip").forEach(function(x){ x.disabled=true; });
+  $("#fStatus").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function fallback(d,code){
+  var txt=textOf(d,code);
+  $("#fStatus").innerHTML='<div class="status err"><b>Η αυτόματη αποστολή δεν ολοκληρώθηκε</b>Αντιγράψτε το κείμενο και στείλτε το στο <a href="mailto:info@politisk.gr?subject='+encodeURIComponent("Δήλωση ενδιαφέροντος "+code)+'&body='+encodeURIComponent(txt)+'">info@politisk.gr</a>.<textarea readonly>'+esc(txt)+'</textarea></div>';
+}
+})();
+</script>
+</body>
+</html>
